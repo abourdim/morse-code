@@ -34,12 +34,12 @@
 
         <div class="header-right">
           <div class="header-dropdowns">
-            <select id="langSelect" class="mini-select" aria-label="Language">
-              <option value="en" selected>EN</option>
-              <option value="fr">FR</option>
-              <option value="ar">عربي</option>
-            </select>
-            <select id="themeSelect" class="mini-select" aria-label="Theme">
+            <div class="lang-flags" role="group" aria-label="Language" data-i18n-aria="aLang">
+              <button type="button" class="lang-flag active" data-lang="en" title="English" aria-label="English" aria-pressed="true"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><path d="M0,0v30h60V0z"/></clipPath><clipPath id="ukt"><path d="M30,15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukc)"><path d="M0,0v30h60V0z" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg></button>
+              <button type="button" class="lang-flag" data-lang="fr" title="Français" aria-label="Français" aria-pressed="false"><svg viewBox="0 0 3 2" aria-hidden="true"><path fill="#002654" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#CE1126" d="M2 0h1v2H2z"/></svg></button>
+              <button type="button" class="lang-flag" data-lang="ar" title="العربية" aria-label="العربية" aria-pressed="false"><svg viewBox="0 0 900 600" aria-hidden="true"><path fill="#fff" d="M0 0h900v600H0z"/><path fill="#006233" d="M0 0h450v600H0z"/><path fill="#d21034" d="M579.904 225a150 150 0 1 0 0 150 120 120 0 1 1 0-150M585 299.77l-135.226-43.94 83.574 115.034V228.677l-83.574 115.034z"/></svg></button>
+            </div>
+            <select id="themeSelect" class="mini-select" aria-label="Theme" data-i18n-aria="aTheme">
               <option value="mosque-gold" data-i18n-opt="t_mosque">Mosque</option>
               <option value="zellige" data-i18n-opt="t_zellige">Zellige</option>
               <option value="andalus" data-i18n-opt="t_andalus">Andalus</option>
@@ -47,7 +47,7 @@
               <option value="jungle" data-i18n-opt="t_jungle">Jungle</option>
               <option value="robot" data-i18n-opt="t_robot">Robot</option>
             </select>
-            <select id="levelSelect" class="mini-select" aria-label="Level">
+            <select id="levelSelect" class="mini-select" aria-label="Level" data-i18n-aria="aLevel">
               <option value="newb" data-i18n-opt="l_newb">🟢 Newb</option>
               <option value="explorer" data-i18n-opt="l_explorer">🔵 Explorer</option>
               <option value="developer" data-i18n-opt="l_developer">🟣 Developer</option>
@@ -539,7 +539,7 @@ while True:
           </div>
           <div class="log" id="logContainer" aria-live="polite"></div>
           <div class="log-footer">
-            <span>Morse Kids Lab</span>
+            <span data-i18n="title">Morse Kids Lab</span>
             <span class="badge"><strong>v1.2</strong></span>
           </div>
         </div>
@@ -550,7 +550,7 @@ while True:
   </div>
 
   <!-- Floating Help Button -->
-  <button class="fab-help" id="fabHelp" aria-label="Help" title="Help / مساعدة / Aide">
+  <button class="fab-help" id="fabHelp" aria-label="Help" title="Help / مساعدة / Aide" data-i18n-aria="aHelp">
     <span class="fab-icon">?</span>
   </button>
 
@@ -559,7 +559,7 @@ while True:
     <div class="help-modal">
       <div class="help-modal-header">
         <span class="help-modal-title" data-i18n="helpTitle">❓ Help & Guide</span>
-        <button class="help-modal-close" id="helpModalClose" aria-label="Close">✕</button>
+        <button class="help-modal-close" id="helpModalClose" aria-label="Close" data-i18n-aria="aClose">✕</button>
       </div>
       <div class="help-modal-body">
 
@@ -600,7 +600,7 @@ while True:
           <h3 data-i18n="keyboard">⌨️ Keyboard Shortcuts</h3>
           <div class="help-grid">
             <div class="help-grid-item"><kbd>1</kbd>–<kbd>8</kbd><span data-i18n="kTabs">Switch between tabs</span></div>
-            <div class="help-grid-item"><kbd>Space</kbd><span data-i18n="kConnect">Connect / Disconnect BLE</span></div>
+            <div class="help-grid-item"><kbd data-i18n="kSpace">Space</kbd><span data-i18n="kConnect">Connect / Disconnect BLE</span></div>
             <div class="help-grid-item"><kbd>Esc</kbd><span data-i18n="kClose">Close this help window</span></div>
           </div>
         </div>
@@ -609,9 +609,9 @@ while True:
           <h3 data-i18n="about">ℹ️ About</h3>
           <p data-i18n="aboutText">Morse Kids Lab v1.2 — A fun educational app to learn Morse code, connect to micro:bit via BLE, and master radio communication fundamentals. Built with ❤️ for young learners.</p>
           <p class="help-footer-links">
-            <a href="README.html" target="_blank">📖 README</a> ·
-            <a href="HOWTO.html" target="_blank">📘 HOWTO Guide</a> ·
-            <a href="CHANGES.html" target="_blank">📋 Changes</a>
+            <a href="README.html" target="_blank" data-i18n="lnkReadme">📖 README</a> ·
+            <a href="HOWTO.html" target="_blank" data-i18n="lnkHowto">📘 HOWTO Guide</a> ·
+            <a href="CHANGES.html" target="_blank" data-i18n="lnkChanges">📋 Changes</a>
           </p>
         </div>
 

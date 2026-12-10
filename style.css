@@ -1185,3 +1185,16 @@ kbd {
   transition: opacity .2s;
 }
 .help-footer-links a:hover { opacity: .7; }
+
+/* Language flag buttons */
+.lang-flags { display: inline-flex; gap: 6px; align-items: center; }
+.lang-flag {
+  width: 34px; height: 24px; padding: 2px; border-radius: 6px; cursor: pointer;
+  background: rgba(255,255,255,0.06); border: 2px solid transparent;
+  opacity: 0.55; transition: opacity .15s, border-color .15s, transform .15s;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.lang-flag svg { width: 100%; height: 100%; border-radius: 3px; display: block; }
+.lang-flag:hover { opacity: 0.9; transform: translateY(-1px); }
+.lang-flag.active { opacity: 1; border-color: #22c55e; box-shadow: 0 0 0 1px rgba(34,197,94,.35); }
+.lang-flag:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

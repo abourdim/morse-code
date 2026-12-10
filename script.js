@@ -137,6 +137,59 @@ const LANG = {
     kClose: 'Close this help window',
     about: 'ℹ️ About',
     aboutText: 'Morse Kids Lab v1.2 — A fun educational app to learn Morse code, connect to micro:bit via BLE, and master radio communication fundamentals. Built with ❤️ for young learners.',
+    encodePh: 'Type here... e.g. SOS',
+    decodePh: '·· ·— — / ···· ·',
+    listenPh: 'Type a message...',
+    bleSendPh: 'Type message...',
+    chQuiz: 'Which letter is this?',
+    chWord: 'Decode this word! Type your answer:',
+    chSpeed: '⚡ Quick! Which letter?',
+    chSos: 'Tap the SOS pattern below! (··· ——— ···)',
+    chCheck: '🆘 Check',
+    tNotConnected: 'Not connected to micro:bit',
+    tNoBle: 'Web Bluetooth not available',
+    tConnected: 'Connected to micro:bit!',
+    tDisconnected: 'Disconnected',
+    wpm: 'WPM',
+    kSpace: 'Space',
+    aLang: 'Language',
+    aTheme: 'Theme',
+    aLevel: 'Level',
+    aHelp: 'Help',
+    aClose: 'Close',
+    lnkReadme: '📖 README',
+    lnkHowto: '📘 HOWTO Guide',
+    lnkChanges: '📋 Changes',
+    lPlaying: '▶ Playing:',
+    lTxBlocked: 'TX blocked (not connected)',
+    lTxError: 'TX error:',
+    lChunks: 'chunks',
+    lNoBle: 'Web Bluetooth not available. Use Chrome or Edge.',
+    lRequesting: 'Requesting micro:bit device...',
+    lUnexpected: 'Device disconnected unexpectedly',
+    lGatt: 'Connecting GATT...',
+    lUart: 'Getting UART service...',
+    lNoChars: 'UART characteristics not found',
+    lConnectedTo: '✅ Connected to',
+    lConnFail: 'Connection failed:',
+    lDisconnected: 'Disconnected',
+    lReconnecting: 'Reconnecting',
+    lReconnected: 'Reconnected!',
+    lSent: '📤 Sent:',
+    gloss: [
+      ['Dit (·)', 'Short signal — the basic unit of Morse code'],
+      ['Dah (—)', 'Long signal — 3x the length of a dit'],
+      ['WPM', 'Words Per Minute — speed measurement using "PARIS" as reference word'],
+      ['Farnsworth', 'Timing method that slows gaps between characters for learners'],
+      ['CW', 'Continuous Wave — the radio mode used for Morse transmission'],
+      ['SOS', '··· ——— ··· — international distress signal, not an acronym'],
+      ['BLE', 'Bluetooth Low Energy — short-range wireless for IoT devices'],
+      ['UART', 'Universal Async Receiver/Transmitter — serial communication protocol'],
+      ['NUS', 'Nordic UART Service — BLE serial protocol used by micro:bit'],
+      ['GATT', 'Generic Attribute Profile — BLE data exchange standard'],
+      ['MTU', 'Maximum Transmission Unit — max data per BLE packet (usually 20 bytes)'],
+      ['Encoding', 'Converting data to another format — Morse is encoding, NOT encryption'],
+    ],
   },
   fr: {
     title: 'Labo Morse Enfants', subtitle: '📡 apprendre · ✨ taper · 🔊 écouter · 🤖 connecter',
@@ -192,6 +245,112 @@ const LANG = {
     kClose: 'Fermer cette fenêtre d\'aide',
     about: 'ℹ️ À propos',
     aboutText: 'Labo Morse Enfants v1.2 — Une appli éducative pour apprendre le code Morse, se connecter au micro:bit via BLE, et maîtriser les fondamentaux de la communication radio. Fait avec ❤️ pour les jeunes apprenants.',
+    learnExplorer: 'Le code Morse a été inventé par Samuel Morse en 1836 pour le télégraphe. Chaque caractère est une suite de dits (·) et de dahs (—). Durées : dit = 1 unité, dah = 3 unités, entre lettres = 3 unités, entre mots = 7 unités. La vitesse se mesure en mots par minute (WPM).',
+    learnDeveloper: 'Le Morse est un codage binaire à longueur variable, proche du codage de Huffman. Les lettres fréquentes (E=·, T=—) ont les codes les plus courts. Avec 2 symboles, il forme un arbre binaire : gauche = dit, droite = dah. Norme UIT-R M.1677. Détectable 10 dB sous le bruit, mieux que la voix.',
+    encodeNewb: 'Tape ton prénom ci-dessous et regarde-le se transformer en points et en tirets ! C\'est comme écrire un message secret. Essaie d\'abord SOS !',
+    encodeExplorer: 'L\'encodeur transforme chaque caractère en Morse. Les lettres sont séparées par des espaces, les mots par « / ». Un caractère inconnu s\'affiche « ? ».',
+    encodeDeveloper: 'Recherche en O(1) par caractère. Le flash visuel utilise l\'OscillatorNode de la Web Audio API. Le BLE envoie de l\'UTF-8 par le service Nordic UART.',
+    decodeNewb: 'Tu as un message Morse secret ? Colle-le ici avec des points (.) et des tirets (-). Un espace entre les lettres et une barre (/) entre les mots !',
+    decodeExplorer: 'Le décodeur associe chaque groupe de points et tirets à un caractère grâce à une table inversée. Séparateurs : espace entre lettres, « / » entre mots.',
+    tapNewb: 'Appuie sur le gros bouton ! Appui court = point (dit), appui long = tiret (dah). Attends un peu entre les lettres, comme un télégraphiste !',
+    tapExplorer: 'Seuils : appui < 200 ms = dit, appui ≥ 200 ms = dah. Pause ≥ 600 ms = fin de lettre. Pause ≥ 1400 ms = fin de mot. Timing de Farnsworth.',
+    listenNewb: 'Tape un mot et appuie sur Jouer pour l\'entendre en bips ! Bip court = point, bip long = tiret, exactement ce qu\'entendent les opérateurs radio !',
+    microbitNewb: 'Ton micro:bit est un petit ordinateur qui parle à cette appli par Bluetooth, comme un talkie-walkie secret ! Appuie sur Connecter, puis envoie des messages Morse !',
+    microbitExplorer: 'Le BLE utilise le service Nordic UART (NUS), comme une liaison série. L\'appli envoie les points et tirets en texte. Le micro:bit pilote le buzzer et les LED. Portée ~10 m = sécurité physique !',
+    microbitDeveloper: 'La Web Bluetooth API donne accès aux services GATT. UUID NUS : service 6E400001, TX (notify) 6E400003, RX (write) 6E400002. UTF-8 par paquets de 20 octets. Les boutons A/B renvoient . et - par TX.',
+    inputText: 'Texte à encoder',
+    inputMorse: 'Code Morse à décoder',
+    sendBle: 'Envoyer au micro:bit',
+    sendMorse: 'Envoyer le Morse',
+    device: 'Appareil :',
+    bleConnection: 'Connexion BLE',
+    simulator: 'Simulateur',
+    simDesc: 'micro:bit virtuel, essaie sans matériel !',
+    received: 'Reçu du micro:bit',
+    firmwareCode: 'Programme micro:bit (MicroPython)',
+    copyCode: 'Copier le code',
+    dot: 'Point ·',
+    dash: 'Tiret —',
+    currentMorse: 'Morse en cours',
+    decodedText: 'Texte décodé',
+    message: 'Message',
+    letterQuiz: 'Quiz des lettres',
+    wordDecode: 'Décoder un mot',
+    speedRound: 'Course de vitesse',
+    sosChallenge: 'Défi SOS',
+    glossary: 'Glossaire Morse',
+    learningPath: 'Parcours',
+    securityEthics: 'Sécurité et éthique',
+    troubleshoot: 'Dépannage',
+    activityLog: 'Journal',
+    eventsMsg: 'Événements et messages',
+    bleHint: 'Nécessite Chrome ou Edge. Vérifie que ton micro:bit a le programme Morse.',
+    decodeHint: 'Utilise · ou . pour dit, — ou - pour dah, un espace entre les lettres, / entre les mots',
+    securityText: 'Le Morse est un codage, PAS un chiffrement : quiconque connaît le code peut lire ton message ! Le BLE a une courte portée (~10 m), ce qui donne une sécurité physique. Reste toujours respectueux, même en code !',
+    troubleshootText: 'Le BLE ne se connecte pas ? Utilise Chrome ou Edge, active le Bluetooth, flashe le programme MicroPython. Pas de son ? Clique d\'abord sur la page : les navigateurs exigent une action de l\'utilisateur pour le son.',
+    step1: 'Apprends l\'alphabet Morse dans l\'onglet Apprendre',
+    step2: 'Encode ton prénom dans l\'onglet Encoder',
+    step3: 'Tape SOS dans le Labo Tap',
+    step4: 'Écoute des messages dans la Station d\'écoute',
+    step5: 'Connecte ton micro:bit en BLE',
+    step6: 'Réussis les quiz de la zone Défi !',
+    awesome: '🔥 Super série !',
+    sosSuccess: '🆘 SOS parfait !',
+    sosFail: 'Ce n\'était pas SOS. Essaie : ··· ——— ···',
+    timeUp: '⏰ Temps écoulé !',
+    encodePh: 'Tape ici... ex. SOS',
+    decodePh: '·· ·— — / ···· ·',
+    listenPh: 'Tape un message...',
+    bleSendPh: 'Tape un message...',
+    chQuiz: 'Quelle est cette lettre ?',
+    chWord: 'Décode ce mot ! Tape ta réponse :',
+    chSpeed: '⚡ Vite ! Quelle lettre ?',
+    chSos: 'Tape le motif SOS ci-dessous ! (··· ——— ···)',
+    chCheck: '🆘 Vérifier',
+    tNotConnected: 'Pas connecté au micro:bit',
+    tNoBle: 'Web Bluetooth indisponible',
+    tConnected: 'Connecté au micro:bit !',
+    tDisconnected: 'Déconnecté',
+    wpm: 'mots/min',
+    kSpace: 'Espace',
+    aLang: 'Langue',
+    aTheme: 'Thème',
+    aLevel: 'Niveau',
+    aHelp: 'Aide',
+    aClose: 'Fermer',
+    lnkReadme: '📖 Présentation (README, en anglais)',
+    lnkHowto: '📘 Guide pratique (en anglais)',
+    lnkChanges: '📋 Nouveautés (en anglais)',
+    lPlaying: '▶ Lecture :',
+    lTxBlocked: 'Envoi bloqué (pas connecté)',
+    lTxError: 'Erreur d\'envoi :',
+    lChunks: 'morceaux',
+    lNoBle: 'Web Bluetooth indisponible. Utilise Chrome ou Edge.',
+    lRequesting: 'Recherche du micro:bit...',
+    lUnexpected: 'L\'appareil s\'est déconnecté',
+    lGatt: 'Connexion GATT...',
+    lUart: 'Ouverture du service UART...',
+    lNoChars: 'Caractéristiques UART introuvables',
+    lConnectedTo: '✅ Connecté à',
+    lConnFail: 'Échec de connexion :',
+    lDisconnected: 'Déconnecté',
+    lReconnecting: 'Reconnexion',
+    lReconnected: 'Reconnecté !',
+    lSent: '📤 Envoyé :',
+    gloss: [
+      ['Dit (·)', 'Signal court : l\'unité de base du code Morse'],
+      ['Dah (—)', 'Signal long : 3 fois la durée d\'un dit'],
+      ['Mots/min (WPM)', 'Mots par minute : mesure de vitesse avec « PARIS » comme mot de référence'],
+      ['Farnsworth', 'Méthode qui allonge les pauses entre les caractères pour les débutants'],
+      ['CW', 'Onde continue : le mode radio utilisé pour transmettre le Morse'],
+      ['SOS', '··· ——— ··· : signal de détresse international, ce n\'est pas un sigle'],
+      ['BLE', 'Bluetooth basse énergie : sans-fil à courte portée pour objets connectés'],
+      ['UART', 'Émetteur-récepteur asynchrone universel : protocole de communication série'],
+      ['NUS', 'Service Nordic UART : protocole série BLE utilisé par le micro:bit'],
+      ['GATT', 'Profil d\'attributs générique : standard d\'échange de données BLE'],
+      ['MTU', 'Unité de transmission maximale : données max par paquet BLE (souvent 20 octets)'],
+      ['Codage', 'Transformer des données dans un autre format : le Morse est un codage, PAS un chiffrement'],
+    ],
   },
   ar: {
     title: 'مختبر مورس للأطفال', subtitle: '📡 تعلّم · ✨ اطرق · 🔊 استمع · 🤖 اتصل',
@@ -247,6 +406,112 @@ const LANG = {
     kClose: 'إغلاق نافذة المساعدة',
     about: 'ℹ️ حول التطبيق',
     aboutText: 'مختبر مورس للأطفال v1.2 — تطبيق تعليمي ممتع لتعلم شفرة مورس، والاتصال بالمايكروبت عبر البلوتوث، وإتقان أساسيات الاتصال اللاسلكي. صُنع بـ ❤️ للمتعلمين الصغار.',
+    learnExplorer: 'اخترع صامويل مورس شفرة مورس سنة 1836 للتلغراف. كل حرف هو سلسلة من النقاط (·) والشرطات (—). التوقيت: النقطة = وحدة واحدة، الشرطة = 3 وحدات، بين الحروف = 3 وحدات، بين الكلمات = 7 وحدات. تُقاس السرعة بالكلمات في الدقيقة (WPM).',
+    learnDeveloper: 'مورس ترميز ثنائي متغير الطول يشبه ترميز هوفمان. الحروف الشائعة (E=·، T=—) لها أقصر الرموز. برمزين فقط يُمثَّل كشجرة ثنائية: اليسار = نقطة، اليمين = شرطة. معيار ITU-R M.1677. يمكن التقاطه تحت مستوى الضجيج بـ 10 ديسيبل، أفضل من الصوت.',
+    encodeNewb: 'اكتب اسمك في الأسفل وشاهده يتحول إلى نقاط وشرطات! كأنك تكتب رسالة سرية. جرّب كتابة SOS أولاً!',
+    encodeExplorer: 'يحوّل المُرمِّز كل حرف إلى رمزه في مورس. تُفصل الحروف بمسافات والكلمات بـ « / ». الحرف غير المعروف يظهر « ? ».',
+    encodeDeveloper: 'بحث O(1) لكل حرف. الوميض المرئي يستعمل OscillatorNode من Web Audio API. البلوتوث يرسل UTF-8 عبر خدمة Nordic UART.',
+    decodeNewb: 'عندك رسالة مورس سرية؟ الصقها هنا بالنقاط (.) والشرطات (-). مسافة بين الحروف وخط مائل (/) بين الكلمات!',
+    decodeExplorer: 'يربط فك الترميز كل مجموعة نقاط وشرطات بحرف عبر جدول عكسي. الفواصل: مسافة بين الحروف، « / » بين الكلمات.',
+    tapNewb: 'اضغط على الزر الكبير! ضغطة قصيرة = نقطة، ضغطة طويلة = شرطة. انتظر قليلاً بين الحروف، مثل عامل التلغراف!',
+    tapExplorer: 'العتبات: ضغطة < 200 ms = نقطة، ضغطة ≥ 200 ms = شرطة. توقف ≥ 600 ms = نهاية حرف. توقف ≥ 1400 ms = نهاية كلمة. توقيت Farnsworth.',
+    listenNewb: 'اكتب أي كلمة واضغط تشغيل لتسمعها صفارات! صفارة قصيرة = نقطة، صفارة طويلة = شرطة، تماماً كما يسمع مشغّلو الراديو!',
+    microbitNewb: 'المايكروبت حاسوب صغير يتحدث مع هذا التطبيق عبر البلوتوث، مثل جهاز لاسلكي سري! اضغط اتصال ثم أرسل رسائل مورس!',
+    microbitExplorer: 'يستعمل البلوتوث خدمة Nordic UART (NUS) كاتصال تسلسلي. يرسل التطبيق النقاط والشرطات نصاً. يتحكم المايكروبت في الطنان والأضواء. المدى ~10 م = أمان مادي!',
+    microbitDeveloper: 'تتيح Web Bluetooth API خدمات GATT. معرّفات NUS: الخدمة 6E400001، TX (notify) 6E400003، RX (write) 6E400002. UTF-8 بحزم من 20 بايت. الزران A/B يرسلان . و - عبر TX.',
+    inputText: 'النص المُدخل',
+    inputMorse: 'شفرة مورس المُدخلة',
+    sendBle: 'أرسل إلى المايكروبت',
+    sendMorse: 'أرسل مورس',
+    device: 'الجهاز:',
+    bleConnection: 'اتصال البلوتوث',
+    simulator: 'المحاكي',
+    simDesc: 'مايكروبت افتراضي، جرّب بدون جهاز!',
+    received: 'المستلم من المايكروبت',
+    firmwareCode: 'برنامج المايكروبت (MicroPython)',
+    copyCode: 'انسخ الشفرة',
+    dot: 'نقطة ·',
+    dash: 'شرطة —',
+    currentMorse: 'مورس الحالي',
+    decodedText: 'النص المفكوك',
+    message: 'الرسالة',
+    letterQuiz: 'اختبار الحروف',
+    wordDecode: 'فك كلمة',
+    speedRound: 'جولة السرعة',
+    sosChallenge: 'تحدي SOS',
+    glossary: 'معجم مورس',
+    learningPath: 'مسار التعلم',
+    securityEthics: 'الأمان والأخلاق',
+    troubleshoot: 'حل المشاكل',
+    activityLog: 'سجل النشاط',
+    eventsMsg: 'الأحداث والرسائل',
+    bleHint: 'يتطلب Chrome أو Edge. تأكد أن المايكروبت يحمل برنامج مورس.',
+    decodeHint: 'استعمل · أو . للنقطة، — أو - للشرطة، مسافة بين الحروف، / بين الكلمات',
+    securityText: 'شفرة مورس ترميز وليست تشفيراً: كل من يعرف الشفرة يستطيع قراءة رسالتك! البلوتوث قصير المدى (~10 م) مما يوفر أماناً مادياً. تواصل دائماً باحترام، حتى بالشفرة!',
+    troubleshootText: 'البلوتوث لا يتصل؟ استعمل Chrome أو Edge، فعّل البلوتوث، وحمّل برنامج MicroPython. لا يوجد صوت؟ انقر على الصفحة أولاً: المتصفحات تحتاج تفاعلاً من المستخدم لتشغيل الصوت.',
+    step1: 'تعلّم أبجدية مورس في تبويب تعلّم',
+    step2: 'رمّز اسمك في تبويب ترميز',
+    step3: 'جرّب نقر SOS في مختبر النقر',
+    step4: 'استمع إلى الرسائل في محطة الاستماع',
+    step5: 'اربط المايكروبت عبر البلوتوث',
+    step6: 'انجح في اختبارات منطقة التحدي!',
+    awesome: '🔥 سلسلة رائعة!',
+    sosSuccess: '🆘 SOS ممتاز!',
+    sosFail: 'هذا ليس SOS. جرّب: ··· ——— ···',
+    timeUp: '⏰ انتهى الوقت!',
+    encodePh: 'اكتب هنا... مثلاً SOS',
+    decodePh: '·· ·— — / ···· ·',
+    listenPh: 'اكتب رسالة...',
+    bleSendPh: 'اكتب رسالة...',
+    chQuiz: 'ما هذا الحرف؟',
+    chWord: 'فك هذه الكلمة! اكتب جوابك:',
+    chSpeed: '⚡ بسرعة! أي حرف؟',
+    chSos: 'انقر نمط SOS في الأسفل! (··· ——— ···)',
+    chCheck: '🆘 تحقق',
+    tNotConnected: 'غير متصل بالمايكروبت',
+    tNoBle: 'Web Bluetooth غير متوفر',
+    tConnected: 'تم الاتصال بالمايكروبت!',
+    tDisconnected: 'تم قطع الاتصال',
+    wpm: 'كلمة/د',
+    kSpace: 'المسافة',
+    aLang: 'اللغة',
+    aTheme: 'المظهر',
+    aLevel: 'المستوى',
+    aHelp: 'مساعدة',
+    aClose: 'إغلاق',
+    lnkReadme: '📖 تعريف (README، بالإنجليزية)',
+    lnkHowto: '📘 دليل الاستعمال (بالإنجليزية)',
+    lnkChanges: '📋 الجديد (بالإنجليزية)',
+    lPlaying: '▶ تشغيل:',
+    lTxBlocked: 'الإرسال متوقف (غير متصل)',
+    lTxError: 'خطأ في الإرسال:',
+    lChunks: 'أجزاء',
+    lNoBle: 'Web Bluetooth غير متوفر. استعمل Chrome أو Edge.',
+    lRequesting: 'البحث عن المايكروبت...',
+    lUnexpected: 'انقطع اتصال الجهاز فجأة',
+    lGatt: 'الاتصال بـ GATT...',
+    lUart: 'فتح خدمة UART...',
+    lNoChars: 'لم يتم العثور على خصائص UART',
+    lConnectedTo: '✅ متصل بـ',
+    lConnFail: 'فشل الاتصال:',
+    lDisconnected: 'تم قطع الاتصال',
+    lReconnecting: 'إعادة الاتصال',
+    lReconnected: 'تمت إعادة الاتصال!',
+    lSent: '📤 أُرسل:',
+    gloss: [
+      ['نقطة (·)', 'إشارة قصيرة: الوحدة الأساسية في شفرة مورس'],
+      ['شرطة (—)', 'إشارة طويلة: 3 أضعاف مدة النقطة'],
+      ['كلمة/د (WPM)', 'كلمات في الدقيقة: قياس السرعة بكلمة «PARIS» كمرجع'],
+      ['Farnsworth', 'طريقة توقيت تُطيل الفواصل بين الحروف للمبتدئين'],
+      ['CW', 'موجة مستمرة: نمط الراديو المستعمل لإرسال مورس'],
+      ['SOS', '··· ——— ···: إشارة استغاثة دولية، وليست اختصاراً'],
+      ['BLE', 'بلوتوث منخفض الطاقة: اتصال لاسلكي قصير المدى للأجهزة الذكية'],
+      ['UART', 'مُرسِل/مُستقبِل غير متزامن عام: بروتوكول اتصال تسلسلي'],
+      ['NUS', 'خدمة Nordic UART: بروتوكول تسلسلي عبر البلوتوث يستعمله المايكروبت'],
+      ['GATT', 'ملف السمات العام: معيار تبادل البيانات في البلوتوث'],
+      ['MTU', 'أقصى وحدة إرسال: أكبر كمية بيانات في حزمة بلوتوث (عادة 20 بايت)'],
+      ['الترميز', 'تحويل البيانات إلى صيغة أخرى: مورس ترميز وليس تشفيراً'],
+    ],
   }
 };
 
@@ -266,6 +531,25 @@ function setLanguage(lang) {
       else el.textContent = s[k];
     }
   });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const k = el.dataset.i18nAria;
+    if (s[k] != null) { el.setAttribute('aria-label', s[k]); if (el.title) el.title = s[k]; }
+  });
+  [['encodeSpeed','encodeSpeedVal'],['listenSpeed','listenSpeedVal']].forEach(([a, b]) => {
+    const sl = $(a), v = $(b);
+    if (sl && v) v.textContent = sl.value + ' ' + s.wpm;
+  });
+  buildGlossary();
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const k = el.dataset.i18nPh;
+    if (s[k] != null) el.placeholder = s[k];
+  });
+  document.querySelectorAll('.lang-flag').forEach(b => {
+    const on = b.dataset.lang === lang;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on);
+  });
+  try { localStorage.setItem('morseLang', lang); } catch {}
   document.querySelectorAll('[data-i18n-opt]').forEach(opt => {
     const k = opt.dataset.i18nOpt;
     if (s[k] != null) opt.textContent = s[k];
@@ -326,7 +610,7 @@ function log(msg, type = 'info') {
   if (!logContainer) return;
   const d = document.createElement('div');
   d.className = `log-line ${type}`;
-  d.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+  d.textContent = `[${new Date().toLocaleTimeString({ en: 'en-GB', fr: 'fr-FR', ar: 'ar-DZ' }[currentLang] || undefined)}] ${msg}`;
   logContainer.appendChild(d);
   logContainer.scrollTop = logContainer.scrollHeight;
   while (logContainer.children.length > 300) logContainer.removeChild(logContainer.firstChild);
@@ -490,7 +774,7 @@ function initEncoder() {
   });
 
   if (speedSlider) speedSlider.addEventListener('input', () => {
-    if (speedVal) speedVal.textContent = speedSlider.value + ' WPM';
+    if (speedVal) speedVal.textContent = speedSlider.value + ' ' + LANG[currentLang].wpm;
   });
 
   if (playBtn) playBtn.addEventListener('click', async () => {
@@ -498,7 +782,7 @@ function initEncoder() {
     const morse = textToMorse(input?.value || 'SOS');
     const wpm = parseInt(speedSlider?.value || 15);
     playBtn.disabled = true;
-    log(`▶ Playing: ${input?.value || 'SOS'}`, 'tx');
+    log(`${LANG[currentLang].lPlaying} ${input?.value || 'SOS'}`, 'tx');
     await playMorseAudio(morse, wpm);
     playBtn.disabled = false;
   });
@@ -686,7 +970,7 @@ function initListenStation() {
     if (freqVal) freqVal.textContent = freqSlider.value + ' Hz';
   });
   if (speedSlider) speedSlider.addEventListener('input', () => {
-    if (speedVal) speedVal.textContent = speedSlider.value + ' WPM';
+    if (speedVal) speedVal.textContent = speedSlider.value + ' ' + LANG[currentLang].wpm;
   });
 
   function buildTimeline(morse) {
@@ -711,7 +995,7 @@ function initListenStation() {
     const wpm = parseInt(speedSlider?.value || 15);
     buildTimeline(morse);
     playBtn.disabled = true;
-    log(`🔊 Playing: ${text}`, 'tx');
+    log(`🔊 ${LANG[currentLang].lPlaying.replace('▶ ', '')} ${text}`, 'tx');
 
     const tlElements = timeline?.children;
     await playMorseAudio(morse, wpm, freq, (idx, active) => {
@@ -779,8 +1063,8 @@ function onUartNotification(event) {
 
 function sendBle(data) {
   if (!writeChar || !isConnected) {
-    log('TX blocked (not connected)', 'error');
-    showToast('Not connected to micro:bit', 'error');
+    log(LANG[currentLang].lTxBlocked, 'error');
+    showToast(LANG[currentLang].tNotConnected, 'error');
     return;
   }
   const enc = new TextEncoder();
@@ -789,7 +1073,7 @@ function sendBle(data) {
   if (bytes.byteLength <= BLE_MTU_PAYLOAD) {
     writeChar.writeValue(bytes)
       .then(() => log(`📤 TX: ${data}`, 'tx'))
-      .catch(err => log(`TX error: ${err}`, 'error'));
+      .catch(err => log(`${LANG[currentLang].lTxError} ${err}`, 'error'));
   } else {
     let offset = 0;
     const chunks = [];
@@ -800,20 +1084,20 @@ function sendBle(data) {
     let chain = Promise.resolve();
     chunks.forEach(chunk => { chain = chain.then(() => writeChar.writeValue(chunk)); });
     chain
-      .then(() => log(`📤 TX: ${data} (${chunks.length} chunks)`, 'tx'))
-      .catch(err => log(`TX error: ${err}`, 'error'));
+      .then(() => log(`📤 TX: ${data} (${chunks.length} ${LANG[currentLang].lChunks})`, 'tx'))
+      .catch(err => log(`${LANG[currentLang].lTxError} ${err}`, 'error'));
   }
 }
 
 async function bleConnect() {
   try {
     if (!navigator.bluetooth) {
-      log('Web Bluetooth not available. Use Chrome or Edge.', 'error');
-      showToast('Web Bluetooth not available', 'error');
+      log(LANG[currentLang].lNoBle, 'error');
+      showToast(LANG[currentLang].tNoBle, 'error');
       return;
     }
 
-    log('Requesting micro:bit device...', 'info');
+    log(LANG[currentLang].lRequesting, 'info');
 
     btDevice = await navigator.bluetooth.requestDevice({
       filters: [{ namePrefix: 'BBC micro:bit' }],
@@ -821,15 +1105,15 @@ async function bleConnect() {
     });
 
     btDevice.addEventListener('gattserverdisconnected', () => {
-      log('Device disconnected unexpectedly', 'error');
+      log(LANG[currentLang].lUnexpected, 'error');
       setStatus(false);
       attemptReconnect();
     });
 
-    log('Connecting GATT...', 'info');
+    log(LANG[currentLang].lGatt, 'info');
     btServer = await btDevice.gatt.connect();
 
-    log('Getting UART service...', 'info');
+    log(LANG[currentLang].lUart, 'info');
     uartService = await btServer.getPrimaryService(UART_SERVICE_UUID);
 
     const chars = await uartService.getCharacteristics();
@@ -857,7 +1141,7 @@ async function bleConnect() {
     }
 
     if (!notifyChar || !writeChar) {
-      log('UART characteristics not found', 'error');
+      log(LANG[currentLang].lNoChars, 'error');
       setStatus(false);
       return;
     }
@@ -869,13 +1153,13 @@ async function bleConnect() {
     if (name && btDevice.name) name.textContent = btDevice.name;
 
     setStatus(true);
-    log('✅ Connected to ' + (btDevice.name || 'micro:bit'), 'success');
-    showToast('Connected to micro:bit!', 'success');
+    log(LANG[currentLang].lConnectedTo + ' ' + (btDevice.name || 'micro:bit'), 'success');
+    showToast(LANG[currentLang].tConnected, 'success');
 
     sendBle('HELLO');
   } catch (err) {
     console.error(err);
-    log('Connection failed: ' + err, 'error');
+    log(LANG[currentLang].lConnFail + ' ' + err, 'error');
     setStatus(false);
   }
 }
@@ -889,9 +1173,9 @@ async function bleDisconnect() {
     if (btDevice && btDevice.gatt && btDevice.gatt.connected) btDevice.gatt.disconnect();
   } catch (e) { console.error(e); }
   finally {
-    log('Disconnected', 'info');
+    log(LANG[currentLang].lDisconnected, 'info');
     setStatus(false);
-    showToast('Disconnected', 'info');
+    showToast(LANG[currentLang].tDisconnected, 'info');
   }
 }
 
@@ -901,7 +1185,7 @@ async function attemptReconnect() {
     return;
   }
   reconnectAttempts++;
-  log(`Reconnecting (${reconnectAttempts}/${MAX_RECONNECT})...`, 'info');
+  log(`${LANG[currentLang].lReconnecting} (${reconnectAttempts}/${MAX_RECONNECT})...`, 'info');
   await sleep(2000);
   try {
     btServer = await btDevice.gatt.connect();
@@ -922,7 +1206,7 @@ async function attemptReconnect() {
     notifyChar.addEventListener('characteristicvaluechanged', onUartNotification);
     setStatus(true);
     reconnectAttempts = 0;
-    log('Reconnected!', 'success');
+    log(LANG[currentLang].lReconnected, 'success');
   } catch { attemptReconnect(); }
 }
 
@@ -941,7 +1225,7 @@ function initBLE() {
     if (!text) return;
     const morse = textToMorse(text);
     sendBle(morse);
-    log(`📤 Sent: "${text}" → ${morse}`, 'tx');
+    log(`${LANG[currentLang].lSent} "${text}" → ${morse}`, 'tx');
     // Also play on sim
     simPlayMorse(morse);
   });
@@ -1121,7 +1405,7 @@ function nextChallenge() {
     challengeAnswer = correct;
     const morse = MORSE_TABLE[correct];
     if (morseEl) morseEl.textContent = morse.replace(/\./g, '·').replace(/-/g, '—');
-    if (hintEl) hintEl.textContent = 'Which letter is this?';
+    if (hintEl) hintEl.textContent = LANG[currentLang].chQuiz;
 
     // Generate options (4 choices)
     const options = new Set([correct]);
@@ -1142,7 +1426,7 @@ function nextChallenge() {
     challengeAnswer = word;
     const morse = textToMorse(word);
     if (morseEl) morseEl.textContent = morse.replace(/\./g, '·').replace(/-/g, '—');
-    if (hintEl) hintEl.textContent = 'Decode this word! Type your answer:';
+    if (hintEl) hintEl.textContent = LANG[currentLang].chWord;
 
     const inputDiv = document.createElement('div');
     inputDiv.className = 'input-row';
@@ -1172,7 +1456,7 @@ function nextChallenge() {
     challengeAnswer = correct;
     const morse = MORSE_TABLE[correct];
     if (morseEl) morseEl.textContent = morse.replace(/\./g, '·').replace(/-/g, '—');
-    if (hintEl) hintEl.textContent = '⚡ Quick! Which letter?';
+    if (hintEl) hintEl.textContent = LANG[currentLang].chSpeed;
 
     let timeLeft = 10;
     if (timerEl) timerEl.textContent = `⏰ ${timeLeft}s`;
@@ -1202,7 +1486,7 @@ function nextChallenge() {
 
   } else if (challengeMode === 'sos') {
     if (morseEl) morseEl.textContent = '? ? ?';
-    if (hintEl) hintEl.textContent = 'Tap the SOS pattern below! (··· ——— ···)';
+    if (hintEl) hintEl.textContent = LANG[currentLang].chSos;
 
     const inputDiv = document.createElement('div');
     inputDiv.className = 'input-row';
@@ -1214,7 +1498,7 @@ function nextChallenge() {
     inp.style.fontFamily = "'JetBrains Mono', monospace";
     const submitBtn = document.createElement('button');
     submitBtn.className = 'primary';
-    submitBtn.textContent = '🆘 Check';
+    submitBtn.textContent = LANG[currentLang].chCheck;
     submitBtn.addEventListener('click', () => {
       const val = inp.value.replace(/·/g, '.').replace(/—/g, '-').replace(/\s+/g, ' ').trim();
       const isSos = val === '... --- ...' || val === '...---...' || morseToText(val).trim() === 'SOS';
@@ -1278,20 +1562,8 @@ function updateScoreDisplay() {
 function buildGlossary() {
   const container = $('glossaryContent');
   if (!container) return;
-  const terms = [
-    ['Dit (·)', 'Short signal — the basic unit of Morse code'],
-    ['Dah (—)', 'Long signal — 3x the length of a dit'],
-    ['WPM', 'Words Per Minute — speed measurement using "PARIS" as reference word'],
-    ['Farnsworth', 'Timing method that slows gaps between characters for learners'],
-    ['CW', 'Continuous Wave — the radio mode used for Morse transmission'],
-    ['SOS', '··· ——— ··· — international distress signal, not an acronym'],
-    ['BLE', 'Bluetooth Low Energy — short-range wireless for IoT devices'],
-    ['UART', 'Universal Async Receiver/Transmitter — serial communication protocol'],
-    ['NUS', 'Nordic UART Service — BLE serial protocol used by micro:bit'],
-    ['GATT', 'Generic Attribute Profile — BLE data exchange standard'],
-    ['MTU', 'Maximum Transmission Unit — max data per BLE packet (usually 20 bytes)'],
-    ['Encoding', 'Converting data to another format — Morse is encoding, NOT encryption'],
-  ];
+  container.innerHTML = '';
+  const terms = LANG[currentLang].gloss || LANG.en.gloss;
   terms.forEach(([term, def]) => {
     const item = document.createElement('div');
     item.className = 'glossary-item';
@@ -1332,6 +1604,7 @@ function init() {
   // Lang/Theme/Level
   const langSel = $('langSelect');
   if (langSel) langSel.addEventListener('change', () => setLanguage(langSel.value));
+  document.querySelectorAll('.lang-flag').forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.lang)));
   const themeSel = $('themeSelect');
   if (themeSel) themeSel.addEventListener('change', () => setTheme(themeSel.value));
   const levelSel = $('levelSelect');
@@ -1358,6 +1631,9 @@ function init() {
   setLevel('newb');
 
   // Ready
+  let savedLang = null;
+  try { savedLang = localStorage.getItem('morseLang'); } catch {}
+  if (savedLang && LANG[savedLang] && savedLang !== 'en') setLanguage(savedLang);
   log(LANG[currentLang].ready, 'success');
 
   // Help FAB + Modal
