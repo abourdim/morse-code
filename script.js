@@ -1633,6 +1633,8 @@ function init() {
   // Ready
   let savedLang = null;
   try { savedLang = localStorage.getItem('morseLang'); } catch {}
+  const urlLang = new URLSearchParams(location.search).get('lang');
+  if (urlLang && LANG[urlLang]) savedLang = urlLang;
   if (savedLang && LANG[savedLang] && savedLang !== 'en') setLanguage(savedLang);
   log(LANG[currentLang].ready, 'success');
 
