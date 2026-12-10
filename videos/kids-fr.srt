@@ -1,0 +1,91 @@
+1
+00:00:01,699 --> 00:00:02,624
+Bonjour !
+
+2
+00:00:03,169 --> 00:00:08,481
+Aujourd'hui, on va parler en code Morse, avec des bips, de la lumière, et un micro:bit !
+
+3
+00:00:10,839 --> 00:00:22,438
+Avec Morse Kids Lab, tu peux apprendre l'alphabet, transformer un mot en Morse, décoder un message, taper ton code, écouter les bips, piloter le micro:bit, relever des défis, et trouver de l'aide !
+
+4
+00:00:24,803 --> 00:00:29,576
+Le Morse n'a que deux signes : le point, un bip court, et le trait, un bip long.
+
+5
+00:00:30,121 --> 00:00:31,658
+Chaque lettre a son code.
+
+6
+00:00:32,204 --> 00:00:33,472
+E, c'est un point.
+
+7
+00:00:34,018 --> 00:00:35,469
+T, c'est un trait.
+
+8
+00:00:36,015 --> 00:00:38,142
+Et A, c'est point, trait.
+
+9
+00:00:40,519 --> 00:00:43,503
+Le message le plus célèbre, c'est S O S.
+
+10
+00:00:43,215 --> 00:00:45,733
+Trois points, trois traits, trois points.
+
+11
+00:00:46,278 --> 00:00:49,028
+Les marins l'envoyaient avec une lampe pour appeler à l'aide.
+
+12
+00:00:51,387 --> 00:00:55,645
+Dans l'onglet Taper, un appui court fait un point, et un appui long fait un trait.
+
+13
+00:00:56,202 --> 00:00:59,162
+Fais une petite pause, et l'appli devine ta lettre !
+
+14
+00:01:01,511 --> 00:01:08,808
+Pour le micro:bit, on ouvre MakeCode, on colle le programme Bluetooth de l'atelier, puis on glisse le fichier .hex sur le micro:bit.
+
+15
+00:01:09,353 --> 00:01:10,033
+Prêt !
+
+16
+00:01:12,403 --> 00:01:16,502
+Dans l'onglet micro:bit, clique sur Connecter, et choisis ta carte.
+
+17
+00:01:17,047 --> 00:01:20,692
+Écris un mot : le micro:bit le bipe et le fait clignoter.
+
+18
+00:01:21,238 --> 00:01:24,687
+Avec les boutons A et B, c'est toi qui envoies des points et des traits !
+
+19
+00:01:27,039 --> 00:01:28,245
+Prêt pour les défis ?
+
+20
+00:01:28,790 --> 00:01:33,502
+Devine des lettres, décode des mots, fais la course contre la montre, et bats ton record !
+
+21
+00:01:35,867 --> 00:01:38,312
+Tout est gratuit, dans ton navigateur.
+
+22
+00:01:38,856 --> 00:01:40,872
+Le livret de l'atelier t'attend aussi.
+
+23
+00:01:41,417 --> 00:01:43,102
+À toi de parler en Morse !

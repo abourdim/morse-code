@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Parle en Morse · vidéo enfants</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+/* 1920x1080 stage. Every animation is computed from the time t by render(t) below,
+   so render.mjs can capture any frame exactly. Open in a browser to preview (space = play/pause, ←/→ = seek). */
+:root{
+  --ink:#1d2552; --soft:#3b4470; --line:#9aa3b2; --accent:#b0101e;
+  --blue:#2f55e0; --green:#16a34a; --purple:#6d28d9; --yellow:#ffd23f; --lamp:#ffe14d;
+  --app:#0b1226; --app2:#111a33; --appline:#1e293b; --apptext:#e2e8f0; --appmuted:#94a3b8;
+  --kid:"Baloo Bhaijaan 2","Comic Sans MS",system-ui,sans-serif;
+  --ui:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#222}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:linear-gradient(160deg,#f4f5f7 0%,#dfe3e8 55%,#c9cfd8 100%);color:var(--ink);font-family:var(--kid)}
+#stage::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(560px 520px at 92% 110%,#ffffff60 0,transparent 70%),
+  radial-gradient(640px 440px at -5% -10%,#ffffff90 0,transparent 70%)}
+#chrome{position:absolute;top:44px;right:64px;display:flex;align-items:center;gap:22px;z-index:20}
+.pill{font:800 22px var(--ui);letter-spacing:.06em;color:#fff;background:var(--ink);padding:9px 20px;border-radius:99px}
+.brand{display:flex;align-items:center;gap:12px;font:700 26px var(--ui);color:var(--ink)}
+.brand img{height:58px}
+#dots{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:20}
+#dots i{width:14px;height:14px;border-radius:50%;background:#fffc}
+#dots i.on{background:var(--ink);width:40px;border-radius:7px}
+#dots i.done{background:var(--accent)}
+
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+.head{position:absolute;top:44px;left:80px;max-width:1150px}
+.eyebrow{font:800 24px var(--ui);letter-spacing:.12em;text-transform:uppercase}
+.title{font-weight:800;font-size:84px;line-height:1.02;margin-top:6px}
+.pop{opacity:0}
+.big{font-weight:800}
+.card{background:#fff;border-radius:34px;box-shadow:0 10px 0 var(--line),0 18px 40px rgba(29,37,82,.08)}
+.lab{font-weight:700;font-size:40px;line-height:1.1}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.abs{position:absolute}
+.center{display:flex;align-items:center;justify-content:center}
+
+/* Morse marks: a dot is a round mark, a dash a long bar */
+.mk{display:inline-flex;align-items:center;gap:var(--g,14px);direction:ltr}
+.mk b{display:block;height:var(--s,34px);border-radius:99px;background:var(--ink)}
+.mk b.d{width:var(--s,34px)} .mk b.l{width:calc(var(--s,34px)*3)}
+.mk b.on{background:var(--accent);box-shadow:0 0 0 6px #fff,0 0 22px var(--accent)}
+.mk.dark b{background:#3a4566} .mk.dark b.on{background:var(--lamp);box-shadow:0 0 18px var(--lamp)}
+.letter{font:800 120px var(--mono);line-height:1;color:var(--ink)}
+/* the signal lamp */
+.lamp{position:absolute;border-radius:50%;background:#5a3a3a;border:14px solid var(--ink)}
+.lamp.on{background:var(--lamp);box-shadow:0 0 60px 20px #ffe14dcc,0 0 0 14px var(--ink)}
+/* the app, in its dark theme */
+.app{position:absolute;background:var(--app);border:3px solid var(--appline);border-radius:30px;color:var(--apptext);font-family:var(--ui);box-shadow:0 18px 40px rgba(29,37,82,.25)}
+.abtn{display:inline-flex;align-items:center;gap:12px;font:800 30px var(--ui);color:#fff;border-radius:18px;padding:18px 30px;border:3px solid var(--appline);background:var(--app2)}
+.abtn.go{background:var(--green);border-color:var(--green);color:#04210f}
+.abtn.bt{background:var(--blue);border-color:var(--blue)}
+.abtn.hot{box-shadow:0 0 0 6px #fff,0 0 0 12px var(--accent)}
+.chip{display:inline-flex;align-items:center;gap:12px;font:800 28px var(--ui);letter-spacing:.04em;border-radius:99px;padding:10px 22px;border:3px solid}
+.pkt{position:absolute;font:700 34px var(--mono);padding:12px 20px;border-radius:16px;white-space:nowrap;direction:ltr}
+/* micro:bit board */
+.mb{direction:ltr;position:absolute;background:#1f2440;border-radius:30px;display:flex;align-items:center;justify-content:center;gap:28px;padding:26px}
+.mb .g{display:grid;grid-template-columns:repeat(5,var(--c,30px));gap:var(--cg,14px)}
+.mb .btn{width:var(--bs,60px);height:var(--bs,60px);border-radius:50%;background:#0c0f20;border:6px solid #6b7394;color:#fff;font:800 calc(var(--bs,60px)*.42) var(--ui);display:flex;align-items:center;justify-content:center}
+.mb .btn.hot{border-color:var(--lamp);box-shadow:0 0 18px var(--lamp)}
+
+html[lang=ar] .head,html[lang=ar] .lab,html[lang=ar] .big,html[lang=ar] .card,html[lang=ar] .pill{direction:rtl}
+html[lang=ar] .eyebrow,html[lang=ar] .pill{font-family:var(--kid);letter-spacing:0}
+html[lang=ar] .eyebrow{font-size:30px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="chrome"><span class="pill">POUR LES ENFANTS</span><span class="brand"><img src="../assets/logo-wdiy.svg" alt="">workshop-diy</span></div>
+  <div id="dots"></div>
+
+  <!-- 1 intro -->
+  <section class="scene" id="s-intro">
+    <img id="i-logo" class="abs pop" src="../assets/logo-wdiy.svg" style="left:150px;top:170px;height:220px" alt="">
+    <div id="i-title" class="abs pop" style="left:150px;top:440px;width:900px">
+      <div class="eyebrow" style="color:var(--accent);font-size:34px">Un atelier micro:bit V2</div>
+      <div class="big" style="font-size:150px;line-height:1">Parle en</div>
+      <div class="big" style="font-size:150px;line-height:1;color:var(--accent)">Morse !</div>
+    </div>
+    <div id="i-lab" class="abs pop chip" style="left:150px;top:860px;border-color:var(--ink);color:var(--ink);background:#fff"><img src="../assets/robot-head.svg" style="height:40px" alt="">MORSE KIDS LAB</div>
+    <div id="i-lamp" class="lamp pop" style="left:1260px;top:250px;width:380px;height:380px"></div>
+    <div id="i-strip" class="abs pop card center" style="left:1100px;top:720px;width:700px;height:150px"><div id="i-mk" class="mk" style="--s:30px;--g:12px"></div></div>
+    <div id="i-mb" class="mb pop" style="left:1640px;top:110px;--c:20px;--cg:8px;padding:16px"><div class="g" id="i-g"></div></div>
+    <img id="i-robot" class="abs pop" src="../assets/robot-wow.svg" style="left:1040px;top:110px;height:150px" alt="">
+  </section>
+
+  <!-- 2 tour -->
+  <section class="scene" id="s-tour">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Morse Kids Lab</div><div class="title">Tout ce que fait l'appli</div></div>
+    <div id="t-learn" class="abs pop card center" style="left:80px;top:270px;width:420px;height:360px;flex-direction:column;gap:16px"><div id="t-learn-v" class="center" style="height:230px;flex-direction:column;gap:16px"></div><span class="lab" style="font-size:36px">Apprendre</span></div>
+    <div id="t-encode" class="abs pop card center" style="left:530px;top:270px;width:420px;height:360px;flex-direction:column;gap:16px"><div id="t-encode-v" class="center" style="height:230px;flex-direction:column;gap:16px"></div><span class="lab" style="font-size:36px">Encoder</span></div>
+    <div id="t-decode" class="abs pop card center" style="left:980px;top:270px;width:420px;height:360px;flex-direction:column;gap:16px"><div id="t-decode-v" class="center" style="height:230px;flex-direction:column;gap:16px"></div><span class="lab" style="font-size:36px">Décoder</span></div>
+    <div id="t-tap" class="abs pop card center" style="left:1430px;top:270px;width:420px;height:360px;flex-direction:column;gap:16px"><div id="t-tap-v" class="center" style="height:230px;flex-direction:column;gap:16px"></div><span class="lab" style="font-size:36px">Taper</span></div>
+    <div id="t-listen" class="abs pop card center" style="left:80px;top:660px;width:420px;height:360px;flex-direction:column;gap:16px"><div id="t-listen-v" class="center" style="height:230px"></div><span class="lab" style="font-size:36px">Écouter</span></div>
+    <div id="t-mb" class="abs pop card center" style="left:530px;top:660px;width:420px;height:360px;flex-direction:column;gap:16px"><div id="t-mb-v" class="center" style="height:230px;position:relative;width:360px"></div><span class="lab" style="font-size:36px">micro:bit</span></div>
+    <div id="t-defi" class="abs pop card center" style="left:980px;top:660px;width:420px;height:360px;flex-direction:column;gap:16px"><div id="t-defi-v" class="center" style="height:230px;flex-direction:column;gap:14px"></div><span class="lab" style="font-size:36px">Défis</span></div>
+    <div id="t-aide" class="abs pop card center" style="left:1430px;top:660px;width:420px;height:360px;flex-direction:column;gap:16px"><div id="t-aide-v" class="center" style="height:230px;gap:20px"></div><span class="lab" style="font-size:36px">Aide</span></div>
+  </section>
+
+  <!-- 3 code -->
+  <section class="scene" id="s-code">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Le code</div><div class="title">Deux signes, c'est tout</div></div>
+    <div id="c-pt" class="abs pop card center" style="left:120px;top:290px;width:520px;height:300px;flex-direction:column;gap:26px"><div class="mk" style="--s:80px"><b class="d"></b></div><span class="lab">point = bip court</span></div>
+    <div id="c-tr" class="abs pop card center" style="left:120px;top:640px;width:520px;height:300px;flex-direction:column;gap:26px"><div class="mk" style="--s:80px"><b class="l"></b></div><span class="lab">trait = bip long</span></div>
+    <div id="c-e" class="abs pop card" style="left:760px;top:290px;width:1040px;height:200px;display:flex;align-items:center;gap:80px;padding:0 70px;direction:ltr"><span class="letter">E</span><div id="c-e-m" class="mk" style="--s:56px;--g:22px"></div></div>
+    <div id="c-t" class="abs pop card" style="left:760px;top:515px;width:1040px;height:200px;display:flex;align-items:center;gap:80px;padding:0 70px;direction:ltr"><span class="letter">T</span><div id="c-t-m" class="mk" style="--s:56px;--g:22px"></div></div>
+    <div id="c-a" class="abs pop card" style="left:760px;top:740px;width:1040px;height:200px;display:flex;align-items:center;gap:80px;padding:0 70px;direction:ltr"><span class="letter">A</span><div id="c-a-m" class="mk" style="--s:56px;--g:22px"></div></div>
+  </section>
+
+  <!-- 4 sos -->
+  <section class="scene" id="s-sos">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Le message célèbre</div><div class="title">S · O · S</div></div>
+    <div id="o-strip" class="abs pop card" style="left:100px;top:330px;width:1100px;height:420px;display:flex;align-items:center;justify-content:space-around;direction:ltr;padding:0 30px">
+      <div class="center" style="flex-direction:column;gap:34px"><span id="o-L0" class="letter">S</span><div id="o-m0" class="mk" style="--s:44px;--g:16px"></div></div>
+      <div class="center" style="flex-direction:column;gap:34px"><span id="o-L1" class="letter">O</span><div id="o-m1" class="mk" style="--s:44px;--g:16px"></div></div>
+      <div class="center" style="flex-direction:column;gap:34px"><span id="o-L2" class="letter">S</span><div id="o-m2" class="mk" style="--s:44px;--g:16px"></div></div>
+    </div>
+    <div id="o-lab" class="abs pop chip" style="left:100px;top:800px;border-color:var(--ink);color:var(--ink);background:#fff;font-size:34px"><span id="o-labt">3 points · 3 traits · 3 points</span></div>
+    <div id="o-lampbox" class="abs pop" style="left:1320px;top:280px;width:500px;height:700px">
+      <svg width="500" height="700" viewBox="0 0 500 700">
+        <rect x="190" y="380" width="120" height="260" rx="16" fill="#1d2552"/>
+        <rect x="120" y="620" width="260" height="50" rx="16" fill="#1d2552"/>
+        <rect x="90" y="120" width="320" height="280" rx="40" fill="#1d2552"/>
+      </svg>
+      <div id="o-lamp" class="lamp" style="left:130px;top:150px;width:240px;height:220px;border-radius:40px;border-width:0"></div>
+    </div>
+  </section>
+
+  <!-- 5 tap -->
+  <section class="scene" id="s-tap">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Taper</div><div class="title">Court ou long ?</div></div>
+    <div id="p-app" class="app" style="left:100px;top:270px;width:1100px;height:720px;padding:40px">
+      <div style="font:800 28px var(--ui);letter-spacing:.06em">TAPER</div>
+      <div style="display:flex;gap:50px;align-items:center;margin-top:36px">
+        <div id="p-btn" class="center" style="width:300px;height:300px;border-radius:50%;background:#3b1b22;border:10px solid #ff6b6b;font:800 44px var(--ui);color:#fff">TAP</div>
+        <div style="flex:1">
+          <div style="font:700 24px var(--ui);color:var(--appmuted)">signal</div>
+          <div id="p-wave" style="height:120px;margin-top:14px;background:#050a18;border-radius:16px;position:relative;overflow:hidden"></div>
+          <div id="p-mk" class="mk dark" style="--s:44px;--g:18px;margin-top:40px;height:50px"></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:30px;margin-top:50px">
+        <span style="font:700 26px var(--ui);color:var(--appmuted)">lettre :</span><span id="p-let" class="mono" style="font-size:110px;font-weight:700;color:#ffe14d;line-height:1">?</span>
+      </div>
+    </div>
+    <div id="p-c" class="abs pop card center" style="left:1290px;top:300px;width:520px;height:170px;gap:40px"><div class="mk" style="--s:56px"><b class="d"></b></div><span class="lab">appui court</span></div>
+    <div id="p-l" class="abs pop card center" style="left:1290px;top:500px;width:520px;height:170px;gap:40px"><div class="mk" style="--s:56px"><b class="l"></b></div><span class="lab">appui long</span></div>
+    <div id="p-p" class="abs pop card center" style="left:1290px;top:700px;width:520px;height:170px;gap:30px"><img src="../assets/robot-calm.svg" style="height:100px" alt=""><span class="lab">une pause = une lettre</span></div>
+    <svg id="p-cur" class="abs" style="left:0;top:0" width="70" height="90" viewBox="0 0 70 90"><path d="M6 4 L6 70 L22 56 L34 84 L46 78 L34 52 L56 52 Z" fill="#fff" stroke="#1d2552" stroke-width="6" stroke-linejoin="round"/></svg>
+  </section>
+
+  <!-- 6 programme -->
+  <section class="scene" id="s-programme">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Le programme</div><div class="title">On remplit le micro:bit</div></div>
+    <div id="g-1" class="abs pop card center" style="left:120px;top:330px;width:460px;height:380px;flex-direction:column;gap:20px"><img src="../assets/robot-head.svg" style="height:170px" alt=""><span class="lab">MakeCode</span><span class="mono" style="font-size:26px;color:var(--soft)">makecode.microbit.org</span></div>
+    <div id="g-2" class="abs pop card center" style="left:730px;top:330px;width:460px;height:380px;flex-direction:column;gap:20px"><img src="../assets/robot-calm.svg" style="height:170px" alt=""><span class="lab">programme Bluetooth</span><span class="mono" style="font-size:26px;color:var(--soft)">makecode-ble.ts</span></div>
+    <div id="g-3" class="abs pop card center" style="left:1340px;top:330px;width:460px;height:380px;flex-direction:column;gap:20px"><img src="../assets/robot-wow.svg" style="height:170px" alt=""><span class="lab" style="direction:ltr">.hex → micro:bit</span></div>
+    <svg class="abs" style="left:0;top:0" width="1920" height="1080"><path id="g-a1" pathLength="1" d="M600 520 H710" stroke="#b0101e" stroke-width="14" stroke-linecap="round"/><path id="g-a2" pathLength="1" d="M1210 520 H1320" stroke="#b0101e" stroke-width="14" stroke-linecap="round"/></svg>
+    <div id="g-ok" class="abs pop card center" style="left:660px;top:780px;width:600px;height:180px;gap:30px"><div id="g-g" style="display:grid;grid-template-columns:repeat(5,22px);gap:10px"></div><span class="lab" style="font-size:56px;color:var(--green)">Prêt !</span></div>
+  </section>
+
+  <!-- 7 connecter -->
+  <section class="scene" id="s-connecter">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Se connecter</div><div class="title">L'appli parle au micro:bit</div></div>
+    <div class="abs card center" style="left:100px;top:330px;width:480px;height:420px;flex-direction:column;gap:20px"><svg width="260" height="190" viewBox="0 0 220 160"><rect x="30" y="10" width="160" height="110" rx="12" fill="#1d2552"/><rect x="42" y="22" width="136" height="86" rx="6" fill="#5ee0ff"/><path d="M10 128 H210 L196 148 H24 Z" fill="#94a3b8" stroke="#1d2552" stroke-width="5" stroke-linejoin="round"/></svg><div id="k-conn" class="abtn bt" style="font-size:30px;padding:14px 26px">Connecter</div></div>
+    <div id="k-mb" class="mb" style="left:1290px;top:340px;--c:44px;--cg:16px;--bs:84px;padding:40px 36px"><div id="k-a" class="btn">A</div><div class="g" id="k-g"></div><div id="k-b" class="btn">B</div></div>
+    <svg class="abs" style="left:0;top:0" width="1920" height="1080"><g id="k-waves"></g></svg>
+    <div id="k-word" class="abs pop card center" style="left:620px;top:280px;width:620px;height:130px;gap:24px;direction:ltr"><span class="mono" style="font-size:56px;font-weight:700">SOS</span><span style="font:800 40px var(--ui)">→</span><div id="k-wm" class="mk" style="--s:18px;--g:7px"></div></div>
+    <div id="k-pk"></div>
+    <div id="k-ok" class="abs pop chip" style="left:760px;top:880px;border-color:var(--green);color:#16a34a;background:#fff;font-size:36px"><span style="width:20px;height:20px;border-radius:50%;background:var(--green)"></span>Connecté</div>
+    <div id="k-ab" class="abs pop card center" style="left:1290px;top:800px;width:560px;height:120px;gap:30px;direction:ltr"><span class="lab" style="direction:ltr">A =</span><div class="mk" style="--s:40px"><b class="d"></b></div><span class="lab" style="margin-left:30px;direction:ltr">B =</span><div class="mk" style="--s:40px"><b class="l"></b></div></div>
+  </section>
+
+  <!-- 8 defis -->
+  <section class="scene" id="s-defis">
+    <div class="head"><div class="eyebrow" style="color:var(--accent)">Les défis</div><div class="title">À toi de jouer !</div></div>
+    <div id="d-lettres" class="abs pop card center" style="left:80px;top:300px;width:420px;height:400px;flex-direction:column;gap:30px"><div class="mk" style="--s:40px;--g:14px" id="d-lm"></div><span class="lab">Lettres</span></div>
+    <div id="d-mots" class="abs pop card center" style="left:530px;top:300px;width:420px;height:400px;flex-direction:column;gap:30px"><span class="mono" style="font-size:70px;font-weight:700">HI</span><span class="lab">Mots</span></div>
+    <div id="d-montre" class="abs pop card center" style="left:980px;top:300px;width:420px;height:400px;flex-direction:column;gap:30px"><svg width="150" height="150" viewBox="0 0 100 100"><circle cx="50" cy="55" r="38" fill="#fff" stroke="#1d2552" stroke-width="8"/><rect x="42" y="4" width="16" height="10" rx="3" fill="#1d2552"/><line id="d-hand" x1="50" y1="55" x2="50" y2="28" stroke="#b0101e" stroke-width="7" stroke-linecap="round"/></svg><span class="lab">Contre la montre</span></div>
+    <div id="d-sos" class="abs pop card center" style="left:1430px;top:300px;width:420px;height:400px;flex-direction:column;gap:30px"><span class="mono" style="font-size:70px;font-weight:700;color:var(--accent)">SOS</span><span class="lab">Défi SOS</span></div>
+    <div id="d-score" class="abs pop card" style="left:380px;top:770px;width:1160px;height:170px;display:flex;align-items:center;justify-content:space-around;font:800 44px var(--ui)">
+      <span>Score : <b id="d-sc" class="mono">0</b></span><span>Série : <b id="d-st" class="mono">0</b></span><span>Record : <b id="d-rc" class="mono" style="color:var(--accent)">0</b></span>
+    </div>
+  </section>
+
+  <!-- 9 outro -->
+  <section class="scene" id="s-outro">
+    <img id="u-logo" class="abs pop" src="../assets/logo-wdiy.svg" style="left:750px;top:130px;height:300px" alt="">
+    <div id="u-l1" class="abs pop card center" style="left:370px;top:500px;width:1060px;height:120px;gap:20px;font-size:52px;font-weight:800"><img src="../assets/robot-head.svg" style="height:70px" alt=""><span class="mono" style="font-size:44px">abourdim.github.io/morse-code</span></div>
+    <div id="u-l2" class="abs pop card center" style="left:500px;top:660px;width:800px;height:110px;gap:20px;font-size:44px;font-weight:800"><img src="../assets/robot-calm.svg" style="height:70px" alt="">Le livret gratuit</div>
+    <div id="u-fin" class="abs pop center big" style="left:0;width:1440px;top:820px;font-size:90px;color:var(--accent)">Parle en Morse !</div>
+    <div id="u-lamp" class="lamp" style="left:110px;top:440px;width:220px;height:220px"></div>
+    <div id="u-qr" class="abs pop card center" style="left:1470px;top:300px;width:400px;flex-direction:column;padding:28px 20px 20px"><img src="../share/qr-app.svg" style="width:340px;height:340px" alt=""><span class="lab" style="font-size:40px;color:var(--accent);margin-top:8px">Scanne-moi !</span></div>
+  </section>
+</div>
+
+<script src="morse-table.js"></script>
+<script>
+const LANG=new URLSearchParams(location.search).get('lang')||'fr';
+document.documentElement.lang=LANG;
+document.write('<script src="timeline-'+LANG+'.js"><\/script><script src="scenes-i18n.js"><\/script>');
+</script>
+<script>
+// ---------------------------------------------------------------- helpers
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const easeOut=p=>1-Math.pow(1-p,3);
+const backOut=p=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(p-1,3)+c*Math.pow(p-1,2);};
+const prog=(t,a,d=.5)=>clamp((t-a)/d);
+const DICT=(window.I18N||{})[LANG]||null; window.__untranslated=[];
+const tr=s=>{ if(!DICT) return s; if(s in DICT) return DICT[s]; window.__untranslated.push(s); return s; };
+
+const TL=window.TIMELINE, SC=TL.scenes;
+window.__missing=[];
+let CUR=null;
+function W(key,n=1,fallback=1){ const name=n>1?key+n:key;
+  if(CUR.cues && name in CUR.cues) return CUR.cues[name];
+  window.__missing.push(CUR.id+':'+name); return fallback; }
+function pop(el,t,a,kind='pop'){
+  if(typeof el==='string') el=$(el);
+  const p=prog(t,a,.55);
+  el.style.opacity=clamp(p*2.2);
+  if(kind==='pop') el.style.transform=`scale(${p<=0?.6:lerp(.6,1,backOut(p))})`;
+  else if(kind==='rise') el.style.transform=`translateY(${lerp(60,0,easeOut(p))}px)`;
+  return p;
+}
+const draw=(id,t,a,d=.9)=>{ const p=easeOut(prog(t,a,d)); const el=$(id); el.setAttribute('stroke-dasharray','1 1'); el.setAttribute('stroke-dashoffset',String(1-p)); el.style.opacity=p>0?1:0; return p; };
+
+// ---- Morse, always from the app's own table (morse-table.js is copied from script.js)
+const M=window.MORSE_TABLE;
+const code=w=>w.toUpperCase().split('').map(c=>c===' '?'/':M[c]).join(' ');
+// marks for a code like "... ---": dots, dashes, and a wider gap between letters
+function marks(id,c){ $(id).innerHTML=c.split('').map(s=>s==='.'?'<b class="d"></b>':s==='-'?'<b class="l"></b>':'<i style="width:var(--s,34px)"></i>').join(''); }
+function lit(id,n){ [...$(id).querySelectorAll('b')].forEach((b,i)=>b.classList.toggle('on',i===n)); }
+// the real rhythm: dot = 1 unit, dash = 3, gap inside a letter = 1, between letters = 3, between words = 7
+function schedule(c,u){ const ev=[]; let t=0, k=0;
+  for(const s of c){ if(s==='.'||s==='-'){ const d=s==='.'?u:3*u; ev.push({a:t,b:t+d,k:k++}); t+=d+u; } else if(s===' ') t+=2*u; else if(s==='/') t+=4*u; }
+  return {ev,len:t}; }
+function onAt(sch,x){ const e=sch.ev.find(e=>x>=e.a&&x<e.b); return e?e.k:-1; }
+
+// micro:bit 5x5
+function grid5(id,size){ $(id).innerHTML=Array.from({length:25},()=>`<i style="width:${size}px;height:${size}px;border-radius:5px;background:#5a1d1d;display:block"></i>`).join(''); }
+function set5(id,rows){ [...$(id).children].forEach((c,i)=>{ const on=rows&&rows[Math.floor(i/5)][i%5]==='#'; c.style.background=on?'#ff3b30':'#5a1d1d'; c.style.boxShadow=on?'0 0 12px #ff3b30':'none'; }); }
+const I5={TICK:['.....','....#','...#.','#.#..','.#...'],SMILE:['.....','.#.#.','.....','#...#','.###.'],OFF:['.....','.....','.....','.....','.....'],
+  SDIA:['.....','..#..','.#.#.','..#..','.....'],DIA:['..#..','.#.#.','#...#','.#.#.','..#..'],ASLEEP:['.....','##.##','.....','.###.','.....']};
+
+// ---- build
+const SOS=code('SOS'), SOSU=schedule(SOS,.22);
+marks('i-mk',SOS); grid5('i-g',20); grid5('g-g',22); grid5('k-g',44);
+marks('c-e-m',M.E); marks('c-t-m',M.T); marks('c-a-m',M.A);
+marks('o-m0',M.S); marks('o-m1',M.O); marks('o-m2',M.S);
+marks('k-wm',SOS); marks('d-lm',M.K);
+$('dots').innerHTML=SC.map(()=>'<i></i>').join('');
+// tour visuals
+$('t-learn-v').innerHTML=['A','B','C'].map(l=>`<div style="display:flex;align-items:center;gap:26px;direction:ltr"><span class="mono" style="font-size:44px;font-weight:700;width:40px">${l}</span><div class="mk" style="--s:20px;--g:8px;width:190px">${M[l].split('').map(s=>`<b class="${s==='.'?'d':'l'}"></b>`).join('')}</div></div>`).join('');
+$('t-encode-v').innerHTML=`<span class="mono" style="font-size:60px;font-weight:700">HI</span><span style="font:800 40px var(--ui)">↓</span><div id="t-em" class="mk" style="--s:20px;--g:8px"></div>`; marks('t-em',code('HI'));
+$('t-decode-v').innerHTML=`<div id="t-dm" class="mk" style="--s:24px;--g:10px"></div><span style="font:800 40px var(--ui)">↓</span><span id="t-dl" class="mono" style="font-size:72px;font-weight:700;color:var(--accent)">?</span>`; marks('t-dm',M.A);
+$('t-tap-v').innerHTML=`<div id="t-tb" class="center" style="width:150px;height:150px;border-radius:50%;background:#3b1b22;border:8px solid #ff6b6b;font:800 32px var(--ui);color:#fff">TAP</div>`;
+$('t-listen-v').innerHTML=`<svg width="300" height="200" viewBox="0 0 300 200"><path d="M40 75 H90 L150 25 V175 L90 125 H40 Z" fill="#1d2552"/><g id="t-sw" fill="none" stroke="#b0101e" stroke-width="12" stroke-linecap="round"><path d="M180 70 Q205 100 180 130"/><path d="M210 45 Q250 100 210 155"/><path d="M240 20 Q295 100 240 180"/></g></svg>`;
+$('t-mb-v').innerHTML=`<div class="mb" style="position:relative;--c:22px;--cg:8px;--bs:44px;padding:20px 18px;gap:16px"><div class="btn">A</div><div class="g" id="t-g"></div><div class="btn">B</div></div>`; grid5('t-g',22);
+$('t-defi-v').innerHTML=`<span class="mono" style="font-size:64px;font-weight:700"><span id="t-sc">0</span></span><div style="display:flex;gap:14px">${[0,1,2].map(i=>`<span id="t-st${i}" style="width:50px;height:50px;border-radius:12px;background:#f1d5d2"></span>`).join('')}</div>`;
+$('t-aide-v').innerHTML=`<img src="../assets/robot-calm.svg" style="height:180px" alt=""><span style="font:800 110px var(--ui);color:var(--accent)">?</span>`;
+
+// translate every text node of the stage (French text -> LANG)
+if(DICT){
+  const keep=/^(micro:bit|micro:bit V2|workshop-diy|MORSE KIDS LAB|Morse Kids Lab|MakeCode|Bluetooth|abourdim\.github\.io\/morse-code|makecode\.microbit\.org|makecode-ble\.ts|\.hex → micro:bit|TAP|SOS|HI|A|B|C|E|T|O|S|S · O · S|\?|A =|B =|→|↓)$/;
+  const it=document.createTreeWalker($('stage'),NodeFilter.SHOW_TEXT); let n;
+  while((n=it.nextNode())){ const raw=n.nodeValue, k=raw.trim(); if(!k || keep.test(k) || /^[\d\s°.·→←↓✓✗×=+-]+$/.test(k)) continue;
+    n.nodeValue=raw.replace(k,tr(k)); }
+}
+
+// ---------------------------------------------------------------- scenes
+const S={};
+S.intro=(t)=>{
+  pop('i-logo',t,.15); pop('i-title',t,.6,'rise');
+  const tm=W('morse',1,2), tb=W('bips',1,3.5), tl=W('lumiere',1,4.5), tmb=W('mb',1,6);
+  pop('i-strip',t,tm-.2,'rise'); pop('i-lamp',t,tl-.3); pop('i-mb',t,tmb); pop('i-robot',t,tb);
+  pop('i-lab',t,tmb+.4);
+  // SOS loops on the strip, the lamp and the micro:bit, in real rhythm
+  const x=t>tm?(t-tm)%(SOSU.len+.8):-1, k=onAt(SOSU,x);
+  lit('i-mk',k); $('i-lamp').classList.toggle('on',t>tl-.3&&k>=0);
+  set5('i-g',t>tmb&&k>=0?I5.DIA:I5.OFF);
+};
+S.tour=(t)=>{
+  const K=['learn','encode','decode','tap','listen','mb','defi','aide'], T=K.map((k,i)=>W(k,1,1+i*1.3));
+  K.forEach((k,i)=>{ pop('t-'+k,t,T[i]-.25); const hot=t>=T[i]&&(i===7||t<T[i+1]); $('t-'+k).style.boxShadow=hot?'0 10px 0 var(--line),0 0 0 6px #fff,0 0 0 12px var(--ink)':''; });
+  // encode: marks light up in turn
+  const he=schedule(code('HI'),.16); lit('t-em',t>T[1]?onAt(he,(t-T[1])%(he.len+.6)):-1);
+  $('t-dl').textContent=t>T[2]+.9?'A':'?';
+  const tp=t>T[3]?(t-T[3])%1.2:-1; const down=tp>=0&&tp<.35; $('t-tb').style.transform=`scale(${down?.9:1})`; $('t-tb').style.background=down?'#ff6b6b':'#3b1b22';
+  [...$('t-sw').children].forEach((p,i)=>p.style.opacity=t>T[4]?(.25+.75*(Math.floor((t-T[4])*3)%3>=i?1:0)):.25);
+  const hm=schedule(SOS,.18); set5('t-g',t>T[5]&&onAt(hm,(t-T[5])%(hm.len+.6))>=0?I5.DIA:I5.OFF);
+  const sc=t>T[6]?Math.min(3,Math.floor((t-T[6])/.5)):0; $('t-sc').textContent=sc*10; [0,1,2].forEach(i=>$('t-st'+i).style.background=i<sc?'#16a34a':'#f1d5d2');
+};
+S.code=(t)=>{
+  const tp=W('point',1,2), tt=W('trait',1,4), te=W('e',1,7.5), t2=W('t',1,9), ta=W('a',1,11);
+  pop('c-pt',t,tp-.2); pop('c-tr',t,tt-.2); pop('c-e',t,te-.2,'rise'); pop('c-t',t,t2-.2,'rise'); pop('c-a',t,ta-.2,'rise');
+  // each letter plays once when it is named, the latest one then keeps looping
+  const play=(id,c,t0,loop)=>{ const s=schedule(c,.3); let x=t-t0-.3; if(x>=0&&loop) x%=s.len+.8; lit(id,x>=0?onAt(s,x):-1); };
+  play('c-e-m',M.E,te,false); play('c-t-m',M.T,t2,false); play('c-a-m',M.A,ta,true);
+};
+S.sos=(t)=>{
+  const ts=W('sos',1,2), t1=W('s1',1,3.5), to=W('o',1,4.5), t3=W('s2',1,5.5), tl=W('lampe',1,7.5);
+  pop('o-strip',t,ts-.3); pop('o-lab',t,t1,'rise'); pop('o-lampbox',t,tl-.4);
+  // while the voice counts, each letter group lights up; then the full SOS loops on the lamp
+  const grp=t>=t3?2:t>=to?1:t>=t1?0:-1;
+  ['o-L0','o-L1','o-L2'].forEach((id,i)=>$(id).style.color=i===grp&&t<tl?'var(--accent)':'var(--ink)');
+  ['o-m0','o-m1','o-m2'].forEach((id,i)=>[...$(id).children].forEach(b=>b.classList.toggle('on',i===grp&&t<tl)));
+  if(t>=tl){ const x=(t-tl)%(SOSU.len+.8), k=onAt(SOSU,x); let n=k;
+    ['o-m0','o-m1','o-m2'].forEach(id=>{ const bs=[...$(id).children]; bs.forEach((b,j)=>b.classList.toggle('on',n===j)); n-=bs.length; });
+    $('o-lamp').classList.toggle('on',k>=0); }
+  else $('o-lamp').classList.remove('on');
+};
+S.tap=(t)=>{
+  const tc=W('court',1,2), tl=W('long',1,4), tp=W('pause',1,6.5), td=W('devine',1,8);
+  pop('p-c',t,tc-.2,'rise'); pop('p-l',t,tl-.2,'rise'); pop('p-p',t,tp-.2,'rise');
+  // the presses: a short one at "court", a long one at "long" -> the letter A (.-)
+  const P=[{a:tc,b:tc+.25},{a:tl,b:tl+.9}];
+  const down=P.some(p=>t>=p.a&&t<p.b);
+  $('p-btn').style.background=down?'#ff6b6b':'#3b1b22'; $('p-btn').style.transform=`scale(${down?.92:1})`;
+  // waveform: a bar per press, growing while it is held
+  $('p-wave').innerHTML=P.filter(p=>t>=p.a).map(p=>{ const x0=40+(p.a-tc)*120, w=(Math.min(t,p.b)-p.a)*120*1.2;
+    return `<span style="position:absolute;left:${x0}px;top:35px;height:50px;width:${Math.max(8,w)}px;border-radius:10px;background:#ff6b6b"></span>`; }).join('');
+  const n=P.filter(p=>t>=p.b).length; marks('p-mk',M.A.slice(0,n));
+  $('p-let').textContent=t>td?'A':'?';
+  $('p-cur').style.transform=`translate(${330+(down?6:0)}px,${560+(down?6:0)}px)`;
+};
+S.programme=(t)=>{
+  const tm=W('makecode',1,1), tc=W('code',1,4), tg=W('glisse',1,6), tr2=W('pret',1,8);
+  pop('g-1',t,tm); draw('g-a1',t,tc-.4,.4); pop('g-2',t,tc); draw('g-a2',t,tg-.4,.4); pop('g-3',t,tg);
+  pop('g-ok',t,tr2-.4,'rise'); set5('g-g',t>tr2?I5.TICK:I5.OFF);
+};
+S.connecter=(t)=>{
+  const tc=W('connect',1,2), tm=W('mot',1,5), tb=W('bip',1,7), tab=W('boutons',1,9.5);
+  $('k-conn').classList.toggle('hot',t>tc&&t<tc+1.6);
+  pop('k-ok',t,tc+1.2); pop('k-word',t,tm,'rise'); pop('k-ab',t,tab,'rise');
+  // Bluetooth waves once connected
+  let h=''; if(t>tc+.6){ const vis=clamp((t-tc-.6)/.4);
+    for(let k=0;k<4;k++){ const ph=((t-tc)*.6+k/4)%1, x=640+ph*560, r=40+ph*30;
+      h+=`<path d="M${x} ${620-r} A ${r} ${r} 0 0 1 ${x} ${620+r}" fill="none" stroke="#2f55e0" stroke-width="12" stroke-linecap="round" opacity="${vis*(ph<.15?ph/.15:ph>.85?(1-ph)/.15:1)}"/>`; } }
+  $('k-waves').innerHTML=h;
+  // the word plays on the micro:bit, in rhythm
+  let k=-1; if(t>tb&&t<tab){ k=onAt(SOSU,(t-tb)%(SOSU.len+.6)); }
+  lit('k-wm',k);
+  let face=t<tc+.6?I5.ASLEEP:t<tc+1.4?I5.SMILE:I5.OFF;
+  if(k>=0) face=SOSU.ev[k].b-SOSU.ev[k].a>.3?I5.DIA:I5.SDIA;
+  // buttons A and B send a dot then a dash back to the app
+  const pk=[]; ['.','-'].forEach((s,i)=>{ const t0=tab+.6+i*1.3; if(t>t0){ const p=clamp((t-t0)/.9);
+      if(p<1) pk.push(`<div class="pkt" style="left:${lerp(1260,620,easeOut(p))}px;top:${520+i*80}px;background:#fff;border:4px solid #2f55e0;color:#1d2552">${s}</div>`);
+      if(t-t0<.3) face=s==='.'?I5.SDIA:I5.DIA; } });
+  $('k-pk').innerHTML=pk.join('');
+  $('k-a').classList.toggle('hot',t>tab+.6&&t<tab+.9); $('k-b').classList.toggle('hot',t>tab+1.9&&t<tab+2.2);
+  set5('k-g',face);
+};
+S.defis=(t)=>{
+  const td=W('defis',1,1), tl=W('lettres',1,2.5), tm=W('mots',1,3.5), tw=W('montre',1,5), tr2=W('record',1,6.5);
+  pop('d-lettres',t,tl-.2); pop('d-mots',t,tm-.2); pop('d-montre',t,tw-.2); pop('d-sos',t,tw+.6); pop('d-score',t,td,'rise');
+  $('d-hand').setAttribute('transform',`rotate(${t>tw?(t-tw)*120:0} 50 55)`);
+  const sc=Math.floor(clamp((t-td)/(tr2-td+.5))*12);
+  $('d-sc').textContent=sc*10; $('d-st').textContent=sc; $('d-rc').textContent=t>tr2?sc*10:'80';
+  $('d-score').style.boxShadow=t>tr2?'0 10px 0 var(--line),0 0 0 6px #fff,0 0 0 12px var(--accent)':'';
+};
+S.outro=(t)=>{
+  pop('u-logo',t,.2); pop('u-l1',t,W('appli',1,2),'rise'); pop('u-l2',t,W('livret',1,4),'rise'); pop('u-fin',t,W('fin',1,6));
+  pop('u-qr',t,W('appli',1,2)-.3);
+  $('u-lamp').classList.toggle('on',onAt(SOSU,t%(SOSU.len+.8))>=0);
+};
+
+// ---------------------------------------------------------------- render(t)
+const FADE=.35;
+function render(T){
+  let idx=SC.findIndex(s=>T>=s.start && T<s.start+s.dur); if(idx<0) idx=T<0?0:SC.length-1;
+  const sc=SC[idx]; CUR=sc; const t=T-sc.start;
+  document.querySelectorAll('.scene').forEach(el=>{ el.style.visibility='hidden'; el.style.opacity=0; });
+  const el=$('s-'+sc.id); el.style.visibility='visible';
+  let o=1; if(idx>0) o=Math.min(o,clamp(t/FADE)); if(idx<SC.length-1) o=Math.min(o,clamp((sc.dur-t)/FADE));
+  el.style.opacity=o;
+  S[sc.id](t,sc.dur);
+  [...$('dots').children].forEach((d,i)=>{ d.className=i===idx?'on':i<idx?'done':''; });
+}
+window.render=render;
+window.TOTAL=TL.total;
+
+if(!window.CAPTURE){
+  document.body.style.cssText='margin:0;background:#222;display:flex;justify-content:center;align-items:flex-start';
+  const st=$('stage'); const fit=()=>{ const k=Math.min(innerWidth/1920,innerHeight/1080); st.style.transform=`scale(${k})`; st.style.transformOrigin='0 0'; document.body.style.height=(1080*k)+'px'; st.parentElement.style.width=(1920*k)+'px'; };
+  fit(); addEventListener('resize',fit);
+  let T=+(new URLSearchParams(location.search).get('t')||0), playing=!new URLSearchParams(location.search).has('t'), last=performance.now();
+  addEventListener('keydown',e=>{ if(e.key===' ')playing=!playing; if(e.key==='ArrowRight')T+=5; if(e.key==='ArrowLeft')T=Math.max(0,T-5); });
+  const loop=now=>{ if(playing) T+=(now-last)/1000; last=now; if(T>TL.total) T=0; render(T); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+ "lang": "en",
+ "voice": "en-US-AndrewMultilingualNeural",
+ "rate": "+0%",
+ "pitch": "+30Hz",
+ "say": {
+  "micro:bit": "micro bit",
+  "S O S": "S, O, S",
+  "MakeCode": "Make Code",
+  ".hex": "dot hex"
+ },
+ "scenes": [
+  {"id": "intro", "text": "Hello! Today, we are going to talk in {morse}Morse code, with {bips}beeps, {lumiere}light, and a {mb}micro:bit!"},
+  {"id": "tour", "text": "With Morse Kids Lab, you can {learn}learn the alphabet, {encode}turn a word into Morse, {decode}decode a message, {tap}tap your own code, {listen}listen to the beeps, {mb}drive the micro:bit, take on {defi}challenges, and {aide}find help!"},
+  {"id": "code", "text": "Morse has only two signs: the {point}dot, a short beep, and the {trait}dash, a long beep. Every letter has its own code. {e}E is one dot. {t}T is one dash. And {a}A is dot, dash."},
+  {"id": "sos", "text": "The most famous message is {sos}S O S. {s1}Three dots, {o}three dashes, {s2}three dots. Sailors sent it with a {lampe}lamp to call for help."},
+  {"id": "tap", "text": "In the Tap tab, {court}a short press makes a dot, and {long}a long press makes a dash. Take a {pause}little pause, and the app {devine}guesses your letter!"},
+  {"id": "programme", "text": "For the micro:bit, open {makecode}MakeCode, paste the workshop's {code}Bluetooth program, then {glisse}drag the .hex file onto the micro:bit. {pret}Ready!"},
+  {"id": "connecter", "text": "In the micro:bit tab, click {connect}Connect, and choose your board. {mot}Type a word: the micro:bit {bip}beeps it and flashes it. With {boutons}buttons A and B, you send dots and dashes back!"},
+  {"id": "defis", "text": "Ready for the {defis}challenges? Guess {lettres}letters, decode {mots}words, race against the {montre}clock, and beat your {record}best score!"},
+  {"id": "outro", "text": "It's all {appli}free, right in your browser. The workshop {livret}booklet is waiting for you too. Now it's your turn to {fin}talk in Morse!"}
+ ]
+}

@@ -1,0 +1,91 @@
+1
+00:00:01,700 --> 00:00:02,350
+Hello!
+
+2
+00:00:02,463 --> 00:00:07,375
+Today, we are going to talk in Morse code, with beeps, light, and a micro:bit!
+
+3
+00:00:09,268 --> 00:00:20,868
+With Morse Kids Lab, you can learn the alphabet, turn a word into Morse, decode a message, tap your own code, listen to the beeps, drive the micro:bit, take on challenges, and find help!
+
+4
+00:00:22,727 --> 00:00:28,828
+Morse has only two signs: the dot, a short beep, and the dash, a long beep.
+
+5
+00:00:28,915 --> 00:00:30,652
+Every letter has its own code.
+
+6
+00:00:30,752 --> 00:00:31,715
+E is one dot.
+
+7
+00:00:31,815 --> 00:00:33,227
+T is one dash.
+
+8
+00:00:33,327 --> 00:00:35,315
+And A is dot, dash.
+
+9
+00:00:37,184 --> 00:00:40,397
+The most famous message is S O S.
+
+10
+00:00:40,584 --> 00:00:43,572
+Three dots, three dashes, three dots.
+
+11
+00:00:43,684 --> 00:00:46,846
+Sailors sent it with a lamp to call for help.
+
+12
+00:00:48,687 --> 00:00:53,625
+In the Tap tab, a short press makes a dot, and a long press makes a dash.
+
+13
+00:00:53,738 --> 00:00:56,900
+Take a little pause, and the app guesses your letter!
+
+14
+00:00:58,788 --> 00:01:06,651
+For the micro:bit, open MakeCode, paste the workshop's Bluetooth program, then drag the .hex file onto the micro:bit.
+
+15
+00:01:06,738 --> 00:01:07,338
+Ready!
+
+16
+00:01:09,199 --> 00:01:12,699
+In the micro:bit tab, click Connect, and choose your board.
+
+17
+00:01:12,812 --> 00:01:16,487
+Type a word: the micro:bit beeps it and flashes it.
+
+18
+00:01:16,587 --> 00:01:20,312
+With buttons A and B, you send dots and dashes back!
+
+19
+00:01:22,179 --> 00:01:23,642
+Ready for the challenges?
+
+20
+00:01:23,742 --> 00:01:29,354
+Guess letters, decode words, race against the clock, and beat your best score!
+
+21
+00:01:31,199 --> 00:01:33,350
+It's all free, right in your browser.
+
+22
+00:01:33,462 --> 00:01:36,062
+The workshop booklet is waiting for you too.
+
+23
+00:01:36,162 --> 00:01:38,162
+Now it's your turn to talk in Morse!

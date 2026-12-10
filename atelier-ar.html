@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورشة «تكلّم بمورس» · للطباعة</title>
+<link rel="icon" href="assets/logo-wdiy.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+/* A4 booklet: one .page per sheet. Print from the browser (Ctrl+P), A4, margins "none", background graphics on. */
+@page{size:A4;margin:0}
+:root{
+  --ink:#1d2552; --soft:#5e6a90; --line:#cfd4dc; --sky:#eef0f3;
+  --orange:#b0101e; --blue:#3f6df2; --pink:#e83e8c; --purple:#7c5cff;
+  --green:#22c55e; --yellow:#facc15; --red:#ef4444; --case:#1f2440; --app:#0b1226;
+  --kid:"Baloo Bhaijaan 2","Comic Sans MS",system-ui,sans-serif; --ui:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{background:#8a93ad}
+body{margin:0;color:var(--ink);font:500 11.5pt/1.45 var(--ui);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:10mm auto;background:#fff;position:relative;overflow:hidden;padding:16mm 16mm 18mm;box-shadow:0 6px 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;break-after:page}.noprint{display:none!important}}
+.noprint{position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:8px}
+.noprint a,.noprint button{font:700 14px var(--ui);background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;text-decoration:none}
+.noprint button{background:var(--orange)}
+
+/* page frame */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6mm}
+.top img{height:13mm}
+.tag{font:800 8.5pt var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--orange);padding:1.4mm 3.4mm;border-radius:99px}
+.tag.blue{background:var(--blue)} .tag.s1{background:#16a34a} .tag.s2{background:var(--blue)} .tag.s3{background:var(--purple)}
+.foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font:500 8.5pt var(--ui);color:var(--soft);border-top:1px solid var(--line);padding-top:2mm}
+h1,h2,h3{font-family:var(--kid);line-height:1.05;margin:0}
+h2{font-size:26pt;font-weight:800}
+h3{font-size:14pt;font-weight:800;margin:5mm 0 2mm}
+.eyebrow{font:800 9pt var(--ui);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1mm}
+p{margin:0 0 2.5mm}
+.name{display:flex;gap:6mm;font:700 11pt var(--kid);margin:3mm 0 4mm}
+.name span{flex:1;border-bottom:1.5px dashed var(--soft);padding-bottom:1mm}
+.box{border:2px solid var(--line);border-radius:5mm;padding:4mm 5mm}
+.tip{background:var(--sky);border-radius:4mm;padding:3mm 4.5mm;font-size:10.5pt}
+.tip b{color:var(--orange)}
+.warn{background:#fdecec;border-inline-start:5px solid var(--orange)}
+.warn b{color:#b0101e}
+.xp{background:#f1edff;border-inline-start:5px solid var(--purple)}
+.xp b{color:#5b3fd6}
+.kid{font-family:var(--kid);font-size:13.5pt;font-weight:600;line-height:1.3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+table{border-collapse:collapse;width:100%}
+th,td{border:1.5px solid var(--line);padding:2.2mm 3mm;text-align:start;vertical-align:top}
+th{background:var(--sky);font:800 10pt var(--ui)}
+.write{height:11mm}
+.num{font:800 10pt var(--mono)}
+.mono{font-family:var(--mono);font-variant-ligatures:none}
+.chk{display:inline-block;width:5mm;height:5mm;border:2px solid var(--ink);border-radius:1.2mm;vertical-align:-1mm;margin-inline-end:2mm}
+.emoji{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;line-height:1}
+ul{margin:0 0 2mm;padding-inline-start:5mm} li{margin:.6mm 0}
+/* denser pages (guide) */
+.dense{font-size:10pt;line-height:1.38}
+.dense h3{margin:3.5mm 0 1.5mm}
+.dense th,.dense td{padding:1.4mm 2.4mm}
+.dense .tip{padding:2.4mm 3.5mm;font-size:9.5pt}
+.dense .num{white-space:nowrap}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 5mm;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;margin:0;padding-inline-start:7mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:5mm;height:5mm;border-radius:50%;background:var(--purple);color:#fff;font:800 8pt/5mm var(--ui);text-align:center}
+
+/* the 5x5 LED screen, to colour in or printed lit */
+.g5{display:inline-grid;grid-template-columns:repeat(5,6.4mm);gap:1.4mm;background:var(--case);padding:2.6mm;border-radius:3mm;direction:ltr}
+.g5 i{width:6.4mm;height:6.4mm;border-radius:1mm;background:#fff;display:block}
+.g5.lit i{background:#4a2323}
+.g5.lit i.on{background:#ff3b30}
+.g5.md{grid-template-columns:repeat(5,5mm);gap:1.2mm;padding:2mm}
+.g5.md i{width:5mm;height:5mm}
+.g5.sm{grid-template-columns:repeat(5,4mm);gap:1mm;padding:1.8mm}
+.g5.sm i{width:4mm;height:4mm}
+/* app buttons, as they look in the Playground */
+.ab{display:inline-block;font:800 9.5pt var(--ui);color:#fff;background:var(--app);border-radius:2mm;padding:.8mm 2.6mm;white-space:nowrap}
+.ab.go{background:var(--green);color:#04210f}
+.chart{border-radius:3mm;background:var(--app);height:34mm;position:relative;overflow:hidden}
+.chart::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 6.5mm,#1e293b 6.5mm 6.8mm)}
+/* maze for the gamepad */
+.maze{display:inline-grid;grid-template-columns:repeat(6,12mm);border:2.5px solid var(--ink);direction:ltr}
+.maze i{width:12mm;height:12mm;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16pt}
+.maze i.w{background:#c9cbd8}
+
+/* cover */
+.cover{background:linear-gradient(180deg,var(--sky),#fff 70%)}
+.cover h1{font-size:44pt;font-weight:800;line-height:.95;margin:2mm 0 3mm}
+.cover .box{font-size:10pt;padding:3mm 4.5mm}
+.badges{display:flex;gap:2mm;flex-wrap:wrap;margin:3mm 0 4mm}
+.badges span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:1mm 3mm;font:700 9pt var(--ui)}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:3mm;align-items:baseline;border-bottom:1px dotted var(--line);padding:.35mm 0}
+.toc li b{font-family:var(--kid);font-size:10.5pt}
+.toc li span{margin-inline-start:auto;color:var(--soft);font-size:9pt}
+.toc li.s{border:0;padding-top:1.2mm;font:800 8.5pt var(--ui);letter-spacing:.08em;text-transform:uppercase}
+
+/* certificate */
+.cert{border:3mm solid var(--orange);border-radius:8mm;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10mm;background:radial-gradient(circle at 50% 30%,#fff,var(--sky))}
+.cert h2{font-size:40pt;color:var(--orange)}
+.cert .line{width:70%;border-bottom:2px dashed var(--soft);height:14mm;margin:4mm auto}
+
+/* ---- Morse additions ---- */
+.mk{display:inline-flex;align-items:center;gap:1.1mm;direction:ltr;vertical-align:middle}
+.mk b{display:block;border-radius:99px;background:var(--ink)}
+.mk i{display:block}
+.mk.red b{background:var(--orange)}
+.mtab{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6mm;direction:ltr}
+.mtab div{border:1.5px solid var(--line);border-radius:2.5mm;padding:1.4mm 2.4mm;display:flex;align-items:center;gap:3mm;min-height:9mm}
+.mtab div > span:first-child{font:800 13pt var(--mono);width:5mm}
+.mtab.num{grid-template-columns:repeat(4,1fr)}
+.boxes{display:flex;gap:2mm;flex-wrap:wrap;direction:ltr}
+.boxes span{width:16mm;height:20mm;border:2px solid var(--line);border-radius:2mm;display:flex;flex-direction:column}
+.boxes span::before{content:"";height:8mm;border-bottom:1.5px dashed var(--line)}
+.code{flex:none;column-count:2;column-gap:6mm;column-rule:1px solid #334;font:600 7.2pt/1.34 var(--mono);background:#0b1226;color:#e2e8f0;border-radius:3mm;padding:3mm 4mm;white-space:pre;direction:ltr;text-align:left;margin:0;overflow:hidden}
+.ruler{flex:none;height:8.6mm;display:grid;grid-template-columns:repeat(34,1fr);direction:ltr;border:1.5px solid var(--ink);border-radius:1.5mm;overflow:hidden}
+.ruler i{display:block;height:8mm;border-inline-end:1px solid var(--line)}
+.ruler i.on{background:var(--orange)}
+.ruler.blank i{background:#fff}
+.cover{background:linear-gradient(180deg,#e3e7ec,#fff 70%)}
+.cover h1 span{color:var(--orange)}
+.lamp{width:30mm;height:30mm;border-radius:50%;background:#ffe14d;border:3mm solid var(--ink);box-shadow:0 0 10mm 3mm #ffe14d99}
+.cert{background:radial-gradient(circle at 50% 30%,#fff,#e3e7ec)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<div class="noprint"><a href="./">التطبيق</a><button onclick="print()">طباعة</button></div>
+<section class="page cover">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag ">ورشة للطباعة</span></div></div>
+
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6mm">
+ <div style="flex:1">
+  <div class="eyebrow" style="color:var(--orange)">ورشة micro:bit V2 · مع Morse Kids Lab</div>
+  <h1>تكلّم<br><span>بشفرة مورس!</span></h1>
+  <p class="kid">نقاط، شَرطات، صفير وضوء. يتعلّم الأطفال شفرة مورس، ويشفّرون الرسائل ويفكّون شفرتها، ثم يجعلون micro:bit يصفّر ويُومض عبر البلوتوث.</p>
+  <div class="badges"><span>8–14 سنة</span><span>3 حصص من ساعة</span><span>2–3 أطفال لكل micro:bit</span><span>بدون تركيب</span></div>
+ </div>
+ <div style="display:flex;flex-direction:column;align-items:center;gap:5mm;padding-top:4mm"><img src="assets/robot-wow.svg" style="height:26mm" alt=""><div class="lamp"></div><span class="mk "><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b></span></div>
+</div>
+<div class="grid2" style="margin-top:2mm">
+ <div class="box"><h3 style="margin-top:0">سيتعلّم الأطفال</h3><ul><li>أن الرسالة يمكن أن تنتقل <b>بإشارتين</b> فقط؛</li><li><b>تشفير</b> أسمائهم و<b>فكّ</b> شفرة الكلمات؛</li><li><b>إيقاع</b> مورس: قصير، طويل، استراحات؛</li><li>وضع <b>برنامج</b> على micro:bit؛</li><li>كيف يتكلّم الحاسوب و micro:bit عبر <b>البلوتوث</b>.</li></ul></div>
+ <div class="box"><h3 style="margin-top:0">في هذا الكتيّب</h3><ul class="toc"><li><b>دليل المنشّط</b><span>p. 2</span></li><li><b>الحصص والأجوبة</b><span>p. 3</span></li><li class="s">الحصة 1 · الشفرة</li><li><b>1 · شفرة مورس</b><span>p. 4</span></li><li><b>2 · أشفّر</b><span>p. 5</span></li><li><b>3 · أفكّ الشفرة</b><span>p. 6</span></li><li class="s">الحصة 2 · micro:bit</li><li><b>4 · الإيقاع</b><span>p. 7</span></li><li><b>5 · البرنامج</b><span>p. 8</span></li><li><b>6 · أتّصل</b><span>p. 9</span></li><li class="s">الحصة 3 · ألعب وأفهم</li><li><b>7 · التحديات</b><span>p. 10</span></li><li><b>8 · رحلة الرسالة</b><span>p. 11</span></li><li><b>الشهادة</b><span>p. 12</span></li></ul></div>
+</div>
+<div style="margin-top:auto;display:flex;gap:5mm;align-items:center" class="box">
+ <img src="share/qr-app.svg" style="height:24mm" alt="">
+ <div style="font-size:10pt"><p><b>التطبيق:</b> <span class="ltr">abourdim.github.io/morse-code</span></p><p style="margin:0"><b>فيديو الأطفال:</b> <span class="ltr">abourdim.github.io/morse-code/videos/kids-ar.mp4</span></p></div>
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>تكلّم بمورس · 1</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag blue">للمنشّط</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">التحضير</div><h2>دليل المنشّط</h2>
+<div class="dense">
+<h3>العتاد، لكل مجموعة</h3>
+<table><tr><th>ماذا</th><th>التفاصيل</th></tr><tr><td><b>1 micro:bit V2</b></td><td>فيه مكبّر صوت مدمج: يستطيع أن يصفّر بدون تركيب.</td></tr><tr><td><b>1 كابل USB</b></td><td>لإرسال البرنامج إلى اللوحة.</td></tr><tr><td><b>بطاريات (2 × AAA)</b></td><td>لتعمل اللوحة بدون كابل بعد برمجتها.</td></tr><tr><td><b>حاسوب</b></td><td>Chrome أو Edge (ويندوز، ماك، كروم بوك) أو هاتف أندرويد مع Chrome. البلوتوث مفعّل.</td></tr><tr><td><b>هذا الكتيّب</b></td><td>بطاقة لكل طفل، وأقلام.</td></tr></table>
+<h3>قبل الورشة (20 دقيقة)</h3>
+<ol class="steps"><li>افتح <b class="ltr">abourdim.github.io/morse-code</b> في Chrome أو Edge.</li><li>افتح <b>makecode.microbit.org</b>، مشروع جديد، انتقل إلى JavaScript.</li><li>الإضافات ← أضف <b>bluetooth</b> (اقبل إزالة «radio»).</li><li>الصق برنامج البطاقة 5 (الملف <b class="ltr">makecode-ble.ts</b>).</li><li>إعدادات المشروع (الترس) ← «No Pairing Required».</li><li>نزّل ملف <b>.hex</b> واسحبه إلى قرص MICROBIT لكل لوحة.</li><li>اختبر: تبويب micro:bit ← اتصال ← أرسل «SOS».</li><li>تحقّق من صوت الحاسوب لتبويبي الاستماع والطرق.</li></ol>
+<h3>حلول سريعة</h3>
+<table><tr><th>المشكلة</th><th>الحل</th></tr><tr><td>زر الاتصال لا يجد أي لوحة</td><td>Chrome أو Edge فقط (ليس Safari ولا iPhone). بلوتوث الحاسوب مفعّل. يجب أن تحمل اللوحة برنامج البطاقة 5.</td></tr><tr><td>تتصل اللوحة ثم تنقطع</td><td>تحقّق من «No Pairing Required» في MakeCode، ثم أعد إرسال ملف .hex.</td></tr><tr><td>لا صفير في الحاسوب</td><td>انقر مرة في الصفحة (المتصفح يطلب نقرة قبل الصوت)، وارفع الصوت.</td></tr><tr><td>اللوحة لا تصفّر</td><td>يلزم micro:bit V2 لمكبّر الصوت المدمج.</td></tr></table>
+<div class="tip warn" style="margin-top:3mm"><b>مهم:</b> الشفرة المعروضة في التطبيق مكتوبة بـ MicroPython، وMicroPython لا يدعم البلوتوث على micro:bit: للاتصال استعمل برنامج MakeCode في البطاقة 5.</div>
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>تكلّم بمورس · 2</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag blue">للمنشّط</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">التحضير</div><h2>الحصص الثلاث</h2>
+<div class="dense">
+<h3>الحصة 1 · الشفرة (ساعة)</h3><table><tr><td class="num" style="width:16mm">0:00</td><td>فيديو الأطفال (دقيقتان). من يعرف «SOS»؟</td></tr><tr><td class="num" style="width:16mm">0:10</td><td>البطاقة 1: النقطة، الشَّرطة، الجدول. تبويب تعلّم: انقر على الحروف لتسمعها.</td></tr><tr><td class="num" style="width:16mm">0:25</td><td>البطاقة 2: أشفّر اسمي، وأتحقّق بتبويب التشفير.</td></tr><tr><td class="num" style="width:16mm">0:45</td><td>البطاقة 3: أفكّ الشفرة، وأتحقّق بتبويب فك التشفير.</td></tr></table><h3>الحصة 2 · micro:bit (ساعة)</h3><table><tr><td class="num" style="width:16mm">0:00</td><td>البطاقة 4: الإيقاع. تبويبا الطرق والاستماع.</td></tr><tr><td class="num" style="width:16mm">0:20</td><td>البطاقة 5: البرنامج (موجود على اللوحة إن جهّزها المنشّط).</td></tr><tr><td class="num" style="width:16mm">0:35</td><td>البطاقة 6: أتّصل، أرسل كلمة، أستعمل الزرّين A و B.</td></tr></table><h3>الحصة 3 · ألعب وأفهم (ساعة)</h3><table><tr><td class="num" style="width:16mm">0:00</td><td>البطاقة 7: التحديات، في فرق.</td></tr><tr><td class="num" style="width:16mm">0:30</td><td>البطاقة 8: رحلة الرسالة.</td></tr><tr><td class="num" style="width:16mm">0:50</td><td>الشهادات.</td></tr></table>
+<h3>أجوبة البطاقة 3</h3>
+<table><tr><th>الرسالة</th><th>الجواب</th></tr><tr><td class="ltr mono">.-. --- -... --- -</td><td><b class="ltr">ROBOT</b></td></tr><tr><td class="ltr mono">-.-. --- -.. .</td><td><b class="ltr">CODE</b></td></tr><tr><td class="ltr mono">... - .- .-.</td><td><b class="ltr">STAR</b></td></tr><tr><td class="ltr mono">.... ..</td><td><b class="ltr">HI</b></td></tr><tr><td class="ltr mono">--- -.-</td><td><b class="ltr">OK</b></td></tr></table>
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>تكلّم بمورس · 3</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s1">بطاقة 1</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:#16a34a">الحصة 1 · البطاقة 1</div><h2>شفرة مورس</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<div class="grid2" style="margin-bottom:3mm">
+ <div class="box" style="display:flex;align-items:center;gap:5mm"><span class="mk "><b style="width:6mm;height:6mm"></b></span><div class="kid"><b>النقطة</b>: صفير <b>قصير</b>.</div></div>
+ <div class="box" style="display:flex;align-items:center;gap:5mm"><span class="mk "><b style="width:18mm;height:6mm"></b></span><div class="kid"><b>الشَّرطة</b>: صفير <b>طويل</b> (أطول بثلاث مرات).</div></div>
+</div>
+<h3>الحروف (اللاتينية)</h3>
+<div class="mtab"><div><span>A</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>B</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>C</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>D</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>E</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>F</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>G</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>H</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>I</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>J</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>K</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>L</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>M</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>N</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>O</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>P</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>Q</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>R</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>S</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>T</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>U</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>V</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>W</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>X</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>Y</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>Z</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div></div>
+<h3>الأرقام</h3>
+<div class="mtab num"><div><span>0</span><span class="mk "><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b></span></div><div><span>1</span><span class="mk "><b style="width:1.6mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b></span></div><div><span>2</span><span class="mk "><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b></span></div><div><span>3</span><span class="mk "><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b></span></div><div><span>4</span><span class="mk "><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b></span></div><div><span>5</span><span class="mk "><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b></span></div><div><span>6</span><span class="mk "><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b></span></div><div><span>7</span><span class="mk "><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b></span></div><div><span>8</span><span class="mk "><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b></span></div><div><span>9</span><span class="mk "><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b></span></div></div>
+<div class="tip" style="margin-top:3mm"><b>هل تعلم؟</b> الحروف الأكثر استعمالًا لها أقصر الشفرات: <b class="ltr">E</b> نقطة واحدة، و<b class="ltr">T</b> شَرطة واحدة.</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>تكلّم بمورس · 4</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s1">بطاقة 2</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:#16a34a">الحصة 1 · البطاقة 2</div><h2>أشفّر</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<p class="kid">لتشفير كلمة، نستبدل كل حرف بشفرته، ونترك مسافة صغيرة بين الحروف.</p>
+<div class="tip" style="margin-bottom:3mm">مثال: <b class="ltr">SOS</b> → <span class="ltr mono">... --- ...</span></div>
+<h3>اسمي بمورس (بالحروف اللاتينية)</h3>
+<div class="boxes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<p style="font-size:9.5pt;color:var(--soft);margin-top:1.5mm">أعلى كل خانة: حرف من اسمك. أسفلها: شفرته.</p>
+<h3>أشفّر هذه الكلمات</h3>
+<table><tr><th style="width:30mm">الكلمة</th><th>بمورس</th><th style="width:22mm">تحقّقت</th></tr><tr><td><b class="ltr" style="font-size:13pt">OK</b></td><td class="write"></td><td><span class="chk"></span></td></tr><tr><td><b class="ltr" style="font-size:13pt">ROBOT</b></td><td class="write"></td><td><span class="chk"></span></td></tr><tr><td><b class="ltr" style="font-size:13pt">MORSE</b></td><td class="write"></td><td><span class="chk"></span></td></tr><tr><td><b class="ltr" style="font-size:13pt">BRAVO</b></td><td class="write"></td><td><span class="chk"></span></td></tr></table>
+<h3>أتحقّق بالتطبيق</h3>
+<p>تبويب <b>تشفير</b>: اكتب الكلمة، شاهد الشفرة واستمع إليها. ضع علامة إن كان جوابك صحيحًا!</p>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>تكلّم بمورس · 5</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s1">بطاقة 3</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:#16a34a">الحصة 1 · البطاقة 3</div><h2>أفكّ الشفرة</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<p class="kid">كل مجموعة من الإشارات حرف واحد. ابحث عنه في جدول البطاقة 1.</p>
+<table><tr><th>الرسالة</th><th style="width:45mm">الكلمة</th></tr><tr><td style="padding:3.4mm 3mm"><span class="mk "><b style="width:2.6mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b></span></td><td class="write"></td></tr><tr><td style="padding:3.4mm 3mm"><span class="mk "><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:2.6mm;height:2.6mm"></b></span></td><td class="write"></td></tr><tr><td style="padding:3.4mm 3mm"><span class="mk "><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:2.6mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:2.6mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b></span></td><td class="write"></td></tr><tr><td style="padding:3.4mm 3mm"><span class="mk "><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b></span></td><td class="write"></td></tr><tr><td style="padding:3.4mm 3mm"><span class="mk "><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b></span></td><td class="write"></td></tr></table>
+<h3>رسالتي السرية</h3>
+<p>اكتب كلمة بمورس هنا، ثم أعطِ البطاقة لجارك: عليه أن يفكّ شفرتها!</p>
+<div class="box" style="height:24mm"></div>
+<div class="tip" style="margin-top:3mm"><b>نصيحة:</b> في تبويب <b>فك التشفير</b>، اكتب النقاط والشَّرطات مع مسافة بين الحروف: يعطيك التطبيق الكلمة.</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>تكلّم بمورس · 6</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s2">بطاقة 4</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">الحصة 2 · البطاقة 4</div><h2>إيقاع مورس</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<div class="dense"><h3>كل شيء يُقاس بـ«النبضات»</h3>
+<table><tr><th>الإشارة</th><th>المدة</th></tr><tr><td>نقطة</td><td>نبضة صوت واحدة</td></tr><tr><td>شَرطة</td><td>3 نبضات صوت</td></tr><tr><td>بين إشارتين من الحرف نفسه</td><td>نبضة صمت واحدة</td></tr><tr><td>بين حرفين</td><td>3 نبضات صمت</td></tr><tr><td>بين كلمتين</td><td>7 نبضات صمت</td></tr></table>
+<h3>SOS على مسطرة الزمن</h3>
+<div class="ruler"><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+<p style="font-size:9.5pt;color:var(--soft);margin-top:1.5mm">خانة = نبضة. الأحمر = صوت، الأبيض = صمت. تُقرأ من اليسار إلى اليمين.</p>
+<h3>دورك: لوّن الكلمة OK</h3>
+<div class="ruler blank"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h3>في تبويب الطرق</h3>
+<p>ضغطة أقصر من 0.2 ثانية = نقطة. أطول = شَرطة. استراحة 0.6 ثانية تُنهي الحرف.</p>
+<table><tr><th>أحاول أن أطرق…</th><th>التطبيق قرأ…</th></tr><tr><td>الحرف E</td><td class="write"></td></tr><tr><td>الحرف A</td><td class="write"></td></tr><tr><td>الحرفان الأولان من اسمي</td><td class="write"></td></tr><tr><td>SOS</td><td class="write"></td></tr></table>
+<h3>في تبويب الاستماع</h3>
+<p>غيّر <b>السرعة</b> (من 5 إلى 30 كلمة في الدقيقة) و<b>التردد</b> (من 400 إلى 1000 هرتز). إلى أي سرعة ما زلت تتعرّف على الحروف؟ ............</p></div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>تكلّم بمورس · 7</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s2">بطاقة 5</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--purple)">الحصة 2 · البطاقة 5</div><h2>برنامج micro:bit</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<div class="tip warn" style="margin-bottom:2mm">micro:bit لا يعرف فعل شيء وحده. هذا البرنامج يعلّمه أن <b>يستمع</b> إلى التطبيق عبر البلوتوث، وأن <b>يصفّر</b> النقاط والشَّرطات، وأن <b>يرسل</b> نقطة (الزر A) أو شَرطة (الزر B).</div>
+<ol class="steps" style="margin-bottom:2mm"><li>افتح <b>makecode.microbit.org</b>، مشروع جديد.</li><li>انتقل إلى <b>JavaScript</b> (في الأعلى).</li><li>الإضافات ← <b>bluetooth</b>.</li><li>الصق الشفرة أدناه.</li><li>الترس ← الإعدادات ← <b>No Pairing Required</b>.</li><li>نزّل ملف <b>.hex</b> واسحبه إلى MICROBIT.</li></ol>
+<pre class="code">const DOT_MS = 200
+const DASH_MS = 600
+const FREQ = 800
+
+bluetooth.startUartService()
+basic.showIcon(IconNames.Asleep)
+
+bluetooth.onBluetoothConnected(function () {
+    basic.showIcon(IconNames.Happy)
+    basic.pause(500)
+    basic.clearScreen()
+})
+bluetooth.onBluetoothDisconnected(function () {
+    basic.showIcon(IconNames.Asleep)
+})
+
+function playSymbol(c: string) {
+    if (c == &quot;.&quot;) {
+        basic.showIcon(IconNames.SmallDiamond, 0)
+        music.ringTone(FREQ)
+        basic.pause(DOT_MS)
+        music.rest(1)
+        basic.clearScreen()
+        basic.pause(DOT_MS)
+    } else if (c == &quot;-&quot;) {
+        basic.showIcon(IconNames.Diamond, 0)
+        music.ringTone(FREQ)
+        basic.pause(DASH_MS)
+        music.rest(1)
+        basic.clearScreen()
+        basic.pause(DOT_MS)
+    } else if (c == &quot; &quot;) {
+        basic.pause(DASH_MS)
+    } else if (c == &quot;/&quot;) {
+        basic.pause(DASH_MS * 2)
+    }
+    // other characters (like &quot;HELLO&quot;) are ignored
+}
+
+const NL = serial.delimiters(Delimiters.NewLine)
+bluetooth.onUartDataReceived(NL, function () {
+    const line = bluetooth.uartReadUntil(NL)
+    for (let i = 0; i &lt; line.length; i++) {
+        playSymbol(line.charAt(i))
+    }
+})
+
+input.onButtonPressed(Button.A, function () {
+    bluetooth.uartWriteString(&quot;.&quot;)
+    basic.showIcon(IconNames.SmallDiamond, 0)
+    basic.pause(150)
+    basic.clearScreen()
+})
+input.onButtonPressed(Button.B, function () {
+    bluetooth.uartWriteString(&quot;-&quot;)
+    basic.showIcon(IconNames.Diamond, 0)
+    basic.pause(150)
+    basic.clearScreen()
+})</pre>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>تكلّم بمورس · 8</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s2">بطاقة 6</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">الحصة 2 · البطاقة 6</div><h2>أتّصل</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<h3>خطوة بخطوة</h3>
+<table><tr><td style="width:8mm"><span class="chk"></span></td><td>micro:bit يحمل برنامج البطاقة 5 وهو موصول بالطاقة.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td>في التطبيق، تبويب <b>micro:bit</b>، أضغط <b>اتصال</b>.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td>أختار لوحتي <span class="ltr mono">BBC micro:bit [.....]</span> من القائمة.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td>تصير الشارة <b>متصل</b> وتبتسم اللوحة.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td>أكتب كلمة وأضغط <b>إرسال</b>: تصفّرها اللوحة وتُومض بها.</td></tr></table>
+<h3>ما تعرضه اللوحة</h3>
+<div class="grid3" style="grid-template-columns:repeat(4,1fr)"><div class="box" style="text-align:center;padding:2.5mm"><span class="g5 lit sm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><div style="font-size:9.5pt;margin-top:1.5mm">غير متصلة</div></div><div class="box" style="text-align:center;padding:2.5mm"><span class="g5 lit sm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><div style="font-size:9.5pt;margin-top:1.5mm">متصلة!</div></div><div class="box" style="text-align:center;padding:2.5mm"><span class="g5 lit sm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><div style="font-size:9.5pt;margin-top:1.5mm">نقطة</div></div><div class="box" style="text-align:center;padding:2.5mm"><span class="g5 lit sm"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span><div style="font-size:9.5pt;margin-top:1.5mm">شَرطة</div></div></div>
+<h3>الزرّان A و B</h3>
+<p>الزر <b>A</b> = نقطة، الزر <b>B</b> = شَرطة. توقّف قليلًا بين الحروف: يقرأها التطبيق.</p>
+<table><tr><th>أضغط على…</th><th>يعرض التطبيق…</th></tr><tr><td class="ltr">A</td><td class="write"></td></tr><tr><td class="ltr">A  B</td><td class="write"></td></tr><tr><td class="ltr">B  A  A  A</td><td class="write"></td></tr><tr><td class="ltr">A  A  A   B  B  B   A  A  A</td><td class="write"></td></tr></table>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>تكلّم بمورس · 9</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s3">بطاقة 7</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--purple)">الحصة 3 · البطاقة 7</div><h2>التحديات</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<p class="kid">تبويب <b>تحدي</b>: اختر وضعًا، اضغط ابدأ، وسجّل أفضل نتيجة لك.</p>
+<table><tr><th>الوضع</th><th>كيف نلعب</th><th style="width:22mm">نتيجتي</th><th style="width:22mm">سلسلتي</th></tr><tr><td><b>اختبار الحروف</b></td><td>تظهر شفرة: اختر الحرف الصحيح من بين 4.</td><td class="write"></td><td></td></tr><tr><td><b>فكّ الكلمة</b></td><td>كلمة بمورس: اكتب جوابك.</td><td class="write"></td><td></td></tr><tr><td><b>ضد الساعة</b></td><td>مثل الاختبار، لكن في 10 ثوانٍ!</td><td class="write"></td><td></td></tr><tr><td><b>تحدي SOS</b></td><td>اكتب SOS بالنقاط والشَّرطات.</td><td class="write"></td><td></td></tr></table>
+<h3>مباراة الفرق</h3>
+<table><tr><th>الجولة</th><th>اللاعب 1</th><th>اللاعب 2</th><th>اللاعب 3</th></tr><tr><td>1</td><td class="write"></td><td></td><td></td></tr><tr><td>2</td><td class="write"></td><td></td><td></td></tr><tr><td>3</td><td class="write"></td><td></td><td></td></tr><tr><td>4</td><td class="write"></td><td></td><td></td></tr></table>
+<div class="tip" style="margin-top:3mm"><b>لتتحسّن:</b> احتفظ بجدول البطاقة 1 بجانبك في البداية، ثم جرّب بدونه!</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>تكلّم بمورس · 10</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s3">بطاقة 8</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--purple)">الحصة 3 · البطاقة 8</div><h2>رحلة الرسالة</h2><div class="name"><span>الاسم:</span><span>الفريق:</span></div>
+<h3>1. التطبيق يشفّر</h3><p>عندما تكتب SOS، يحوّلها التطبيق إلى نقاط وشَرطات ومسافات، ويضيف علامة «نهاية السطر» في الآخر.</p><h3>2. البلوتوث ينقل</h3><p>تنتقل الرسالة بموجات الراديو، في حزم صغيرة من 20 رمزًا على الأكثر. ينتظر micro:bit نهاية السطر ليحصل على الرسالة كاملة.</p><h3>3. micro:bit يعزف</h3><p>يقرأ كل إشارة: نقطة = صفير قصير، شَرطة = صفير طويل، مسافة = استراحة.</p><h3>4. وفي الاتجاه الآخر</h3><p>الزر A يرسل «.» والزر B يرسل «-». ينتظر التطبيق استراحة ليُعيد تكوين الحرف.</p>
+<div class="box ltr" style="text-align:center;font:700 12pt var(--mono);margin:2mm 0">SOS &nbsp;→&nbsp; ... --- ...\n &nbsp;→&nbsp; micro:bit</div>
+<h3>أفكّر</h3>
+<table><tr><td style="width:70%">كم إشارة نحتاج لإرسال SOS؟</td><td class="write"></td></tr><tr><td style="width:70%">لماذا نحتاج إلى استراحات بين الحروف؟</td><td class="write"></td></tr><tr><td style="width:70%">مورس يعمل أيضًا بالضوء. وبماذا أيضًا؟</td><td class="write"></td></tr><tr><td style="width:70%">ما أطول كلمة أرسلتها؟</td><td class="write"></td></tr></table>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>تكلّم بمورس · 11</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"></div></div>
+
+<div class="cert">
+ <img src="assets/logo-wdiy.svg" style="height:30mm" alt="">
+ <div class="eyebrow" style="color:var(--soft);margin-top:5mm">ورشة micro:bit V2 · تكلّم بمورس</div>
+ <h2>شهادة</h2>
+ <div class="kid">عامل إشارة مورس</div>
+ <div class="line"></div>
+ <p class="kid" style="max-width:130mm">يعرف تشفير الرسائل بمورس وفكّ شفرتها، وإرسالها إلى micro:bit عبر البلوتوث.</p>
+ <div style="display:flex;gap:6mm;align-items:center;margin:5mm 0"><span class="mk red"><b style="width:3.4mm;height:3.4mm"></b><b style="width:3.4mm;height:3.4mm"></b><b style="width:3.4mm;height:3.4mm"></b><i style="width:4.76mm"></i><b style="width:10.2mm;height:3.4mm"></b><b style="width:10.2mm;height:3.4mm"></b><b style="width:10.2mm;height:3.4mm"></b><i style="width:4.76mm"></i><b style="width:3.4mm;height:3.4mm"></b><b style="width:3.4mm;height:3.4mm"></b><b style="width:3.4mm;height:3.4mm"></b></span></div>
+ <div style="display:flex;gap:20mm;margin-top:8mm;font-size:10pt"><div><div class="line" style="width:50mm;height:8mm"></div>التاريخ</div><div><div class="line" style="width:50mm;height:8mm"></div>المنشّط(ة)</div></div>
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>تكلّم بمورس · 12</span></div>
+</section>
+</body>
+</html>

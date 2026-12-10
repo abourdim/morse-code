@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier « Parle en Morse » · à imprimer</title>
+<link rel="icon" href="assets/logo-wdiy.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+/* A4 booklet: one .page per sheet. Print from the browser (Ctrl+P), A4, margins "none", background graphics on. */
+@page{size:A4;margin:0}
+:root{
+  --ink:#1d2552; --soft:#5e6a90; --line:#cfd4dc; --sky:#eef0f3;
+  --orange:#b0101e; --blue:#3f6df2; --pink:#e83e8c; --purple:#7c5cff;
+  --green:#22c55e; --yellow:#facc15; --red:#ef4444; --case:#1f2440; --app:#0b1226;
+  --kid:"Baloo Bhaijaan 2","Comic Sans MS",system-ui,sans-serif; --ui:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{background:#8a93ad}
+body{margin:0;color:var(--ink);font:500 11.5pt/1.45 var(--ui);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:10mm auto;background:#fff;position:relative;overflow:hidden;padding:16mm 16mm 18mm;box-shadow:0 6px 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;break-after:page}.noprint{display:none!important}}
+.noprint{position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:8px}
+.noprint a,.noprint button{font:700 14px var(--ui);background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 18px;cursor:pointer;text-decoration:none}
+.noprint button{background:var(--orange)}
+
+/* page frame */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6mm}
+.top img{height:13mm}
+.tag{font:800 8.5pt var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--orange);padding:1.4mm 3.4mm;border-radius:99px}
+.tag.blue{background:var(--blue)} .tag.s1{background:#16a34a} .tag.s2{background:var(--blue)} .tag.s3{background:var(--purple)}
+.foot{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font:500 8.5pt var(--ui);color:var(--soft);border-top:1px solid var(--line);padding-top:2mm}
+h1,h2,h3{font-family:var(--kid);line-height:1.05;margin:0}
+h2{font-size:26pt;font-weight:800}
+h3{font-size:14pt;font-weight:800;margin:5mm 0 2mm}
+.eyebrow{font:800 9pt var(--ui);letter-spacing:.12em;text-transform:uppercase;margin-bottom:1mm}
+p{margin:0 0 2.5mm}
+.name{display:flex;gap:6mm;font:700 11pt var(--kid);margin:3mm 0 4mm}
+.name span{flex:1;border-bottom:1.5px dashed var(--soft);padding-bottom:1mm}
+.box{border:2px solid var(--line);border-radius:5mm;padding:4mm 5mm}
+.tip{background:var(--sky);border-radius:4mm;padding:3mm 4.5mm;font-size:10.5pt}
+.tip b{color:var(--orange)}
+.warn{background:#fdecec;border-inline-start:5px solid var(--orange)}
+.warn b{color:#b0101e}
+.xp{background:#f1edff;border-inline-start:5px solid var(--purple)}
+.xp b{color:#5b3fd6}
+.kid{font-family:var(--kid);font-size:13.5pt;font-weight:600;line-height:1.3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+table{border-collapse:collapse;width:100%}
+th,td{border:1.5px solid var(--line);padding:2.2mm 3mm;text-align:start;vertical-align:top}
+th{background:var(--sky);font:800 10pt var(--ui)}
+.write{height:11mm}
+.num{font:800 10pt var(--mono)}
+.mono{font-family:var(--mono);font-variant-ligatures:none}
+.chk{display:inline-block;width:5mm;height:5mm;border:2px solid var(--ink);border-radius:1.2mm;vertical-align:-1mm;margin-inline-end:2mm}
+.emoji{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;line-height:1}
+ul{margin:0 0 2mm;padding-inline-start:5mm} li{margin:.6mm 0}
+/* denser pages (guide) */
+.dense{font-size:10pt;line-height:1.38}
+.dense h3{margin:3.5mm 0 1.5mm}
+.dense th,.dense td{padding:1.4mm 2.4mm}
+.dense .tip{padding:2.4mm 3.5mm;font-size:9.5pt}
+.dense .num{white-space:nowrap}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:1.5mm 5mm;padding:0;margin:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;margin:0;padding-inline-start:7mm;position:relative}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:5mm;height:5mm;border-radius:50%;background:var(--purple);color:#fff;font:800 8pt/5mm var(--ui);text-align:center}
+
+/* the 5x5 LED screen, to colour in or printed lit */
+.g5{display:inline-grid;grid-template-columns:repeat(5,6.4mm);gap:1.4mm;background:var(--case);padding:2.6mm;border-radius:3mm;direction:ltr}
+.g5 i{width:6.4mm;height:6.4mm;border-radius:1mm;background:#fff;display:block}
+.g5.lit i{background:#4a2323}
+.g5.lit i.on{background:#ff3b30}
+.g5.md{grid-template-columns:repeat(5,5mm);gap:1.2mm;padding:2mm}
+.g5.md i{width:5mm;height:5mm}
+.g5.sm{grid-template-columns:repeat(5,4mm);gap:1mm;padding:1.8mm}
+.g5.sm i{width:4mm;height:4mm}
+/* app buttons, as they look in the Playground */
+.ab{display:inline-block;font:800 9.5pt var(--ui);color:#fff;background:var(--app);border-radius:2mm;padding:.8mm 2.6mm;white-space:nowrap}
+.ab.go{background:var(--green);color:#04210f}
+.chart{border-radius:3mm;background:var(--app);height:34mm;position:relative;overflow:hidden}
+.chart::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 6.5mm,#1e293b 6.5mm 6.8mm)}
+/* maze for the gamepad */
+.maze{display:inline-grid;grid-template-columns:repeat(6,12mm);border:2.5px solid var(--ink);direction:ltr}
+.maze i{width:12mm;height:12mm;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16pt}
+.maze i.w{background:#c9cbd8}
+
+/* cover */
+.cover{background:linear-gradient(180deg,var(--sky),#fff 70%)}
+.cover h1{font-size:44pt;font-weight:800;line-height:.95;margin:2mm 0 3mm}
+.cover .box{font-size:10pt;padding:3mm 4.5mm}
+.badges{display:flex;gap:2mm;flex-wrap:wrap;margin:3mm 0 4mm}
+.badges span{background:#fff;border:2px solid var(--line);border-radius:99px;padding:1mm 3mm;font:700 9pt var(--ui)}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{display:flex;gap:3mm;align-items:baseline;border-bottom:1px dotted var(--line);padding:.35mm 0}
+.toc li b{font-family:var(--kid);font-size:10.5pt}
+.toc li span{margin-inline-start:auto;color:var(--soft);font-size:9pt}
+.toc li.s{border:0;padding-top:1.2mm;font:800 8.5pt var(--ui);letter-spacing:.08em;text-transform:uppercase}
+
+/* certificate */
+.cert{border:3mm solid var(--orange);border-radius:8mm;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10mm;background:radial-gradient(circle at 50% 30%,#fff,var(--sky))}
+.cert h2{font-size:40pt;color:var(--orange)}
+.cert .line{width:70%;border-bottom:2px dashed var(--soft);height:14mm;margin:4mm auto}
+
+/* ---- Morse additions ---- */
+.mk{display:inline-flex;align-items:center;gap:1.1mm;direction:ltr;vertical-align:middle}
+.mk b{display:block;border-radius:99px;background:var(--ink)}
+.mk i{display:block}
+.mk.red b{background:var(--orange)}
+.mtab{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6mm;direction:ltr}
+.mtab div{border:1.5px solid var(--line);border-radius:2.5mm;padding:1.4mm 2.4mm;display:flex;align-items:center;gap:3mm;min-height:9mm}
+.mtab div > span:first-child{font:800 13pt var(--mono);width:5mm}
+.mtab.num{grid-template-columns:repeat(4,1fr)}
+.boxes{display:flex;gap:2mm;flex-wrap:wrap;direction:ltr}
+.boxes span{width:16mm;height:20mm;border:2px solid var(--line);border-radius:2mm;display:flex;flex-direction:column}
+.boxes span::before{content:"";height:8mm;border-bottom:1.5px dashed var(--line)}
+.code{flex:none;column-count:2;column-gap:6mm;column-rule:1px solid #334;font:600 7.2pt/1.34 var(--mono);background:#0b1226;color:#e2e8f0;border-radius:3mm;padding:3mm 4mm;white-space:pre;direction:ltr;text-align:left;margin:0;overflow:hidden}
+.ruler{flex:none;height:8.6mm;display:grid;grid-template-columns:repeat(34,1fr);direction:ltr;border:1.5px solid var(--ink);border-radius:1.5mm;overflow:hidden}
+.ruler i{display:block;height:8mm;border-inline-end:1px solid var(--line)}
+.ruler i.on{background:var(--orange)}
+.ruler.blank i{background:#fff}
+.cover{background:linear-gradient(180deg,#e3e7ec,#fff 70%)}
+.cover h1 span{color:var(--orange)}
+.lamp{width:30mm;height:30mm;border-radius:50%;background:#ffe14d;border:3mm solid var(--ink);box-shadow:0 0 10mm 3mm #ffe14d99}
+.cert{background:radial-gradient(circle at 50% 30%,#fff,#e3e7ec)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<div class="noprint"><a href="./">L’application</a><button onclick="print()">Imprimer</button></div>
+<section class="page cover">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag ">Atelier à imprimer</span></div></div>
+
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6mm">
+ <div style="flex:1">
+  <div class="eyebrow" style="color:var(--orange)">Un atelier micro:bit V2 · avec Morse Kids Lab</div>
+  <h1>Parle en<br><span>Morse !</span></h1>
+  <p class="kid">Des points, des traits, des bips et de la lumière. Les enfants apprennent le code Morse, codent et décodent des messages, puis font biper et clignoter un micro:bit en Bluetooth.</p>
+  <div class="badges"><span>8–14 ans</span><span>3 séances d’1 h</span><span>2–3 enfants par micro:bit</span><span>aucun montage</span></div>
+ </div>
+ <div style="display:flex;flex-direction:column;align-items:center;gap:5mm;padding-top:4mm"><img src="assets/robot-wow.svg" style="height:26mm" alt=""><div class="lamp"></div><span class="mk "><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b></span></div>
+</div>
+<div class="grid2" style="margin-top:2mm">
+ <div class="box"><h3 style="margin-top:0">Les enfants vont apprendre</h3><ul><li>qu’un message peut voyager avec seulement <b>deux signes</b> ;</li><li>à <b>coder</b> leur prénom et à <b>décoder</b> des mots ;</li><li>le <b>rythme</b> du Morse : court, long, pauses ;</li><li>à mettre un <b>programme</b> sur le micro:bit ;</li><li>comment l’ordinateur et le micro:bit se parlent en <b>Bluetooth</b>.</li></ul></div>
+ <div class="box"><h3 style="margin-top:0">Dans ce livret</h3><ul class="toc"><li><b>Guide de l’animateur</b><span>p. 2</span></li><li><b>Les séances et le corrigé</b><span>p. 3</span></li><li class="s">Séance 1 · le code</li><li><b>1 · Le code Morse</b><span>p. 4</span></li><li><b>2 · Je code</b><span>p. 5</span></li><li><b>3 · Je décode</b><span>p. 6</span></li><li class="s">Séance 2 · le micro:bit</li><li><b>4 · Le rythme</b><span>p. 7</span></li><li><b>5 · Le programme</b><span>p. 8</span></li><li><b>6 · Je me connecte</b><span>p. 9</span></li><li class="s">Séance 3 · jouer et comprendre</li><li><b>7 · Les défis</b><span>p. 10</span></li><li><b>8 · Le voyage du message</b><span>p. 11</span></li><li><b>Diplôme</b><span>p. 12</span></li></ul></div>
+</div>
+<div style="margin-top:auto;display:flex;gap:5mm;align-items:center" class="box">
+ <img src="share/qr-app.svg" style="height:24mm" alt="">
+ <div style="font-size:10pt"><p><b>L’application :</b> <span class="ltr">abourdim.github.io/morse-code</span></p><p style="margin:0"><b>La vidéo pour les enfants :</b> <span class="ltr">abourdim.github.io/morse-code/videos/kids-fr.mp4</span></p></div>
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>Parle en Morse · 1</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag blue">Pour l’animateur</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">Préparer</div><h2>Guide de l’animateur</h2>
+<div class="dense">
+<h3>Le matériel, par groupe</h3>
+<table><tr><th>Quoi</th><th>Détail</th></tr><tr><td><b>1 micro:bit V2</b></td><td>Il a un haut-parleur intégré : il peut biper sans montage.</td></tr><tr><td><b>1 câble USB</b></td><td>Pour envoyer le programme sur la carte.</td></tr><tr><td><b>Piles (2 × AAA)</b></td><td>Pour que la carte marche sans câble, une fois programmée.</td></tr><tr><td><b>Ordinateur</b></td><td>Chrome ou Edge (Windows, Mac, Chromebook) ou téléphone Android avec Chrome. Bluetooth activé.</td></tr><tr><td><b>Ce livret</b></td><td>Une fiche par enfant, et des crayons.</td></tr></table>
+<h3>Avant l’atelier (20 min)</h3>
+<ol class="steps"><li>Ouvrir <b class="ltr">abourdim.github.io/morse-code</b> dans Chrome ou Edge.</li><li>Ouvrir <b>makecode.microbit.org</b>, nouveau projet, passer en JavaScript.</li><li>Extensions → ajouter <b>bluetooth</b> (accepter de retirer « radio »).</li><li>Coller le programme de la fiche 5 (fichier <b class="ltr">makecode-ble.ts</b>).</li><li>Paramètres du projet (roue dentée) → « No Pairing Required ».</li><li>Télécharger le <b>.hex</b> et le glisser sur le lecteur MICROBIT de chaque carte.</li><li>Tester : onglet micro:bit → Connecter → envoyer « SOS ».</li><li>Vérifier le son de l’ordinateur pour les onglets Écouter et Taper.</li></ol>
+<h3>Dépannage rapide</h3>
+<table><tr><th>Problème</th><th>Solution</th></tr><tr><td>Le bouton Connecter ne trouve aucune carte</td><td>Chrome ou Edge seulement (pas Safari, pas iPhone). Bluetooth de l’ordinateur activé. La carte doit avoir le programme de la fiche 5.</td></tr><tr><td>La carte se connecte puis se déconnecte</td><td>Vérifier « No Pairing Required » dans MakeCode, puis renvoyer le .hex.</td></tr><tr><td>Pas de bip sur l’ordinateur</td><td>Cliquer une fois dans la page (le navigateur exige un clic avant le son), monter le volume.</td></tr><tr><td>La carte ne bipe pas</td><td>micro:bit V2 obligatoire pour le haut-parleur intégré.</td></tr></table>
+<div class="tip warn" style="margin-top:3mm"><b>Important :</b> le code fourni dans l’application est en MicroPython. MicroPython n’a pas de Bluetooth sur micro:bit : pour la connexion, utilisez le programme MakeCode de la fiche 5.</div>
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>Parle en Morse · 2</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag blue">Pour l’animateur</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">Préparer</div><h2>Les trois séances</h2>
+<div class="dense">
+<h3>Séance 1 · Le code (1 h)</h3><table><tr><td class="num" style="width:16mm">0:00</td><td>Vidéo pour les enfants (2 min). Qui connaît « SOS » ?</td></tr><tr><td class="num" style="width:16mm">0:10</td><td>Fiche 1 : point, trait, le tableau. Onglet Apprendre : cliquer sur des lettres pour les entendre.</td></tr><tr><td class="num" style="width:16mm">0:25</td><td>Fiche 2 : je code mon prénom, je vérifie avec l’onglet Encoder.</td></tr><tr><td class="num" style="width:16mm">0:45</td><td>Fiche 3 : je décode, je vérifie avec l’onglet Décoder.</td></tr></table><h3>Séance 2 · Le micro:bit (1 h)</h3><table><tr><td class="num" style="width:16mm">0:00</td><td>Fiche 4 : le rythme. Onglets Taper et Écouter.</td></tr><tr><td class="num" style="width:16mm">0:20</td><td>Fiche 5 : le programme (déjà sur la carte si l’animateur l’a fait).</td></tr><tr><td class="num" style="width:16mm">0:35</td><td>Fiche 6 : je me connecte, j’envoie un mot, j’utilise les boutons A et B.</td></tr></table><h3>Séance 3 · Jouer et comprendre (1 h)</h3><table><tr><td class="num" style="width:16mm">0:00</td><td>Fiche 7 : les défis, par équipes.</td></tr><tr><td class="num" style="width:16mm">0:30</td><td>Fiche 8 : le voyage du message.</td></tr><tr><td class="num" style="width:16mm">0:50</td><td>Diplômes.</td></tr></table>
+<h3>Corrigé de la fiche 3</h3>
+<table><tr><th>Message</th><th>Réponse</th></tr><tr><td class="ltr mono">.-. --- -... --- -</td><td><b class="ltr">ROBOT</b></td></tr><tr><td class="ltr mono">-... .. .--.</td><td><b class="ltr">BIP</b></td></tr><tr><td class="ltr mono">-.-. --- -.. .</td><td><b class="ltr">CODE</b></td></tr><tr><td class="ltr mono">.-.. ..- -. .</td><td><b class="ltr">LUNE</b></td></tr><tr><td class="ltr mono">-- .. -.-. .-. ---</td><td><b class="ltr">MICRO</b></td></tr></table>
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>Parle en Morse · 3</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s1">Fiche 1</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:#16a34a">Séance 1 · Fiche 1</div><h2>Le code Morse</h2><div class="name"><span>Prénom :</span><span>Équipe :</span></div>
+<div class="grid2" style="margin-bottom:3mm">
+ <div class="box" style="display:flex;align-items:center;gap:5mm"><span class="mk "><b style="width:6mm;height:6mm"></b></span><div class="kid">Le <b>point</b> : un bip <b>court</b>.</div></div>
+ <div class="box" style="display:flex;align-items:center;gap:5mm"><span class="mk "><b style="width:18mm;height:6mm"></b></span><div class="kid">Le <b>trait</b> : un bip <b>long</b> (3 fois plus long).</div></div>
+</div>
+<h3>Les lettres</h3>
+<div class="mtab"><div><span>A</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>B</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>C</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>D</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>E</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>F</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>G</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>H</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>I</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>J</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>K</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>L</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>M</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>N</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>O</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>P</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>Q</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>R</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>S</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div><div><span>T</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>U</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>V</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>W</span><span class="mk "><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>X</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>Y</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b></span></div><div><span>Z</span><span class="mk "><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:7.199999999999999mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b><b style="width:2.4mm;height:2.4mm"></b></span></div></div>
+<h3>Les chiffres</h3>
+<div class="mtab num"><div><span>0</span><span class="mk "><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b></span></div><div><span>1</span><span class="mk "><b style="width:1.6mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b></span></div><div><span>2</span><span class="mk "><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b></span></div><div><span>3</span><span class="mk "><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b></span></div><div><span>4</span><span class="mk "><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b></span></div><div><span>5</span><span class="mk "><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b></span></div><div><span>6</span><span class="mk "><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b></span></div><div><span>7</span><span class="mk "><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b></span></div><div><span>8</span><span class="mk "><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b></span></div><div><span>9</span><span class="mk "><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:4.800000000000001mm;height:1.6mm"></b><b style="width:1.6mm;height:1.6mm"></b></span></div></div>
+<div class="tip" style="margin-top:3mm"><b>Le savais-tu ?</b> Les lettres les plus fréquentes ont les codes les plus courts : <b>E</b> est un seul point, <b>T</b> un seul trait.</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>Parle en Morse · 4</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s1">Fiche 2</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:#16a34a">Séance 1 · Fiche 2</div><h2>Je code</h2><div class="name"><span>Prénom :</span><span>Équipe :</span></div>
+<p class="kid">Pour coder un mot, on remplace chaque lettre par son code, et on laisse un petit espace entre les lettres.</p>
+<div class="tip" style="margin-bottom:3mm">Exemple : <b class="ltr">SOS</b> → <span class="ltr mono">... --- ...</span></div>
+<h3>Mon prénom en Morse</h3>
+<div class="boxes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<p style="font-size:9.5pt;color:var(--soft);margin-top:1.5mm">En haut de chaque case : une lettre de ton prénom. En bas : son code.</p>
+<h3>Je code ces mots</h3>
+<table><tr><th style="width:30mm">Mot</th><th>En Morse</th><th style="width:22mm">Vérifié</th></tr><tr><td><b class="ltr" style="font-size:13pt">OUI</b></td><td class="write"></td><td><span class="chk"></span></td></tr><tr><td><b class="ltr" style="font-size:13pt">ROBOT</b></td><td class="write"></td><td><span class="chk"></span></td></tr><tr><td><b class="ltr" style="font-size:13pt">MORSE</b></td><td class="write"></td><td><span class="chk"></span></td></tr><tr><td><b class="ltr" style="font-size:13pt">BRAVO</b></td><td class="write"></td><td><span class="chk"></span></td></tr></table>
+<h3>Je vérifie avec l’application</h3>
+<p>Onglet <b>Encoder</b> : tape le mot, regarde le code et écoute-le. Coche la case si tu avais juste !</p>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>Parle en Morse · 5</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s1">Fiche 3</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:#16a34a">Séance 1 · Fiche 3</div><h2>Je décode</h2><div class="name"><span>Prénom :</span><span>Équipe :</span></div>
+<p class="kid">Chaque groupe de signes est une lettre. Cherche-la dans le tableau de la fiche 1.</p>
+<table><tr><th>Message</th><th style="width:45mm">Le mot</th></tr><tr><td style="padding:3.4mm 3mm"><span class="mk "><b style="width:2.6mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b></span></td><td class="write"></td></tr><tr><td style="padding:3.4mm 3mm"><span class="mk "><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:2.6mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b></span></td><td class="write"></td></tr><tr><td style="padding:3.4mm 3mm"><span class="mk "><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:2.6mm;height:2.6mm"></b></span></td><td class="write"></td></tr><tr><td style="padding:3.4mm 3mm"><span class="mk "><b style="width:2.6mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:2.6mm;height:2.6mm"></b></span></td><td class="write"></td></tr><tr><td style="padding:3.4mm 3mm"><span class="mk "><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:2.6mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:2.6mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:2.6mm;height:2.6mm"></b><i style="width:3.6399999999999997mm"></i><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b><b style="width:7.800000000000001mm;height:2.6mm"></b></span></td><td class="write"></td></tr></table>
+<h3>Mon message secret</h3>
+<p>Écris un mot en Morse ici, puis donne la fiche à ton voisin : il doit le décoder !</p>
+<div class="box" style="height:24mm"></div>
+<div class="tip" style="margin-top:3mm"><b>Astuce :</b> dans l’onglet <b>Décoder</b>, tape des points et des traits avec un espace entre les lettres : l’application te donne le mot.</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>Parle en Morse · 6</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s2">Fiche 4</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">Séance 2 · Fiche 4</div><h2>Le rythme du Morse</h2><div class="name"><span>Prénom :</span><span>Équipe :</span></div>
+<div class="dense"><h3>Tout se mesure en « temps »</h3>
+<table><tr><th>Signal</th><th>Durée</th></tr><tr><td>Point</td><td>1 temps de son</td></tr><tr><td>Trait</td><td>3 temps de son</td></tr><tr><td>Entre deux signes d’une lettre</td><td>1 temps de silence</td></tr><tr><td>Entre deux lettres</td><td>3 temps de silence</td></tr><tr><td>Entre deux mots</td><td>7 temps de silence</td></tr></table>
+<h3>SOS sur la règle du temps</h3>
+<div class="ruler"><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+<p style="font-size:9.5pt;color:var(--soft);margin-top:1.5mm">Une case = un temps. Rouge = son, blanc = silence.</p>
+<h3>À toi : colorie le mot OK</h3>
+<div class="ruler blank"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h3>Dans l’onglet Taper</h3>
+<p>Appui de moins de 0,2 seconde = point. Plus long = trait. Une pause de 0,6 seconde termine la lettre.</p>
+<table><tr><th>J’essaie de taper…</th><th>L’application a lu…</th></tr><tr><td>La lettre E</td><td class="write"></td></tr><tr><td>La lettre A</td><td class="write"></td></tr><tr><td>Mes initiales</td><td class="write"></td></tr><tr><td>SOS</td><td class="write"></td></tr></table>
+<h3>Dans l’onglet Écouter</h3>
+<p>Change la <b>vitesse</b> (5 à 30 mots par minute) et la <b>fréquence</b> (400 à 1000 Hz). À quelle vitesse arrives-tu encore à reconnaître les lettres ? ............</p></div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>Parle en Morse · 7</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s2">Fiche 5</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--purple)">Séance 2 · Fiche 5</div><h2>Le programme du micro:bit</h2><div class="name"><span>Prénom :</span><span>Équipe :</span></div>
+<div class="tip warn" style="margin-bottom:2mm">Le micro:bit ne sait rien faire tout seul. Ce programme lui apprend à <b>écouter</b> l’application en Bluetooth, à <b>biper</b> les points et les traits, et à <b>envoyer</b> un point (bouton A) ou un trait (bouton B).</div>
+<ol class="steps" style="margin-bottom:2mm"><li>Ouvre <b>makecode.microbit.org</b>, nouveau projet.</li><li>Passe en <b>JavaScript</b> (en haut).</li><li>Extensions → <b>bluetooth</b>.</li><li>Colle le code ci-dessous.</li><li>Roue dentée → Paramètres → <b>No Pairing Required</b>.</li><li>Télécharge et glisse le <b>.hex</b> sur MICROBIT.</li></ol>
+<pre class="code">const DOT_MS = 200
+const DASH_MS = 600
+const FREQ = 800
+
+bluetooth.startUartService()
+basic.showIcon(IconNames.Asleep)
+
+bluetooth.onBluetoothConnected(function () {
+    basic.showIcon(IconNames.Happy)
+    basic.pause(500)
+    basic.clearScreen()
+})
+bluetooth.onBluetoothDisconnected(function () {
+    basic.showIcon(IconNames.Asleep)
+})
+
+function playSymbol(c: string) {
+    if (c == &quot;.&quot;) {
+        basic.showIcon(IconNames.SmallDiamond, 0)
+        music.ringTone(FREQ)
+        basic.pause(DOT_MS)
+        music.rest(1)
+        basic.clearScreen()
+        basic.pause(DOT_MS)
+    } else if (c == &quot;-&quot;) {
+        basic.showIcon(IconNames.Diamond, 0)
+        music.ringTone(FREQ)
+        basic.pause(DASH_MS)
+        music.rest(1)
+        basic.clearScreen()
+        basic.pause(DOT_MS)
+    } else if (c == &quot; &quot;) {
+        basic.pause(DASH_MS)
+    } else if (c == &quot;/&quot;) {
+        basic.pause(DASH_MS * 2)
+    }
+    // other characters (like &quot;HELLO&quot;) are ignored
+}
+
+const NL = serial.delimiters(Delimiters.NewLine)
+bluetooth.onUartDataReceived(NL, function () {
+    const line = bluetooth.uartReadUntil(NL)
+    for (let i = 0; i &lt; line.length; i++) {
+        playSymbol(line.charAt(i))
+    }
+})
+
+input.onButtonPressed(Button.A, function () {
+    bluetooth.uartWriteString(&quot;.&quot;)
+    basic.showIcon(IconNames.SmallDiamond, 0)
+    basic.pause(150)
+    basic.clearScreen()
+})
+input.onButtonPressed(Button.B, function () {
+    bluetooth.uartWriteString(&quot;-&quot;)
+    basic.showIcon(IconNames.Diamond, 0)
+    basic.pause(150)
+    basic.clearScreen()
+})</pre>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>Parle en Morse · 8</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s2">Fiche 6</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--blue)">Séance 2 · Fiche 6</div><h2>Je me connecte</h2><div class="name"><span>Prénom :</span><span>Équipe :</span></div>
+<h3>Pas à pas</h3>
+<table><tr><td style="width:8mm"><span class="chk"></span></td><td>Le micro:bit a le programme de la fiche 5 et il est alimenté.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td>Dans l’application, onglet <b>micro:bit</b>, je clique sur <b>Connecter</b>.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td>Je choisis ma carte <span class="ltr mono">BBC micro:bit [.....]</span> dans la liste.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td>Le badge passe à <b>Connecté</b> et la carte sourit.</td></tr><tr><td style="width:8mm"><span class="chk"></span></td><td>J’écris un mot et je clique sur <b>Envoyer</b> : la carte le bipe et le fait clignoter.</td></tr></table>
+<h3>Ce que montre la carte</h3>
+<div class="grid3" style="grid-template-columns:repeat(4,1fr)"><div class="box" style="text-align:center;padding:2.5mm"><span class="g5 lit sm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><div style="font-size:9.5pt;margin-top:1.5mm">pas connectée</div></div><div class="box" style="text-align:center;padding:2.5mm"><span class="g5 lit sm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><div style="font-size:9.5pt;margin-top:1.5mm">connectée !</div></div><div class="box" style="text-align:center;padding:2.5mm"><span class="g5 lit sm"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><div style="font-size:9.5pt;margin-top:1.5mm">un point</div></div><div class="box" style="text-align:center;padding:2.5mm"><span class="g5 lit sm"><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i></span><div style="font-size:9.5pt;margin-top:1.5mm">un trait</div></div></div>
+<h3>Les boutons A et B</h3>
+<p>Bouton <b>A</b> = un point, bouton <b>B</b> = un trait. Fais une pause entre les lettres : l’application les lit.</p>
+<table><tr><th>J’appuie sur…</th><th>L’application affiche…</th></tr><tr><td class="ltr">A</td><td class="write"></td></tr><tr><td class="ltr">A  B</td><td class="write"></td></tr><tr><td class="ltr">B  A  A  A</td><td class="write"></td></tr><tr><td class="ltr">A  A  A   B  B  B   A  A  A</td><td class="write"></td></tr></table>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>Parle en Morse · 9</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s3">Fiche 7</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--purple)">Séance 3 · Fiche 7</div><h2>Les défis</h2><div class="name"><span>Prénom :</span><span>Équipe :</span></div>
+<p class="kid">Onglet <b>Défi</b> : choisis un mode, clique sur Démarrer, et note ton meilleur score.</p>
+<table><tr><th>Mode</th><th>Comment on joue</th><th style="width:22mm">Mon score</th><th style="width:22mm">Ma série</th></tr><tr><td><b>Quiz de lettres</b></td><td>Un code s’affiche : choisis la bonne lettre parmi 4.</td><td class="write"></td><td></td></tr><tr><td><b>Décode le mot</b></td><td>Un mot en Morse : tape ta réponse.</td><td class="write"></td><td></td></tr><tr><td><b>Contre la montre</b></td><td>Comme le quiz, mais en 10 secondes !</td><td class="write"></td><td></td></tr><tr><td><b>Défi SOS</b></td><td>Écris SOS en points et en traits.</td><td class="write"></td><td></td></tr></table>
+<h3>Le match par équipes</h3>
+<table><tr><th>Manche</th><th>Joueur 1</th><th>Joueur 2</th><th>Joueur 3</th></tr><tr><td>1</td><td class="write"></td><td></td><td></td></tr><tr><td>2</td><td class="write"></td><td></td><td></td></tr><tr><td>3</td><td class="write"></td><td></td><td></td></tr><tr><td>4</td><td class="write"></td><td></td><td></td></tr></table>
+<div class="tip" style="margin-top:3mm"><b>Pour progresser :</b> garde le tableau de la fiche 1 à côté de toi au début, puis essaie sans !</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>Parle en Morse · 10</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"><span class="tag s3">Fiche 8</span><img src="share/qr-app.svg" style="height:13mm" alt=""></div></div>
+
+<div class="eyebrow" style="color:var(--purple)">Séance 3 · Fiche 8</div><h2>Le voyage du message</h2><div class="name"><span>Prénom :</span><span>Équipe :</span></div>
+<h3>1. L’application code</h3><p>Quand tu écris SOS, l’application le transforme en points, traits et espaces, et ajoute un signe « fin de ligne » à la fin.</p><h3>2. Le Bluetooth transporte</h3><p>Le message part par ondes radio, en petits paquets de 20 lettres au plus. Le micro:bit attend la fin de ligne pour avoir tout le message.</p><h3>3. Le micro:bit joue</h3><p>Il lit chaque signe : point = bip court, trait = bip long, espace = pause.</p><h3>4. Et dans l’autre sens</h3><p>Bouton A envoie « . », bouton B envoie « - ». L’application attend une pause pour reconstituer la lettre.</p>
+<div class="box ltr" style="text-align:center;font:700 12pt var(--mono);margin:2mm 0">SOS &nbsp;→&nbsp; ... --- ...\n &nbsp;→&nbsp; micro:bit</div>
+<h3>Je réfléchis</h3>
+<table><tr><td style="width:70%">Combien de signes faut-il pour envoyer SOS ?</td><td class="write"></td></tr><tr><td style="width:70%">Pourquoi faut-il des pauses entre les lettres ?</td><td class="write"></td></tr><tr><td style="width:70%">Le Morse marche aussi avec de la lumière. Avec quoi d’autre ?</td><td class="write"></td></tr><tr><td style="width:70%">Quel est le mot le plus long que j’ai envoyé ?</td><td class="write"></td></tr></table>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>Parle en Morse · 11</span></div>
+</section>
+<section class="page ">
+<div class="top"><img src="assets/logo-wdiy.svg" alt=""><div style="display:flex;gap:3mm;align-items:center"></div></div>
+
+<div class="cert">
+ <img src="assets/logo-wdiy.svg" style="height:30mm" alt="">
+ <div class="eyebrow" style="color:var(--soft);margin-top:5mm">Atelier micro:bit V2 · Parle en Morse</div>
+ <h2>Diplôme</h2>
+ <div class="kid">d’opérateur Morse</div>
+ <div class="line"></div>
+ <p class="kid" style="max-width:130mm">sait coder et décoder des messages en Morse, et les envoyer à un micro:bit en Bluetooth.</p>
+ <div style="display:flex;gap:6mm;align-items:center;margin:5mm 0"><span class="mk red"><b style="width:3.4mm;height:3.4mm"></b><b style="width:3.4mm;height:3.4mm"></b><b style="width:3.4mm;height:3.4mm"></b><i style="width:4.76mm"></i><b style="width:10.2mm;height:3.4mm"></b><b style="width:10.2mm;height:3.4mm"></b><b style="width:10.2mm;height:3.4mm"></b><i style="width:4.76mm"></i><b style="width:3.4mm;height:3.4mm"></b><b style="width:3.4mm;height:3.4mm"></b><b style="width:3.4mm;height:3.4mm"></b></span></div>
+ <div style="display:flex;gap:20mm;margin-top:8mm;font-size:10pt"><div><div class="line" style="width:50mm;height:8mm"></div>Date</div><div><div class="line" style="width:50mm;height:8mm"></div>L’animateur·rice</div></div>
+</div>
+<div class="foot"><span>Workshop DIY · abourdim.github.io/morse-code</span><span>Parle en Morse · 12</span></div>
+</section>
+</body>
+</html>

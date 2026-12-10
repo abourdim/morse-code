@@ -1,0 +1,51 @@
+{
+ "lang": "fr",
+ "voice": "fr-FR-RemyMultilingualNeural",
+ "rate": "+2%",
+ "pitch": "+30Hz",
+ "say": {
+  "micro:bit": "micro bit",
+  "Morse Kids Lab": "Morse Kids Lab",
+  "S O S": "S, O, S",
+  "MakeCode": "Make Code",
+  ".hex": "point hex"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "text": "Bonjour ! Aujourd'hui, on va parler en {morse}code Morse, avec des {bips}bips, de la {lumiere}lumière, et un {mb}micro:bit !"
+  },
+  {
+   "id": "tour",
+   "text": "Avec Morse Kids Lab, tu peux {learn}apprendre l'alphabet, {encode}transformer un mot en Morse, {decode}décoder un message, {tap}taper ton code, {listen}écouter les bips, {mb}piloter le micro:bit, relever des {defi}défis, et {aide}trouver de l'aide !"
+  },
+  {
+   "id": "code",
+   "text": "Le Morse n'a que deux signes : le {point}point, un bip court, et le {trait}trait, un bip long. Chaque lettre a son code. {e}E, c'est un point. {t}T, c'est un trait. Et {a}A, c'est point, trait."
+  },
+  {
+   "id": "sos",
+   "text": "Le message le plus célèbre, c'est {sos}S O S. {s1}Trois points, {o}trois traits, {s2}trois points. Les marins l'envoyaient avec une {lampe}lampe pour appeler à l'aide."
+  },
+  {
+   "id": "tap",
+   "text": "Dans l'onglet Taper, {court}un appui court fait un point, et {long}un appui long fait un trait. Fais une {pause}petite pause, et l'appli {devine}devine ta lettre !"
+  },
+  {
+   "id": "programme",
+   "text": "Pour le micro:bit, on ouvre {makecode}MakeCode, on colle le {code}programme Bluetooth de l'atelier, puis on {glisse}glisse le fichier .hex sur le micro:bit. {pret}Prêt !"
+  },
+  {
+   "id": "connecter",
+   "text": "Dans l'onglet micro:bit, clique sur {connect}Connecter, et choisis ta carte. {mot}Écris un mot : le micro:bit le {bip}bipe et le fait clignoter. Avec les {boutons}boutons A et B, c'est toi qui envoies des points et des traits !"
+  },
+  {
+   "id": "defis",
+   "text": "Prêt pour les {defis}défis ? Devine des {lettres}lettres, décode des {mots}mots, fais la course contre la {montre}montre, et bats ton {record}record !"
+  },
+  {
+   "id": "outro",
+   "text": "Tout est {appli}gratuit, dans ton navigateur. Le {livret}livret de l'atelier t'attend aussi. À toi de {fin}parler en Morse !"
+  }
+ ]
+}
