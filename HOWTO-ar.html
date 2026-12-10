@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل الاستعمال — Morse Kids Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Righteous&family=Tajawal:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="doc">
+  <div class="bismillah">✦ بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ✦</div>
+  <nav class="lang-bar" aria-label="Language"><a href="HOWTO.html" hreflang="en">EN</a><a href="HOWTO-fr.html" hreflang="fr">FR</a><span>عربي</span></nav>
+  <a href="index.html?lang=ar" class="back-link">→ العودة إلى التطبيق</a>
+  <h1 id="v12">📘 دليل الاستعمال — مختبر مورس للأطفال v1.2</h1>
+<blockquote>
+<p><strong>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</strong></p>
+</blockquote>
+<p>دليل كامل خطوة بخطوة لتثبيت مختبر مورس للأطفال واستعماله والاستفادة منه إلى أقصى حد.</p>
+<hr />
+<h2 id="table-of-contents">المحتويات</h2>
+<ol>
+<li><a href="#1-requirements">المتطلبات</a></li>
+<li><a href="#2-installation">التثبيت</a></li>
+<li><a href="#3-first-launch">التشغيل الأول</a></li>
+<li><a href="#4-app-tour--all-8-tabs">جولة في التطبيق — التبويبات الثمانية</a></li>
+<li><a href="#5-microbit-ble-setup">ربط المايكروبت بالبلوتوث</a></li>
+<li><a href="#6-keyboard-shortcuts">اختصارات لوحة المفاتيح</a></li>
+<li><a href="#7-themes--languages">المظاهر واللغات</a></li>
+<li><a href="#8-skill-levels">المستويات</a></li>
+<li><a href="#9-the-floating-help-button">زر المساعدة العائم</a></li>
+<li><a href="#10-troubleshooting">حل المشاكل</a></li>
+<li><a href="#11-for-parents--teachers">للأولياء والمعلمين</a></li>
+<li><a href="#12-faq">أسئلة شائعة</a></li>
+</ol>
+<hr />
+<h2 id="1-requirements">1. المتطلبات</h2>
+<h3 id="minimum-requirements-app-only">الحد الأدنى (التطبيق وحده)</h3>
+<table>
+<thead>
+<tr>
+<th>ماذا</th>
+<th>المطلوب</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>المتصفح</strong></td>
+<td>أي متصفح حديث (Chrome، Firefox، Safari، Edge)</td>
+</tr>
+<tr>
+<td><strong>النظام</strong></td>
+<td>Windows 10+، macOS 10.14+، Linux، Android 8+، iOS 14+</td>
+</tr>
+<tr>
+<td><strong>الشاشة</strong></td>
+<td>عرض 320 بكسل على الأقل (يعمل على الهاتف)</td>
+</tr>
+<tr>
+<td><strong>الصوت</strong></td>
+<td>مكبر صوت أو سماعات (لصفارات مورس)</td>
+</tr>
+<tr>
+<td><strong>الإنترنت</strong></td>
+<td>فقط عند التحميل الأول لخطوط Google؛ بعدها يعمل كلياً بدون اتصال</td>
+</tr>
+</tbody>
+</table>
+<h3 id="for-ble-microbit-connection">لربط المايكروبت بالبلوتوث</h3>
+<table>
+<thead>
+<tr>
+<th>ماذا</th>
+<th>المطلوب</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>المتصفح</strong></td>
+<td>Chrome 56+ أو Edge 79+ (يلزم Web Bluetooth)</td>
+</tr>
+<tr>
+<td><strong>البلوتوث</strong></td>
+<td>بلوتوث 4.0+ (دعم BLE) في حاسوبك أو هاتفك</td>
+</tr>
+<tr>
+<td><strong>المايكروبت</strong></td>
+<td>BBC micro:bit V1.5 أو V2 (يُنصح بـ V2 لأن فيه مكبر صوت)</td>
+</tr>
+<tr>
+<td><strong>كابل USB</strong></td>
+<td>micro-USB (للإصدار V1) أو USB-C (للإصدار V2) لتحميل البرنامج</td>
+</tr>
+<tr>
+<td><strong>البرنامج</strong></td>
+<td>برنامج مورس بلغة MicroPython (موجود داخل التطبيق)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-installation">2. التثبيت</h2>
+<h3 id="method-a-direct-open-easiest">الطريقة أ: الفتح المباشر (الأسهل)</h3>
+<ol>
+<li><strong>فك ضغط</strong> الأرشيف <code>morse-kids-lab-v1.2.zip</code></li>
+<li><strong>افتح</strong> ملف <code>index.html</code> بالنقر عليه مرتين في مدير الملفات</li>
+<li>هذا كل شيء! التطبيق يعمل بالكامل داخل المتصفح</li>
+</ol>
+<blockquote>
+<p>⚠️ البلوتوث لا يعمل عند فتح الصفحة بـ <code>file://</code> في أغلب المتصفحات. استعمل الطريقة ب للبلوتوث.</p>
+</blockquote>
+<h3 id="method-b-local-server-required-for-ble">الطريقة ب: خادم محلي (ضروري للبلوتوث)</h3>
+<p>يحتاج Web Bluetooth إلى سياق آمن (HTTPS أو localhost).</p>
+<h4 id="option-1-python-pre-installed-on-maclinux">الخيار 1: بايثون (مثبّت مسبقاً على ماك ولينكس)</h4>
+<pre><code class="language-bash"># ادخل إلى مجلد التطبيق
+cd morse-kids-lab-v1.2
+
+# شغّل الخادم
+python3 -m http.server 8000
+
+# افتح في المتصفح
+# → http://localhost:8000
+</code></pre>
+<h4 id="option-2-nodejs">الخيار 2: Node.js</h4>
+<pre><code class="language-bash"># ثبّت serve على مستوى النظام (مرة واحدة)
+npm install -g serve
+
+# ادخل إلى المجلد وشغّل
+cd morse-kids-lab-v1.2
+serve .
+
+# افتح في المتصفح
+# → http://localhost:3000
+</code></pre>
+<h4 id="option-3-php">الخيار 3: PHP</h4>
+<pre><code class="language-bash">cd morse-kids-lab-v1.2
+php -S localhost:8000
+
+# → http://localhost:8000
+</code></pre>
+<h4 id="option-4-vs-code-live-server-extension">الخيار 4: إضافة Live Server في VS Code</h4>
+<ol>
+<li>ثبّت إضافة <strong>Live Server</strong> في VS Code</li>
+<li>افتح مجلد <code>morse-kids-lab-v1.2</code> في VS Code</li>
+<li>انقر بالزر الأيمن على <code>index.html</code> ← <strong>Open with Live Server</strong></li>
+<li>يفتح المتصفح تلقائياً على <code>http://127.0.0.1:5500</code></li>
+</ol>
+<h3 id="method-c-host-online">الطريقة ج: النشر على الإنترنت</h3>
+<p>ارفع كل الملفات إلى أي استضافة ويب (GitHub Pages، Netlify، Vercel...):</p>
+<pre><code class="language-bash"># مثال مع GitHub Pages
+git init
+git add .
+git commit -m &quot;Morse Kids Lab v1.2&quot;
+git remote add origin https://github.com/YOUR_USERNAME/morse-kids-lab.git
+git push -u origin main
+# فعّل Pages في إعدادات المستودع ← المصدر: الفرع main
+</code></pre>
+<hr />
+<h2 id="3-first-launch">3. التشغيل الأول</h2>
+<p>عند فتح التطبيق أول مرة سترى:</p>
+<ol>
+<li><strong>البسملة في الأعلى</strong> — خط عربي أنيق متمركز في أعلى الصفحة</li>
+<li><strong>عنوان التطبيق</strong> — «مختبر مورس للأطفال» بتدرج لوني متحرك</li>
+<li><strong>أزرار الأعلى</strong> — أعلام اللغة (EN / FR / AR)، المظهر (6 خيارات)، المستوى (مبتدئ / مستكشف / مطوّر)</li>
+<li><strong>شارة الحالة</strong> — «غير متصل» (نقطة حمراء): تبيّن حالة البلوتوث</li>
+<li><strong>شريط التبويبات</strong> — 8 تبويبات لكل الميزات</li>
+<li><strong>تبويب تعلّم</strong> — مفتوح في البداية مع جدول مورس</li>
+<li><strong>زر ? العائم</strong> — في الأسفل، ظاهر دائماً</li>
+</ol>
+<p><strong>أول شيء تجرّبه:</strong> انقر على أي حرف في جدول مورس لتسمعه!</p>
+<hr />
+<h2 id="4-app-tour--all-8-tabs">4. جولة في التطبيق — التبويبات الثمانية</h2>
+<h3 id="tab-1-learn">📚 التبويب 1: تعلّم</h3>
+<p><strong>ما هو:</strong> جدول تفاعلي لشفرة مورس.</p>
+<p><strong>طريقة الاستعمال:</strong>
+1. تصفّح الرموز الـ 36 (A–Z، 0–9)
+2. <strong>انقر على أي رمز</strong> لتسمع شفرته صفارات
+3. اقرأ الشرح الخاص بمستواك (مبتدئ / مستكشف / مطوّر)
+4. كل خانة تعرض الحرف ونمط النقاط والشرطات الخاص به</p>
+<p><strong>جرّب:</strong> انقر <code>S</code> (···) ثم <code>O</code> (———) ثم <code>S</code> (···) — لقد سمعت SOS!</p>
+<h3 id="tab-2-encode">✏️ التبويب 2: ترميز</h3>
+<p><strong>ما هو:</strong> اكتب نصاً ← شاهده واسمعه بشفرة مورس.</p>
+<p><strong>طريقة الاستعمال:</strong>
+1. اكتب نصاً في خانة الإدخال (مثلاً «SALAM»)
+2. شاهد شفرة مورس تتحدث مباشرة في الأسفل
+3. انقر <strong>▶ تشغيل</strong> لتسمعها صفارات
+4. شاهد <strong>المصباح</strong> يومض مع كل نقطة وشرطة
+5. اضبط <strong>السرعة (كلمة في الدقيقة)</strong> بالمؤشر
+6. انقر <strong>📋 نسخ</strong> لنسخ شفرة مورس
+7. انقر <strong>📡 أرسل إلى المايكروبت</strong> إذا كان البلوتوث متصلاً</p>
+<blockquote>
+<p>ملاحظة: شفرة مورس في التطبيق تخص الحروف اللاتينية (A–Z) والأرقام.</p>
+</blockquote>
+<h3 id="tab-3-decode">🔍 التبويب 3: فك الترميز</h3>
+<p><strong>ما هو:</strong> الصق شفرة مورس ← اقرأ النص المفكوك.</p>
+<p><strong>طريقة الاستعمال:</strong>
+1. اكتب أو الصق شفرة مورس باستعمال:
+   - <code>.</code> أو <code>·</code> للنقطة
+   - <code>-</code> أو <code>—</code> للشرطة
+   - مسافة بين الحروف
+   - <code>/</code> بين الكلمات
+2. مثال: <code>.... . .-.. .-.. --- / .-- --- .-. .-.. -..</code>
+3. يظهر النص المفكوك في الأسفل مباشرة
+4. انقر <strong>🔊 تشغيل</strong> لتسمع الشفرة</p>
+<h3 id="tab-4-tap-lab">👆 التبويب 4: مختبر النقر</h3>
+<p><strong>ما هو:</strong> كن عامل تلغراف! انقر شفرة مورس بيدك.</p>
+<p><strong>طريقة الاستعمال:</strong>
+1. اضغط على زر <strong>TAP</strong> الكبير
+2. <strong>نقرة قصيرة</strong> (&lt; 200 ms) = نقطة ·
+3. <strong>ضغطة طويلة</strong> (≥ 200 ms) = شرطة —
+4. <strong>انتظر 600 ms</strong> بين الحروف (تُكتشف تلقائياً)
+5. <strong>انتظر 1400 ms</strong> بين الكلمات (تُكتشف تلقائياً)
+6. شاهد شكل الإشارة يُرسم وأنت تنقر
+7. يظهر نصك المفكوك في الأسفل</p>
+<p><strong>تحدٍّ:</strong> انقر SOS — ثلاث قصيرة، ثلاث طويلة، ثلاث قصيرة!</p>
+<h3 id="tab-5-listen-station">🔊 التبويب 5: محطة الاستماع</h3>
+<p><strong>ما هو:</strong> اكتب رسالة واسمعها بصوت مورس مع أزرار ضبط.</p>
+<p><strong>طريقة الاستعمال:</strong>
+1. اكتب رسالتك في خانة الإدخال
+2. اضبط <strong>التردد</strong> (حدة الصوت: 400–1000 هرتز، الافتراضي 700)
+3. اضبط <strong>السرعة</strong> (5–30 كلمة في الدقيقة، الافتراضي 15)
+4. انقر <strong>▶ تشغيل</strong> لتسمع الرسالة
+5. شاهد <strong>الشريط الزمني</strong> — تضيء النقاط والشرطات أثناء التشغيل
+6. انقر <strong>⏹ إيقاف</strong> لإلغاء التشغيل</p>
+<p><strong>نصيحة:</strong> 700 هرتز هو تردد CW (الموجة المستمرة) الكلاسيكي عند هواة الراديو!</p>
+<h3 id="tab-6-microbit-lab">🤖 التبويب 6: مختبر المايكروبت</h3>
+<p><strong>ما هو:</strong> اربط لوحة BBC micro:bit حقيقية بالبلوتوث وتبادلا شفرة مورس.</p>
+<p><strong>الأقسام:</strong></p>
+<p><strong>أ. اتصال البلوتوث</strong>
+1. انقر <strong>📡 اتصال</strong> للبحث عن المايكروبت
+2. اختر المايكروبت من نافذة المتصفح
+3. تتحول الحالة إلى الأخضر: «متصل»
+4. يظهر اسم الجهاز ومعلومات الاتصال</p>
+<p><strong>ب. المحاكي</strong>
+- استعمل المايكروبت الافتراضي على الشاشة حتى بدون لوحة
+- انقر الزر <strong>A</strong> = نقطة · (تعرض الأضواء معيناً صغيراً)
+- انقر الزر <strong>B</strong> = شرطة — (تعرض الأضواء معيناً كبيراً)
+- انقر <strong>🔄 إعادة ضبط</strong> للمسح</p>
+<p><strong>ج. الإرسال والاستقبال</strong>
+- اكتب رسالة ← انقر <strong>📡 أرسل</strong> لإرسالها بمورس إلى المايكروبت
+- يصفّر المايكروبت ويومض مع كل نقطة وشرطة
+- اضغط الزرين A/B على المايكروبت الحقيقي ← يستقبل التطبيق ويفك الشفرة</p>
+<p><strong>د. البرنامج</strong>
+- افتح قسم MicroPython لرؤية البرنامج
+- انقر <strong>📋 انسخ الشفرة</strong> لنسخه
+- حمّله على المايكروبت (انظر القسم 5 في الأسفل)</p>
+<h3 id="tab-7-challenge-zone">🏆 التبويب 7: منطقة التحدي</h3>
+<p><strong>ما هو:</strong> اختبر معلوماتك في مورس بأربعة أنماط لعب!</p>
+<p><strong>أنماط اللعب:</strong></p>
+<table>
+<thead>
+<tr>
+<th>النمط</th>
+<th>كيف يعمل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔤 <strong>اختبار الحروف</strong></td>
+<td>يظهر نمط مورس ← اختر الحرف الصحيح من 4 خيارات</td>
+</tr>
+<tr>
+<td>📝 <strong>فك كلمة</strong></td>
+<td>فك كلمة كاملة مكتوبة بمورس ← اكتب جوابك</td>
+</tr>
+<tr>
+<td>⚡ <strong>جولة السرعة</strong></td>
+<td>مثل اختبار الحروف لكن مع مؤقت 10 ثوانٍ!</td>
+</tr>
+<tr>
+<td>🆘 <strong>تحدي SOS</strong></td>
+<td>اكتب نمط SOS بشكل صحيح (··· ——— ···)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>النقاط:</strong>
+- جواب صحيح = +10 نقاط (+20 في جولة السرعة)
+- عدّاد السلسلة يحسب الأجوبة الصحيحة المتتالية
+- أفضل نتيجة تُحفظ على الجهاز (تبقى بعد إغلاق المتصفح)
+- سلسلة من 3 أو أكثر = رسالة «🔥 سلسلة رائعة!»</p>
+<h3 id="tab-8-help">❓ التبويب 8: المساعدة</h3>
+<p><strong>ما هو:</strong> مراجع وأدلة.</p>
+<p><strong>يحتوي على:</strong>
+- <strong>معجم مورس</strong> — النقطة، الشرطة، كلمة/د، Farnsworth، CW، SOS، BLE، UART، NUS، GATT، MTU، الترميز
+- <strong>مسار التعلم</strong> — 6 خطوات من الأساسيات إلى إتقان البلوتوث
+- <strong>الأمان والأخلاق</strong> — الترميز والتشفير، أمان البلوتوث، التواصل باحترام
+- <strong>حل المشاكل</strong> — حلول للمشاكل الشائعة في البلوتوث والصوت</p>
+<hr />
+<h2 id="5-microbit-ble-setup">5. ربط المايكروبت بالبلوتوث</h2>
+<h3 id="step-by-step-microbit-firmware-installation">تحميل البرنامج على المايكروبت خطوة بخطوة</h3>
+<h4 id="what-you-need">ما تحتاجه</h4>
+<ul>
+<li>لوحة BBC micro:bit (V1.5 أو V2)</li>
+<li>كابل USB (micro-USB للإصدار V1، USB-C للإصدار V2)</li>
+<li>حاسوب فيه متصفح Chrome أو Edge</li>
+</ul>
+<h4 id="step-1-get-the-firmware-code">الخطوة 1: احصل على البرنامج</h4>
+<ol>
+<li>افتح مختبر مورس للأطفال في المتصفح</li>
+<li>ادخل إلى تبويب <strong>🤖 المايكروبت</strong></li>
+<li>انزل إلى <strong>«برنامج المايكروبت (MicroPython)»</strong></li>
+<li>انقر على السهم لإظهار الشفرة</li>
+<li>انقر <strong>📋 انسخ الشفرة</strong></li>
+</ol>
+<h4 id="step-2-flash-the-firmware">الخطوة 2: حمّل البرنامج على اللوحة</h4>
+<p><strong>الخيار أ: python.microbit.org (مستحسن)</strong></p>
+<ol>
+<li>ادخل إلى <a href="https://python.microbit.org">python.microbit.org</a></li>
+<li>احذف الشفرة الموجودة في المحرر</li>
+<li>الصق البرنامج المنسوخ</li>
+<li>وصّل المايكروبت عبر USB</li>
+<li>انقر <strong>Send to micro:bit</strong></li>
+<li>انتظر حتى يتوقف الضوء الأصفر عن الوميض</li>
+</ol>
+<p><strong>الخيار ب: محرر Mu</strong></p>
+<ol>
+<li>حمّل <a href="https://codewith.mu">محرر Mu</a></li>
+<li>اختر وضع «BBC micro:bit»</li>
+<li>الصق البرنامج</li>
+<li>انقر <strong>Flash</strong></li>
+</ol>
+<h4 id="step-3-enable-bluetooth">الخطوة 3: فعّل البلوتوث</h4>
+<p>بعد التحميل:
+1. افصل كابل USB (يعمل المايكروبت بالبطارية أو بتغذية USB)
+2. أصبح المايكروبت يعلن عن اسمه في البلوتوث
+3. عند البحث عن الأجهزة يجب أن ترى «BBC micro:bit [xxxxx]»</p>
+<h4 id="step-4-connect-from-the-app">الخطوة 4: اتصل من التطبيق</h4>
+<ol>
+<li>افتح مختبر مورس للأطفال على <code>http://localhost:8000</code> (أو عنوان HTTPS)</li>
+<li>ادخل إلى تبويب <strong>🤖 المايكروبت</strong></li>
+<li>انقر <strong>📡 اتصال</strong></li>
+<li>تعرض نافذة المتصفح الأجهزة المتاحة</li>
+<li>اختر المايكروبت (مثلاً «BBC micro:bit [zutev]»)</li>
+<li>انقر <strong>إقران</strong> إذا طُلب منك ذلك</li>
+<li>تتحول شارة الحالة إلى الأخضر: «متصل»</li>
+</ol>
+<h4 id="step-5-test-it">الخطوة 5: جرّب!</h4>
+<ul>
+<li>اكتب «SOS» في خانة الإرسال ← انقر <strong>📡 أرسل</strong></li>
+<li>يصفّر المايكروبت ··· ——— ··· ويومض بأضوائه!</li>
+<li>اضغط <strong>الزر A</strong> في المايكروبت ← يعرض التطبيق نقطة</li>
+<li>اضغط <strong>الزر B</strong> في المايكروبت ← يعرض التطبيق شرطة</li>
+</ul>
+<h3 id="wiring-optional-external-buzzer">التوصيل (طنان خارجي، اختياري)</h3>
+<p>للمايكروبت V1 (بدون مكبر صوت مدمج):</p>
+<pre><code>micro:bit Pin 0 ──── Buzzer + (موجب)
+micro:bit GND   ──── Buzzer − (سالب)
+</code></pre>
+<p>المايكروبت V2 فيه مكبر صوت مدمج — لا حاجة لأي توصيل!</p>
+<hr />
+<h2 id="6-keyboard-shortcuts">6. اختصارات لوحة المفاتيح</h2>
+<table>
+<thead>
+<tr>
+<th>المفتاح</th>
+<th>الوظيفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code> – <code>8</code></td>
+<td>التبديل بين التبويبات</td>
+</tr>
+<tr>
+<td><code>Space</code> (المسافة)</td>
+<td>اتصال / قطع البلوتوث</td>
+</tr>
+<tr>
+<td><code>H</code> أو <code>?</code></td>
+<td>فتح / إغلاق نافذة المساعدة</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>إغلاق نافذة المساعدة</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>الاختصارات معطّلة أثناء الكتابة في خانات الإدخال.</p>
+</blockquote>
+<hr />
+<h2 id="7-themes--languages">7. المظاهر واللغات</h2>
+<h3 id="changing-theme">تغيير المظهر</h3>
+<p>استعمل قائمة <strong>المظهر</strong> في أعلى الصفحة:</p>
+<table>
+<thead>
+<tr>
+<th>المظهر</th>
+<th>الألوان</th>
+<th>الخط</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🕌 Mosque Gold</td>
+<td>أزرق داكن + ذهبي</td>
+<td>Righteous</td>
+</tr>
+<tr>
+<td>🔷 Zellige Blue</td>
+<td>أزرق بحري + سماوي</td>
+<td>Righteous</td>
+</tr>
+<tr>
+<td>🌿 Andalus Green</td>
+<td>أخضر الغابة + زمردي</td>
+<td>Righteous</td>
+</tr>
+<tr>
+<td>🚀 Space</td>
+<td>بنفسجي + سماوي</td>
+<td>Orbitron</td>
+</tr>
+<tr>
+<td>🌴 Jungle</td>
+<td>أخضر داكن + أخضر ليموني</td>
+<td>Bangers</td>
+</tr>
+<tr>
+<td>🤖 Robot</td>
+<td>أزرق داكن + أزرق</td>
+<td>Orbitron</td>
+</tr>
+</tbody>
+</table>
+<h3 id="changing-language">تغيير اللغة</h3>
+<p>انقر على <strong>علم</strong> في أعلى الصفحة:</p>
+<ul>
+<li><strong>العلم البريطاني</strong> — الإنجليزية (من اليسار إلى اليمين)</li>
+<li><strong>العلم الفرنسي</strong> — الفرنسية (من اليسار إلى اليمين)</li>
+<li><strong>العلم الجزائري</strong> — العربية (من اليمين إلى اليسار: تنقلب الصفحة كلها تلقائياً)</li>
+</ul>
+<p>يتذكر التطبيق اختيارك. لمشاركة رابط يفتح بلغة معيّنة، أضف <code>?lang=</code> إلى العنوان:
+<code>index.html?lang=en</code> أو <code>index.html?lang=fr</code> أو <code>index.html?lang=ar</code>.</p>
+<hr />
+<h2 id="8-skill-levels">8. المستويات</h2>
+<p>استعمل قائمة <strong>المستوى</strong> لاختيار عمق الشرح:</p>
+<table>
+<thead>
+<tr>
+<th>المستوى</th>
+<th>لمن</th>
+<th>الأسلوب</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🟢 <strong>مبتدئ</strong></td>
+<td>8–10 سنوات، البدايات</td>
+<td>تشبيهات ممتعة، كلمات بسيطة</td>
+</tr>
+<tr>
+<td>🔵 <strong>مستكشف</strong></td>
+<td>11–13 سنة، المتعلمون الفضوليون</td>
+<td>مصطلحات تقنية، مفاهيم</td>
+</tr>
+<tr>
+<td>🟣 <strong>مطوّر</strong></td>
+<td>14 سنة فأكثر، المبرمجون الصاعدون</td>
+<td>بنية البرامج، البروتوكولات، أنماط الشفرة</td>
+</tr>
+</tbody>
+</table>
+<p>كل تبويب يعرض شرحاً مختلفاً حسب المستوى الذي اخترته.</p>
+<hr />
+<h2 id="9-the-floating-help-button">9. زر المساعدة العائم</h2>
+<p>زر <strong>?</strong> في أسفل الصفحة ظاهر دائماً:</p>
+<ul>
+<li><strong>انقر عليه</strong> ← تفتح نافذة المساعدة فوق التطبيق</li>
+<li><strong>نافذة المساعدة تحتوي على:</strong></li>
+<li>🚀 البدء السريع (6 خطوات)</li>
+<li>🎛️ دليل الأزرار</li>
+<li>📡 أساسيات مورس (النقطة، الشرطة، SOS)</li>
+<li>⌨️ اختصارات لوحة المفاتيح</li>
+<li>ℹ️ حول التطبيق + روابط التوثيق</li>
+<li><strong>لإغلاقها</strong> ← انقر ✕، أو انقر خارجها، أو اضغط <code>Esc</code></li>
+</ul>
+<hr />
+<h2 id="10-troubleshooting">10. حل المشاكل</h2>
+<h3 id="ble-wont-connect">البلوتوث لا يتصل</h3>
+<table>
+<thead>
+<tr>
+<th>المشكلة</th>
+<th>الحل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>لا تظهر نافذة «اتصال»</td>
+<td>استعمل Chrome أو Edge (Firefox و Safari لا يدعمان Web Bluetooth)</td>
+</tr>
+<tr>
+<td>المايكروبت غير موجود في القائمة</td>
+<td>تأكد أن المايكروبت مشغّل وغير متصل بجهاز آخر</td>
+</tr>
+<tr>
+<td>«لم يتم العثور على خصائص UART»</td>
+<td>أعد تحميل برنامج MicroPython: قد تكون خدمة UART غير مفعّلة</td>
+</tr>
+<tr>
+<td>ينقطع الاتصال</td>
+<td>ابقَ في حدود ~10 م وابتعد عن أجهزة البلوتوث الأخرى</td>
+</tr>
+<tr>
+<td>«Web Bluetooth غير متوفر»</td>
+<td>تأكد أنك على <code>localhost</code> أو HTTPS (وليس <code>file://</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="audio-not-playing">لا يوجد صوت</h3>
+<table>
+<thead>
+<tr>
+<th>المشكلة</th>
+<th>الحل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>لا صوت عند النقرة الأولى</td>
+<td>انقر في أي مكان من الصفحة أولاً: المتصفحات تحتاج تفاعلاً من المستخدم لتشغيل الصوت</td>
+</tr>
+<tr>
+<td>الصوت ضعيف جداً</td>
+<td>تحقق من مستوى صوت الجهاز؛ جرّب تغيير التردد في تبويب الاستماع</td>
+</tr>
+<tr>
+<td>الصوت مشوّه</td>
+<td>خفّض التردد أو السرعة</td>
+</tr>
+</tbody>
+</table>
+<h3 id="app-issues">مشاكل العرض</h3>
+<table>
+<thead>
+<tr>
+<th>المشكلة</th>
+<th>الحل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الصفحة معروضة بشكل خاطئ</td>
+<td>جرّب متصفحاً آخر أو امسح ذاكرة التخزين المؤقت</td>
+</tr>
+<tr>
+<td>العربية لا تظهر من اليمين إلى اليسار</td>
+<td>تأكد أنك نقرت على العلم الجزائري (العربية)</td>
+</tr>
+<tr>
+<td>ضاعت النتائج</td>
+<td>النتائج محفوظة في localStorage: مسح بيانات المتصفح يعيدها إلى الصفر</td>
+</tr>
+<tr>
+<td>الخطوط لا تظهر</td>
+<td>تحتاج إلى الإنترنت عند التحميل الأول لخطوط Google</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-for-parents--teachers">11. للأولياء والمعلمين</h2>
+<h3 id="educational-value">القيمة التعليمية</h3>
+<p>يعلّم مختبر مورس للأطفال:</p>
+<ul>
+<li><strong>أساسيات الترميز</strong> — كيف تُمثَّل المعلومة بأشكال مختلفة</li>
+<li><strong>مفهوم الثنائي</strong> — مورس يستعمل رمزين فقط، مثل الحاسوب الذي يستعمل 0 و 1</li>
+<li><strong>التوقيت والإيقاع</strong> — الدقة في التواصل</li>
+<li><strong>أساسيات الأجهزة الذكية (IoT)</strong> — اتصال لاسلكي حقيقي مع المايكروبت</li>
+<li><strong>التفكير الأمني</strong> — الترميز والتشفير، الأمان المادي، الإذن</li>
+<li><strong>حل المشكلات</strong> — تحديات فك الشفرة والتعرف على الأنماط</li>
+</ul>
+<h3 id="classroom-use">في القسم</h3>
+<ul>
+<li>يعمل على حواسيب Chromebook المدرسية (Chrome يدعم Web Bluetooth)</li>
+<li>لا حاجة لأي تثبيت: يكفي تشغيله من حاسوب المعلم أو شبكة المدرسة</li>
+<li>لا حاجة للإنترنت بعد التحميل الأول</li>
+<li>لا حسابات، لا جمع بيانات، لا تتبع</li>
+<li>يمكن للتلاميذ العمل فرادى أو أزواجاً (واحد يرسل والآخر يستقبل عبر البلوتوث)</li>
+<li>منطقة التحدي توفّر تقييماً مدمجاً</li>
+<li>المستويات الثلاثة تسمح بالتمييز داخل النشاط نفسه</li>
+</ul>
+<h3 id="safety">السلامة</h3>
+<ul>
+<li><strong>لا اتصال بالشبكة</strong> — كل شيء محلي</li>
+<li><strong>لا تُحفظ بيانات شخصية</strong> — فقط نتائج التحديات في localStorage</li>
+<li><strong>البلوتوث بإذن</strong> — المتصفح يطلب الإذن دائماً</li>
+<li><strong>محتوى مناسب للعمر</strong> — فكاهة نظيفة وأسلوب محترم</li>
+<li><strong>متوافق مع القيم الإسلامية</strong> — يحترم القيم الثقافية</li>
+</ul>
+<hr />
+<h2 id="12-faq">12. أسئلة شائعة</h2>
+<p><strong>س: هل أحتاج إلى مايكروبت لاستعمال التطبيق؟</strong>
+ج: لا! التطبيق يعمل كلياً بدون لوحة. المحاكي يقدّم تجربة مايكروبت افتراضية. اتصال البلوتوث اختياري.</p>
+<p><strong>س: هل يعمل بدون إنترنت؟</strong>
+ج: نعم، بعد التحميل الأول (الذي يجلب خطوط Google). كل المنطق محلي.</p>
+<p><strong>س: هل يمكن لمايكروبتين التواصل فيما بينهما؟</strong>
+ج: البرنامج الحالي يدعم التواصل بين التطبيق ↔ المايكروبت. للتواصل بين مايكروبت ↔ مايكروبت يلزم وحدة الراديو (ميزة مستقبلية).</p>
+<p><strong>س: هل بياناتي في أمان؟</strong>
+ج: بالتأكيد. لا تخرج أي بيانات من جهازك. لا خوادم، لا إحصاءات، لا كوكيز.</p>
+<p><strong>س: هل يمكنني تعديل التطبيق؟</strong>
+ج: نعم! هو HTML/CSS/JS خالص: يكفي أي محرر نصوص.</p>
+<p><strong>س: ما العمر المناسب؟</strong>
+ج: من 8 إلى 15 سنة، والمستويات الثلاثة تجعله في متناول الأصغر سناً ومشوّقاً للأكبر.</p>
+<p><strong>س: لماذا يحتاج البلوتوث إلى Chrome؟</strong>
+ج: Web Bluetooth API مدعومة حالياً فقط في المتصفحات المبنية على Chromium (Chrome، Edge، Opera).</p>
+<hr />
+<p><em>مختبر مورس للأطفال v1.2 — Workshop DIY · صُنع بـ ❤️ للمتعلمين الصغار</em></p>
+  <div class="footer">
+    Morse Kids Lab v1.2 — Workshop DIY<br>
+    <a href="index.html?lang=ar">التطبيق</a> · <a href="README-ar.html">تعريف</a> · <a href="HOWTO-ar.html">دليل الاستعمال</a> · <a href="CHANGES-ar.html">الجديد</a>
+  </div>
+</div>
+</body>
+</html>

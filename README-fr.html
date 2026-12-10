@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Présentation — Morse Kids Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Righteous&family=Tajawal:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="doc">
+  <div class="bismillah">✦ بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ✦</div>
+  <nav class="lang-bar" aria-label="Language"><a href="README.html" hreflang="en">EN</a><span>FR</span><a href="README-ar.html" hreflang="ar">عربي</a></nav>
+  <a href="index.html?lang=fr" class="back-link">← Retour à l’appli</a>
+  <h1 id="labo-morse-enfants-v12">📡 Labo Morse Enfants — v1.2</h1>
+<blockquote>
+<p><strong>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</strong></p>
+</blockquote>
+<p>Une appli web ludique et éducative qui apprend le <strong>code Morse</strong> aux enfants (8 à 15 ans), avec une vraie connexion <strong>micro:bit en Bluetooth (BLE)</strong>, des sons générés en direct, des défis interactifs et trois langues.</p>
+<p><strong>Workshop DIY</strong> · Respect de la vie privée · Tout en local · Adapté aux valeurs islamiques</p>
+<hr />
+<h2 id="fonctionnalites">✨ Fonctionnalités</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📚 <strong>Apprendre</strong></td>
+<td>Tableau interactif de l'alphabet Morse : clique sur une lettre pour l'entendre</td>
+</tr>
+<tr>
+<td>✏️ <strong>Encoder</strong></td>
+<td>Texte → Morse, avec lampe clignotante et son</td>
+</tr>
+<tr>
+<td>🔍 <strong>Décoder</strong></td>
+<td>Morse → texte, conversion en direct</td>
+</tr>
+<tr>
+<td>👆 <strong>Labo Tap</strong></td>
+<td>Appuie sur le bouton pour envoyer du Morse (court = point, long = tiret), avec la forme du signal</td>
+</tr>
+<tr>
+<td>🔊 <strong>Écouter</strong></td>
+<td>Lecture audio avec réglage de la fréquence et de la vitesse, et frise visuelle</td>
+</tr>
+<tr>
+<td>🤖 <strong>Labo micro:bit</strong></td>
+<td>Vraie connexion BLE + simulateur SVG avec matrice de 5×5 LED</td>
+</tr>
+<tr>
+<td>🏆 <strong>Défi</strong></td>
+<td>4 modes de jeu : quiz des lettres, décoder un mot, course de vitesse, défi SOS</td>
+</tr>
+<tr>
+<td>❓ <strong>Aide</strong></td>
+<td>Glossaire, parcours d'apprentissage, sécurité et éthique, dépannage, bouton d'aide flottant</td>
+</tr>
+</tbody>
+</table>
+<h3 id="plateforme">Fonctionnalités de la plateforme</h3>
+<ul>
+<li>🌍 <strong>Trois langues</strong> — English, Français, العربية (avec affichage de droite à gauche pour l'arabe)</li>
+<li>🎨 <strong>6 thèmes</strong> — Mosque Gold, Zellige Blue, Andalus Green, Space, Jungle, Robot</li>
+<li>🎓 <strong>3 niveaux</strong> — 🟢 Débutant · 🔵 Explorateur · 🟣 Développeur</li>
+<li>📡 <strong>Vrai BLE</strong> — connexion Web Bluetooth au BBC micro:bit (service Nordic UART)</li>
+<li>🔊 <strong>Web Audio API</strong> — bips Morse générés en temps réel, hauteur et vitesse réglables</li>
+<li>🔒 <strong>Respect de la vie privée</strong> — pas de serveur, pas de pistage, pas de cookies, 100 % local</li>
+<li>⌨️ <strong>Raccourcis clavier</strong> — <code>1</code>–<code>8</code> onglets, <code>Espace</code> BLE, <code>H</code> aide, <code>Échap</code> fermer</li>
+</ul>
+<hr />
+<h2 id="structure">📂 Structure du projet</h2>
+<pre><code>morse-kids-lab-v1.2/
+├── index.html          ← Point d'entrée de l'appli
+├── style.css           ← Thèmes, mise en page, animations
+├── script.js           ← Toute la logique : BLE, audio, encodeur, défis
+├── favicon.ico         ← Icône de l'appli
+├── apple-touch-icon.png← Icône iOS
+├── docs.css            ← Style des pages de documentation
+├── make_docs.py        ← Génère les pages HTML à partir des fichiers .md
+├── README.md           ← Présentation (anglais) ; README-fr.md, README-ar.md
+├── HOWTO.md            ← Guide pratique (anglais) ; HOWTO-fr.md, HOWTO-ar.md
+├── CHANGES.md          ← Historique des versions (anglais) ; CHANGES-fr.md, CHANGES-ar.md
+└── *.html              ← Version HTML de chaque document
+</code></pre>
+<hr />
+<h2 id="demarrage-rapide">🚀 Démarrage rapide</h2>
+<h3 id="sans-installation">1. Sans installation (le plus simple)</h3>
+<p>Ouvre simplement <code>index.html</code> dans un navigateur récent. C'est tout !</p>
+<pre><code class="language-bash"># Double-clique sur index.html
+# OU ouvre-le depuis un terminal :
+open index.html        # macOS
+xdg-open index.html    # Linux
+start index.html       # Windows
+</code></pre>
+<h3 id="serveur-local">2. Serveur local (conseillé pour le BLE)</h3>
+<p>Le Web Bluetooth demande HTTPS ou localhost :</p>
+<pre><code class="language-bash"># Python
+python3 -m http.server 8000
+
+# Node.js
+npx serve .
+
+# PHP
+php -S localhost:8000
+</code></pre>
+<p>Puis va sur : <strong>http://localhost:8000</strong></p>
+<h3 id="preparer-microbit">3. Préparer le micro:bit (facultatif)</h3>
+<ol>
+<li>Branche ton BBC micro:bit V2 en USB</li>
+<li>Copie le programme MicroPython depuis l'onglet micro:bit de l'appli</li>
+<li>Envoie-le sur la carte avec <a href="https://python.microbit.org">python.microbit.org</a></li>
+<li>Ouvre l'appli dans Chrome ou Edge → onglet micro:bit → clique sur <strong>Connecter</strong></li>
+</ol>
+<hr />
+<h2 id="navigateurs">🌐 Navigateurs compatibles</h2>
+<table>
+<thead>
+<tr>
+<th>Navigateur</th>
+<th>Web Audio</th>
+<th>BLE</th>
+<th>Tout fonctionne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome (ordinateur)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Chrome (Android)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Firefox</td>
+<td>✅</td>
+<td>❌</td>
+<td>En partie</td>
+</tr>
+<tr>
+<td>Safari</td>
+<td>✅</td>
+<td>❌</td>
+<td>En partie</td>
+</tr>
+<tr>
+<td>Safari (iOS)</td>
+<td>✅</td>
+<td>❌</td>
+<td>En partie</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Le BLE demande Chrome ou Edge.</strong> Tout le reste marche dans n'importe quel navigateur récent.</p>
+</blockquote>
+<hr />
+<h2 id="notions">🎓 Notions abordées</h2>
+<ul>
+<li>Encoder et décoder le Morse</li>
+<li>Les systèmes de signaux proches du binaire</li>
+<li>Codage ou chiffrement (une notion de cybersécurité !)</li>
+<li>La communication BLE (Bluetooth basse énergie)</li>
+<li>Le protocole du service Nordic UART</li>
+<li>La communication entre objets connectés</li>
+<li>La synthèse sonore avec la Web Audio API</li>
+<li>Le rythme des signaux (mots par minute, Farnsworth)</li>
+<li>L'histoire du SOS en mer</li>
+<li>Les bons réflexes de sécurité avec les objets connectés</li>
+</ul>
+<hr />
+<h2 id="securite">🔒 Sécurité et éthique</h2>
+<ul>
+<li><strong>Le Morse est un codage, PAS un chiffrement</strong> — l'appli enseigne cette différence essentielle en cybersécurité</li>
+<li><strong>Le BLE a une courte portée (~10 m)</strong> — une introduction à la sécurité physique</li>
+<li><strong>Accord du navigateur</strong> — le Web Bluetooth demande toujours la permission avant de se connecter</li>
+<li><strong>Aucune donnée envoyée</strong> — tout reste sur ton appareil</li>
+<li><strong>Communiquer avec respect</strong> — même en code !</li>
+</ul>
+<hr />
+<h2 id="valeurs">🕌 Valeurs culturelles</h2>
+<ul>
+<li>Bismillah en en-tête (discret, centré)</li>
+<li>Motifs géométriques islamiques et interface inspirée de la calligraphie</li>
+<li>Ton propre et respectueux, sans humour vulgaire</li>
+<li>Pas de violence, pas de thèmes occultes</li>
+<li>Pensée pour les garçons mais ouverte à tous</li>
+<li>Respect de la vie privée dès la conception</li>
+</ul>
+<hr />
+<h2 id="documentation">📖 Documentation</h2>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="README-fr.html">README-fr.html</a></td>
+<td>Ce document en HTML</td>
+</tr>
+<tr>
+<td><a href="HOWTO-fr.html">HOWTO-fr.html</a></td>
+<td>Installation, utilisation et micro:bit pas à pas</td>
+</tr>
+<tr>
+<td><a href="CHANGES-fr.html">CHANGES-fr.html</a></td>
+<td>Historique complet des versions</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="technologies">🛠️ Technologies</h2>
+<ul>
+<li><strong>HTML5 + CSS3 + JavaScript pur</strong> — aucune dépendance</li>
+<li><strong>Web Audio API</strong> — bips générés en temps réel par un oscillateur</li>
+<li><strong>Web Bluetooth API</strong> — communication BLE GATT directe</li>
+<li><strong>Variables CSS</strong> — 6 thèmes, changement instantané</li>
+<li><strong>SVG</strong> — simulateur de carte micro:bit avec matrice de LED interactive</li>
+<li><strong>LocalStorage</strong> — sert uniquement à garder les scores des défis</li>
+</ul>
+<hr />
+<h2 id="licence">📜 Licence</h2>
+<p>Usage éducatif. Fait partie du projet <strong>Workshop DIY</strong>.</p>
+<hr />
+<h2 id="remerciements">🤲 Remerciements</h2>
+<p>Fait avec ❤️ pour les jeunes apprenants du monde entier.</p>
+<blockquote>
+<p><em>« La recherche du savoir est une obligation pour tout musulman. »</em> — Le Prophète Muhammad ﷺ</p>
+</blockquote>
+  <div class="footer">
+    Morse Kids Lab v1.2 — Workshop DIY<br>
+    <a href="index.html?lang=fr">Appli</a> · <a href="README-fr.html">Présentation</a> · <a href="HOWTO-fr.html">Guide pratique</a> · <a href="CHANGES-fr.html">Nouveautés</a>
+  </div>
+</div>
+</body>
+</html>

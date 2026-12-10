@@ -126,7 +126,7 @@ When you first open the app, you'll see:
 
 1. **Bismillah header** — elegant centered Arabic calligraphy at the top
 2. **App title** — "Morse Kids Lab" with animated gradient
-3. **Header controls** — Language (EN/FR/AR), Theme (6 options), Level (Newb/Explorer/Developer)
+3. **Header controls** — Language flags (EN / FR / AR), Theme (6 options), Level (Newb/Explorer/Developer)
 4. **Status pill** — "Disconnected" (red dot) — this shows BLE status
 5. **Tab bar** — 8 tabs for all features
 6. **Learn tab** — open by default with the Morse chart
@@ -136,7 +136,7 @@ When you first open the app, you'll see:
 
 ---
 
-## 4. App Tour — All 8 Tabs
+## 4. App Tour — All 8 Tabs {#4-app-tour--all-8-tabs}
 
 ### 📚 Tab 1: Learn
 
@@ -350,7 +350,7 @@ micro:bit V2 has a built-in speaker — no wiring needed!
 
 ---
 
-## 7. Themes & Languages
+## 7. Themes & Languages {#7-themes--languages}
 
 ### Changing Theme
 
@@ -367,11 +367,14 @@ Use the **Theme** dropdown in the top-right corner:
 
 ### Changing Language
 
-Use the **Language** dropdown:
+Click a **flag** in the top-right corner:
 
-- **EN** — English (LTR)
-- **FR** — Français (LTR)
-- **عربي** — Arabic (RTL — entire layout flips automatically)
+- **UK flag** — English (LTR)
+- **French flag** — Français (LTR)
+- **Algerian flag** — العربية, Arabic (RTL — entire layout flips automatically)
+
+The app remembers your choice. To share a link that opens in one language, add `?lang=` to the address:
+`index.html?lang=en`, `index.html?lang=fr` or `index.html?lang=ar`.
 
 ---
 
@@ -429,13 +432,13 @@ The **?** button in the bottom-left corner is always visible:
 | Problem | Solution |
 |---------|----------|
 | Layout broken | Try a different browser or clear cache |
-| RTL not working | Make sure you selected عربي from the Language dropdown |
+| RTL not working | Make sure you clicked the Algerian flag (Arabic) |
 | Scores lost | Scores use localStorage — clearing browser data resets them |
 | Fonts not loading | You need internet on first load for Google Fonts |
 
 ---
 
-## 11. For Parents & Teachers
+## 11. For Parents & Teachers {#11-for-parents--teachers}
 
 ### Educational Value
 

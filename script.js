@@ -318,9 +318,9 @@ const LANG = {
     aLevel: 'Niveau',
     aHelp: 'Aide',
     aClose: 'Fermer',
-    lnkReadme: '📖 Présentation (README, en anglais)',
-    lnkHowto: '📘 Guide pratique (en anglais)',
-    lnkChanges: '📋 Nouveautés (en anglais)',
+    lnkReadme: '📖 Présentation',
+    lnkHowto: '📘 Guide pratique',
+    lnkChanges: '📋 Nouveautés',
     lPlaying: '▶ Lecture :',
     lTxBlocked: 'Envoi bloqué (pas connecté)',
     lTxError: 'Erreur d\'envoi :',
@@ -479,9 +479,9 @@ const LANG = {
     aLevel: 'المستوى',
     aHelp: 'مساعدة',
     aClose: 'إغلاق',
-    lnkReadme: '📖 تعريف (README، بالإنجليزية)',
-    lnkHowto: '📘 دليل الاستعمال (بالإنجليزية)',
-    lnkChanges: '📋 الجديد (بالإنجليزية)',
+    lnkReadme: '📖 تعريف',
+    lnkHowto: '📘 دليل الاستعمال',
+    lnkChanges: '📋 الجديد',
     lPlaying: '▶ تشغيل:',
     lTxBlocked: 'الإرسال متوقف (غير متصل)',
     lTxError: 'خطأ في الإرسال:',
@@ -540,6 +540,9 @@ function setLanguage(lang) {
     if (sl && v) v.textContent = sl.value + ' ' + s.wpm;
   });
   buildGlossary();
+  document.querySelectorAll('a[data-doc]').forEach(a => {
+    a.href = a.dataset.doc + (lang === 'en' ? '' : '-' + lang) + '.html';
+  });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => {
     const k = el.dataset.i18nPh;
     if (s[k] != null) el.placeholder = s[k];

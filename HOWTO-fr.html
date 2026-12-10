@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide pratique — Morse Kids Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Righteous&family=Tajawal:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="doc">
+  <div class="bismillah">✦ بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ✦</div>
+  <nav class="lang-bar" aria-label="Language"><a href="HOWTO.html" hreflang="en">EN</a><span>FR</span><a href="HOWTO-ar.html" hreflang="ar">عربي</a></nav>
+  <a href="index.html?lang=fr" class="back-link">← Retour à l’appli</a>
+  <h1 id="guide-pratique-labo-morse-enfants-v12">📘 Guide pratique — Labo Morse Enfants v1.2</h1>
+<blockquote>
+<p><strong>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</strong></p>
+</blockquote>
+<p>Un guide complet, pas à pas, pour installer et utiliser le Labo Morse Enfants, et en profiter au maximum.</p>
+<hr />
+<h2 id="table-of-contents">Sommaire</h2>
+<ol>
+<li><a href="#1-requirements">Ce qu'il faut</a></li>
+<li><a href="#2-installation">Installation</a></li>
+<li><a href="#3-first-launch">Premier lancement</a></li>
+<li><a href="#4-app-tour--all-8-tabs">Visite de l'appli — les 8 onglets</a></li>
+<li><a href="#5-microbit-ble-setup">Connecter un micro:bit en BLE</a></li>
+<li><a href="#6-keyboard-shortcuts">Raccourcis clavier</a></li>
+<li><a href="#7-themes--languages">Thèmes et langues</a></li>
+<li><a href="#8-skill-levels">Niveaux</a></li>
+<li><a href="#9-the-floating-help-button">Le bouton d'aide flottant</a></li>
+<li><a href="#10-troubleshooting">Dépannage</a></li>
+<li><a href="#11-for-parents--teachers">Pour les parents et les enseignants</a></li>
+<li><a href="#12-faq">Questions fréquentes</a></li>
+</ol>
+<hr />
+<h2 id="1-requirements">1. Ce qu'il faut</h2>
+<h3 id="minimum-requirements-app-only">Le minimum (appli seule)</h3>
+<table>
+<thead>
+<tr>
+<th>Quoi</th>
+<th>Il faut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Navigateur</strong></td>
+<td>N'importe quel navigateur récent (Chrome, Firefox, Safari, Edge)</td>
+</tr>
+<tr>
+<td><strong>Système</strong></td>
+<td>Windows 10+, macOS 10.14+, Linux, Android 8+, iOS 14+</td>
+</tr>
+<tr>
+<td><strong>Écran</strong></td>
+<td>320 px de large au minimum (fonctionne sur téléphone)</td>
+</tr>
+<tr>
+<td><strong>Son</strong></td>
+<td>Haut-parleur ou casque (pour les bips Morse)</td>
+</tr>
+<tr>
+<td><strong>Internet</strong></td>
+<td>Seulement au premier chargement, pour les polices Google ; ensuite tout marche hors ligne</td>
+</tr>
+</tbody>
+</table>
+<h3 id="for-ble-microbit-connection">Pour connecter un micro:bit en BLE</h3>
+<table>
+<thead>
+<tr>
+<th>Quoi</th>
+<th>Il faut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Navigateur</strong></td>
+<td>Chrome 56+ ou Edge 79+ (Web Bluetooth obligatoire)</td>
+</tr>
+<tr>
+<td><strong>Bluetooth</strong></td>
+<td>Bluetooth 4.0+ (BLE) sur ton ordinateur ou ton téléphone</td>
+</tr>
+<tr>
+<td><strong>micro:bit</strong></td>
+<td>BBC micro:bit V1.5 ou V2 (V2 conseillé, il a un haut-parleur)</td>
+</tr>
+<tr>
+<td><strong>Câble USB</strong></td>
+<td>micro-USB (V1) ou USB-C (V2) pour envoyer le programme</td>
+</tr>
+<tr>
+<td><strong>Programme</strong></td>
+<td>Programme Morse en MicroPython (fourni dans l'appli)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-installation">2. Installation</h2>
+<h3 id="method-a-direct-open-easiest">Méthode A : ouvrir directement (le plus facile)</h3>
+<ol>
+<li><strong>Décompresse</strong> l'archive <code>morse-kids-lab-v1.2.zip</code></li>
+<li><strong>Ouvre</strong> <code>index.html</code> en double-cliquant dessus dans ton explorateur de fichiers</li>
+<li>C'est tout ! L'appli tourne entièrement dans ton navigateur</li>
+</ol>
+<blockquote>
+<p>⚠️ Le BLE ne marche PAS quand la page est ouverte en <code>file://</code> dans la plupart des navigateurs. Utilise la méthode B pour le BLE.</p>
+</blockquote>
+<h3 id="method-b-local-server-required-for-ble">Méthode B : serveur local (obligatoire pour le BLE)</h3>
+<p>Le Web Bluetooth a besoin d'un contexte sécurisé (HTTPS ou localhost).</p>
+<h4 id="option-1-python-pre-installed-on-maclinux">Option 1 : Python (déjà installé sur Mac et Linux)</h4>
+<pre><code class="language-bash"># Va dans le dossier de l'appli
+cd morse-kids-lab-v1.2
+
+# Lance le serveur
+python3 -m http.server 8000
+
+# Ouvre dans le navigateur
+# → http://localhost:8000
+</code></pre>
+<h4 id="option-2-nodejs">Option 2 : Node.js</h4>
+<pre><code class="language-bash"># Installe serve pour tout le système (une seule fois)
+npm install -g serve
+
+# Va dans le dossier et lance
+cd morse-kids-lab-v1.2
+serve .
+
+# Ouvre dans le navigateur
+# → http://localhost:3000
+</code></pre>
+<h4 id="option-3-php">Option 3 : PHP</h4>
+<pre><code class="language-bash">cd morse-kids-lab-v1.2
+php -S localhost:8000
+
+# → http://localhost:8000
+</code></pre>
+<h4 id="option-4-vs-code-live-server-extension">Option 4 : extension Live Server de VS Code</h4>
+<ol>
+<li>Installe l'extension <strong>Live Server</strong> dans VS Code</li>
+<li>Ouvre le dossier <code>morse-kids-lab-v1.2</code> dans VS Code</li>
+<li>Clic droit sur <code>index.html</code> → <strong>Open with Live Server</strong></li>
+<li>Le navigateur s'ouvre tout seul sur <code>http://127.0.0.1:5500</code></li>
+</ol>
+<h3 id="method-c-host-online">Méthode C : mettre en ligne</h3>
+<p>Envoie tous les fichiers sur n'importe quel hébergement web (GitHub Pages, Netlify, Vercel, etc.) :</p>
+<pre><code class="language-bash"># Exemple avec GitHub Pages
+git init
+git add .
+git commit -m &quot;Morse Kids Lab v1.2&quot;
+git remote add origin https://github.com/TON_NOM/morse-kids-lab.git
+git push -u origin main
+# Active Pages dans les réglages du dépôt → Source : branche main
+</code></pre>
+<hr />
+<h2 id="3-first-launch">3. Premier lancement</h2>
+<p>À la première ouverture, tu verras :</p>
+<ol>
+<li><strong>Le Bismillah en en-tête</strong> — une élégante calligraphie arabe centrée en haut</li>
+<li><strong>Le titre</strong> — « Labo Morse Enfants » avec un dégradé animé</li>
+<li><strong>Les commandes de l'en-tête</strong> — drapeaux de langue (EN / FR / AR), thème (6 choix), niveau (Débutant / Explorateur / Développeur)</li>
+<li><strong>La pastille d'état</strong> — « Déconnecté » (point rouge) : elle indique l'état du BLE</li>
+<li><strong>La barre d'onglets</strong> — 8 onglets pour toutes les fonctions</li>
+<li><strong>L'onglet Apprendre</strong> — ouvert au départ, avec le tableau du Morse</li>
+<li><strong>Le bouton ? flottant</strong> — en bas à gauche, toujours visible</li>
+</ol>
+<p><strong>À essayer en premier :</strong> clique sur une lettre du tableau pour l'entendre en Morse !</p>
+<hr />
+<h2 id="4-app-tour--all-8-tabs">4. Visite de l'appli — les 8 onglets</h2>
+<h3 id="tab-1-learn">📚 Onglet 1 : Apprendre</h3>
+<p><strong>Quoi :</strong> un tableau interactif du code Morse.</p>
+<p><strong>Comment faire :</strong>
+1. Parcours les 36 caractères (A–Z, 0–9)
+2. <strong>Clique sur un caractère</strong> pour entendre son code Morse en bips
+3. Lis l'explication de ton niveau (Débutant / Explorateur / Développeur)
+4. Chaque case montre la lettre et son motif de points et de tirets</p>
+<p><strong>Essaie :</strong> clique sur <code>S</code> (···) puis <code>O</code> (———) puis <code>S</code> (···) — tu viens d'entendre SOS !</p>
+<h3 id="tab-2-encode">✏️ Onglet 2 : Encoder</h3>
+<p><strong>Quoi :</strong> tape un texte → vois-le et entends-le en Morse.</p>
+<p><strong>Comment faire :</strong>
+1. Tape un texte dans la zone de saisie (par exemple « BONJOUR »)
+2. Regarde le Morse se mettre à jour en direct en dessous
+3. Clique sur <strong>▶ Jouer</strong> pour l'entendre en bips
+4. Regarde la <strong>lampe</strong> clignoter à chaque point et chaque tiret
+5. Règle la <strong>vitesse (mots/min)</strong> avec le curseur
+6. Clique sur <strong>📋 Copier</strong> pour copier le Morse
+7. Clique sur <strong>📡 Envoyer au micro:bit</strong> si le BLE est connecté</p>
+<h3 id="tab-3-decode">🔍 Onglet 3 : Décoder</h3>
+<p><strong>Quoi :</strong> colle du code Morse → lis le texte décodé.</p>
+<p><strong>Comment faire :</strong>
+1. Tape ou colle du Morse avec :
+   - <code>.</code> ou <code>·</code> pour un point (dit)
+   - <code>-</code> ou <code>—</code> pour un tiret (dah)
+   - un espace entre les lettres
+   - <code>/</code> entre les mots
+2. Exemple : <code>.... . .-.. .-.. --- / .-- --- .-. .-.. -..</code>
+3. Le texte décodé s'affiche en dessous, en direct
+4. Clique sur <strong>🔊 Jouer</strong> pour entendre le Morse</p>
+<h3 id="tab-4-tap-lab">👆 Onglet 4 : Labo Tap</h3>
+<p><strong>Quoi :</strong> deviens télégraphiste ! Tape le Morse toi-même.</p>
+<p><strong>Comment faire :</strong>
+1. Appuie sur le gros bouton <strong>TAP</strong>
+2. <strong>Appui court</strong> (&lt; 200 ms) = point (dit ·)
+3. <strong>Appui long</strong> (≥ 200 ms) = tiret (dah —)
+4. <strong>Attends 600 ms</strong> entre deux lettres (détecté automatiquement)
+5. <strong>Attends 1400 ms</strong> entre deux mots (détecté automatiquement)
+6. Regarde la forme du signal se dessiner pendant que tu tapes
+7. Ton texte décodé apparaît en dessous</p>
+<p><strong>Défi :</strong> tape SOS — trois courts, trois longs, trois courts !</p>
+<h3 id="tab-5-listen-station">🔊 Onglet 5 : Station d'écoute</h3>
+<p><strong>Quoi :</strong> tape un message et écoute-le en Morse, avec des réglages.</p>
+<p><strong>Comment faire :</strong>
+1. Tape ton message dans la zone de saisie
+2. Règle la <strong>fréquence</strong> (hauteur du son : 400–1000 Hz, 700 Hz par défaut)
+3. Règle la <strong>vitesse</strong> (5–30 mots/min, 15 par défaut)
+4. Clique sur <strong>▶ Jouer</strong> pour écouter le message
+5. Regarde la <strong>frise</strong> : les points et les tirets s'allument pendant la lecture
+6. Clique sur <strong>⏹ Stop</strong> pour arrêter</p>
+<p><strong>Astuce :</strong> 700 Hz est la fréquence CW (onde continue) classique des radioamateurs !</p>
+<h3 id="tab-6-microbit-lab">🤖 Onglet 6 : Labo micro:bit</h3>
+<p><strong>Quoi :</strong> connecte un vrai BBC micro:bit en Bluetooth et échangez du Morse.</p>
+<p><strong>Les sections :</strong></p>
+<p><strong>A. Connexion BLE</strong>
+1. Clique sur <strong>📡 Connecter</strong> pour chercher ton micro:bit
+2. Choisis ton micro:bit dans la fenêtre du navigateur
+3. L'état passe au vert : « Connecté »
+4. Le nom de l'appareil et les infos de connexion s'affichent</p>
+<p><strong>B. Simulateur</strong>
+- Utilise le micro:bit virtuel à l'écran, même sans carte
+- Clique sur le bouton <strong>A</strong> = point · (les LED affichent un petit losange)
+- Clique sur le bouton <strong>B</strong> = tiret — (les LED affichent un grand losange)
+- Clique sur <strong>🔄 Réinitialiser</strong> pour effacer</p>
+<p><strong>C. Envoyer / recevoir</strong>
+- Tape un message → clique sur <strong>📡 Envoyer</strong> pour l'envoyer en Morse au micro:bit
+- Le micro:bit bipe et fait clignoter chaque point et chaque tiret
+- Appuie sur les boutons A/B du vrai micro:bit → l'appli reçoit et décode</p>
+<p><strong>D. Le programme</strong>
+- Déplie la section MicroPython pour voir le programme
+- Clique sur <strong>📋 Copier le code</strong> pour le copier
+- Envoie-le sur ton micro:bit (voir la section 5 plus bas)</p>
+<h3 id="tab-7-challenge-zone">🏆 Onglet 7 : Zone Défi</h3>
+<p><strong>Quoi :</strong> teste tes connaissances en Morse avec 4 modes de jeu !</p>
+<p><strong>Modes de jeu :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Comment ça marche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔤 <strong>Quiz des lettres</strong></td>
+<td>Un motif Morse s'affiche → choisis la bonne lettre parmi 4</td>
+</tr>
+<tr>
+<td>📝 <strong>Décoder un mot</strong></td>
+<td>Décode un mot entier écrit en Morse → tape ta réponse</td>
+</tr>
+<tr>
+<td>⚡ <strong>Course de vitesse</strong></td>
+<td>Comme le quiz des lettres, mais avec un chrono de 10 secondes !</td>
+</tr>
+<tr>
+<td>🆘 <strong>Défi SOS</strong></td>
+<td>Tape correctement le motif Morse de SOS (··· ——— ···)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Points :</strong>
+- Bonne réponse = +10 points (+20 en course de vitesse)
+- Le compteur de série compte les bonnes réponses d'affilée
+- Le meilleur score est gardé sur l'appareil (même après avoir fermé le navigateur)
+- Série de 3 ou plus = message « 🔥 Super série ! »</p>
+<h3 id="tab-8-help">❓ Onglet 8 : Aide</h3>
+<p><strong>Quoi :</strong> des fiches et des guides.</p>
+<p><strong>Contient :</strong>
+- <strong>Glossaire Morse</strong> — dit, dah, mots/min, Farnsworth, CW, SOS, BLE, UART, NUS, GATT, MTU, codage
+- <strong>Parcours d'apprentissage</strong> — 6 étapes, des bases jusqu'à la maîtrise du BLE
+- <strong>Sécurité et éthique</strong> — codage ou chiffrement, sécurité du BLE, communiquer avec respect
+- <strong>Dépannage</strong> — solutions aux problèmes courants de BLE et de son</p>
+<hr />
+<h2 id="5-microbit-ble-setup">5. Connecter un micro:bit en BLE</h2>
+<h3 id="step-by-step-microbit-firmware-installation">Installer le programme sur le micro:bit, pas à pas</h3>
+<h4 id="what-you-need">Ce qu'il te faut</h4>
+<ul>
+<li>Un BBC micro:bit (V1.5 ou V2)</li>
+<li>Un câble USB (micro-USB pour la V1, USB-C pour la V2)</li>
+<li>Un ordinateur avec Chrome ou Edge</li>
+</ul>
+<h4 id="step-1-get-the-firmware-code">Étape 1 : récupérer le programme</h4>
+<ol>
+<li>Ouvre le Labo Morse Enfants dans ton navigateur</li>
+<li>Va dans l'onglet <strong>🤖 micro:bit</strong></li>
+<li>Descends jusqu'à <strong>« Programme micro:bit (MicroPython) »</strong></li>
+<li>Clique sur la flèche pour afficher le code</li>
+<li>Clique sur <strong>📋 Copier le code</strong></li>
+</ol>
+<h4 id="step-2-flash-the-firmware">Étape 2 : envoyer le programme sur la carte</h4>
+<p><strong>Option A : python.microbit.org (conseillé)</strong></p>
+<ol>
+<li>Va sur <a href="https://python.microbit.org">python.microbit.org</a></li>
+<li>Efface le code déjà présent dans l'éditeur</li>
+<li>Colle le programme copié</li>
+<li>Branche ton micro:bit en USB</li>
+<li>Clique sur <strong>Send to micro:bit</strong></li>
+<li>Attends que la LED jaune arrête de clignoter</li>
+</ol>
+<p><strong>Option B : éditeur Mu</strong></p>
+<ol>
+<li>Télécharge l'<a href="https://codewith.mu">éditeur Mu</a></li>
+<li>Choisis le mode « BBC micro:bit »</li>
+<li>Colle le programme</li>
+<li>Clique sur <strong>Flash</strong></li>
+</ol>
+<h4 id="step-3-enable-bluetooth">Étape 3 : activer le Bluetooth</h4>
+<p>Une fois le programme envoyé :
+1. Débranche l'USB (le micro:bit marche sur pile ou sur alimentation USB)
+2. Le micro:bit annonce maintenant son nom Bluetooth
+3. En cherchant les appareils, tu dois voir « BBC micro:bit [xxxxx] »</p>
+<h4 id="step-4-connect-from-the-app">Étape 4 : se connecter depuis l'appli</h4>
+<ol>
+<li>Ouvre le Labo Morse Enfants sur <code>http://localhost:8000</code> (ou une adresse HTTPS)</li>
+<li>Va dans l'onglet <strong>🤖 micro:bit</strong></li>
+<li>Clique sur <strong>📡 Connecter</strong></li>
+<li>Une fenêtre du navigateur affiche les appareils disponibles</li>
+<li>Choisis ton micro:bit (par exemple « BBC micro:bit [zutev] »)</li>
+<li>Clique sur <strong>Associer</strong> si on te le demande</li>
+<li>La pastille d'état passe au vert : « Connecté »</li>
+</ol>
+<h4 id="step-5-test-it">Étape 5 : teste !</h4>
+<ul>
+<li>Tape « SOS » dans la zone d'envoi → clique sur <strong>📡 Envoyer</strong></li>
+<li>Ton micro:bit bipe ··· ——— ··· et fait clignoter ses LED !</li>
+<li>Appuie sur le <strong>bouton A</strong> du micro:bit → l'appli affiche un point</li>
+<li>Appuie sur le <strong>bouton B</strong> du micro:bit → l'appli affiche un tiret</li>
+</ul>
+<h3 id="wiring-optional-external-buzzer">Câblage (buzzer externe, facultatif)</h3>
+<p>Pour le micro:bit V1 (pas de haut-parleur intégré) :</p>
+<pre><code>micro:bit broche 0 ──── Buzzer + (positif)
+micro:bit GND      ──── Buzzer − (négatif)
+</code></pre>
+<p>Le micro:bit V2 a un haut-parleur intégré : aucun câblage nécessaire !</p>
+<hr />
+<h2 id="6-keyboard-shortcuts">6. Raccourcis clavier</h2>
+<table>
+<thead>
+<tr>
+<th>Touche</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code> – <code>8</code></td>
+<td>Changer d'onglet</td>
+</tr>
+<tr>
+<td><code>Espace</code></td>
+<td>Connecter / déconnecter le BLE</td>
+</tr>
+<tr>
+<td><code>H</code> ou <code>?</code></td>
+<td>Ouvrir / fermer la fenêtre d'aide</td>
+</tr>
+<tr>
+<td><code>Échap</code></td>
+<td>Fermer la fenêtre d'aide</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Les raccourcis sont désactivés pendant que tu tapes dans une zone de saisie.</p>
+</blockquote>
+<hr />
+<h2 id="7-themes--languages">7. Thèmes et langues</h2>
+<h3 id="changing-theme">Changer de thème</h3>
+<p>Utilise le menu <strong>Thème</strong> en haut à droite :</p>
+<table>
+<thead>
+<tr>
+<th>Thème</th>
+<th>Couleurs</th>
+<th>Police</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🕌 Mosque Gold</td>
+<td>Bleu nuit + or</td>
+<td>Righteous</td>
+</tr>
+<tr>
+<td>🔷 Zellige Blue</td>
+<td>Bleu marine + cyan</td>
+<td>Righteous</td>
+</tr>
+<tr>
+<td>🌿 Andalus Green</td>
+<td>Vert forêt + émeraude</td>
+<td>Righteous</td>
+</tr>
+<tr>
+<td>🚀 Space</td>
+<td>Violet + cyan</td>
+<td>Orbitron</td>
+</tr>
+<tr>
+<td>🌴 Jungle</td>
+<td>Vert foncé + vert citron</td>
+<td>Bangers</td>
+</tr>
+<tr>
+<td>🤖 Robot</td>
+<td>Bleu nuit + bleu</td>
+<td>Orbitron</td>
+</tr>
+</tbody>
+</table>
+<h3 id="changing-language">Changer de langue</h3>
+<p>Clique sur un <strong>drapeau</strong> en haut à droite :</p>
+<ul>
+<li><strong>Drapeau britannique</strong> — English (de gauche à droite)</li>
+<li><strong>Drapeau français</strong> — Français (de gauche à droite)</li>
+<li><strong>Drapeau algérien</strong> — العربية, arabe (de droite à gauche : toute la page se retourne automatiquement)</li>
+</ul>
+<p>L'appli retient ton choix. Pour partager un lien qui s'ouvre dans une langue précise, ajoute <code>?lang=</code> à l'adresse :
+<code>index.html?lang=en</code>, <code>index.html?lang=fr</code> ou <code>index.html?lang=ar</code>.</p>
+<hr />
+<h2 id="8-skill-levels">8. Niveaux</h2>
+<p>Utilise le menu <strong>Niveau</strong> pour choisir la profondeur des explications :</p>
+<table>
+<thead>
+<tr>
+<th>Niveau</th>
+<th>Pour qui</th>
+<th>Style</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🟢 <strong>Débutant</strong></td>
+<td>8–10 ans, premiers pas</td>
+<td>Comparaisons amusantes, mots simples</td>
+</tr>
+<tr>
+<td>🔵 <strong>Explorateur</strong></td>
+<td>11–13 ans, curieux</td>
+<td>Vocabulaire technique, notions</td>
+</tr>
+<tr>
+<td>🟣 <strong>Développeur</strong></td>
+<td>14 ans et plus, futurs codeurs</td>
+<td>Architecture, protocoles, code</td>
+</tr>
+</tbody>
+</table>
+<p>Chaque onglet affiche une explication différente selon le niveau choisi.</p>
+<hr />
+<h2 id="9-the-floating-help-button">9. Le bouton d'aide flottant</h2>
+<p>Le bouton <strong>?</strong> en bas à gauche est toujours visible :</p>
+<ul>
+<li><strong>Clique dessus</strong> → la fenêtre d'aide s'ouvre par-dessus l'appli</li>
+<li><strong>La fenêtre d'aide contient :</strong></li>
+<li>🚀 Démarrage rapide (6 étapes)</li>
+<li>🎛️ Les commandes</li>
+<li>📡 Les bases du Morse (dit, dah, SOS)</li>
+<li>⌨️ Les raccourcis clavier</li>
+<li>ℹ️ À propos + liens vers la documentation</li>
+<li><strong>Pour la fermer</strong> → clique sur ✕, clique à côté, ou appuie sur <code>Échap</code></li>
+</ul>
+<hr />
+<h2 id="10-troubleshooting">10. Dépannage</h2>
+<h3 id="ble-wont-connect">Le BLE ne se connecte pas</h3>
+<table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pas de fenêtre « Connecter »</td>
+<td>Utilise Chrome ou Edge (Firefox et Safari ne gèrent pas le Web Bluetooth)</td>
+</tr>
+<tr>
+<td>Le micro:bit n'apparaît pas</td>
+<td>Vérifie que le micro:bit est allumé et pas connecté à un autre appareil</td>
+</tr>
+<tr>
+<td>« Caractéristiques UART introuvables »</td>
+<td>Renvoie le programme MicroPython : le service UART n'est peut-être pas activé</td>
+</tr>
+<tr>
+<td>La connexion coupe</td>
+<td>Reste à moins de ~10 m ; évite les autres appareils BLE autour</td>
+</tr>
+<tr>
+<td>« Web Bluetooth indisponible »</td>
+<td>Vérifie que tu es sur <code>localhost</code> ou en HTTPS (pas en <code>file://</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="audio-not-playing">Pas de son</h3>
+<table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pas de son au premier clic</td>
+<td>Clique d'abord n'importe où sur la page : les navigateurs exigent une action de l'utilisateur pour le son</td>
+</tr>
+<tr>
+<td>Très faible</td>
+<td>Vérifie le volume de l'appareil ; essaie de changer la fréquence dans l'onglet Écouter</td>
+</tr>
+<tr>
+<td>Son déformé</td>
+<td>Baisse la fréquence ou la vitesse</td>
+</tr>
+</tbody>
+</table>
+<h3 id="app-issues">Problèmes d'affichage</h3>
+<table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page mal affichée</td>
+<td>Essaie un autre navigateur ou vide le cache</td>
+</tr>
+<tr>
+<td>L'arabe ne s'affiche pas de droite à gauche</td>
+<td>Vérifie que tu as cliqué sur le drapeau algérien (arabe)</td>
+</tr>
+<tr>
+<td>Scores perdus</td>
+<td>Les scores sont gardés dans le localStorage : effacer les données du navigateur les remet à zéro</td>
+</tr>
+<tr>
+<td>Les polices ne se chargent pas</td>
+<td>Il faut Internet au premier chargement pour les polices Google</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-for-parents--teachers">11. Pour les parents et les enseignants</h2>
+<h3 id="educational-value">Intérêt pédagogique</h3>
+<p>Le Labo Morse Enfants enseigne :</p>
+<ul>
+<li><strong>Les bases du codage</strong> — comment une information peut prendre différentes formes</li>
+<li><strong>Le binaire</strong> — le Morse n'utilise que 2 symboles, comme les ordinateurs utilisent 0 et 1</li>
+<li><strong>Le rythme et la précision</strong> — bien communiquer demande de la précision</li>
+<li><strong>Les bases de l'IoT</strong> — une vraie communication sans fil avec le micro:bit</li>
+<li><strong>La sécurité</strong> — codage ou chiffrement, sécurité physique, consentement</li>
+<li><strong>La résolution de problèmes</strong> — défis de décodage et reconnaissance de motifs</li>
+</ul>
+<h3 id="classroom-use">En classe</h3>
+<ul>
+<li>Fonctionne sur les Chromebooks de l'école (Chrome gère le Web Bluetooth)</li>
+<li>Rien à installer : il suffit de servir l'appli depuis l'ordinateur de l'enseignant ou le réseau de l'école</li>
+<li>Pas besoin d'Internet après le premier chargement</li>
+<li>Pas de comptes, pas de collecte de données, pas de pistage</li>
+<li>Les élèves peuvent travailler seuls ou à deux (l'un envoie, l'autre reçoit en BLE)</li>
+<li>La Zone Défi sert d'évaluation intégrée</li>
+<li>Les 3 niveaux permettent de différencier dans une même activité</li>
+</ul>
+<h3 id="safety">Sécurité</h3>
+<ul>
+<li><strong>Aucun accès réseau</strong> — tout est en local</li>
+<li><strong>Aucune donnée personnelle gardée</strong> — seulement les scores des défis dans le localStorage</li>
+<li><strong>Le BLE demande l'accord</strong> — le navigateur demande toujours la permission</li>
+<li><strong>Contenu adapté à l'âge</strong> — humour propre, ton respectueux</li>
+<li><strong>Adapté aux valeurs islamiques</strong> — respect des valeurs culturelles</li>
+</ul>
+<hr />
+<h2 id="12-faq">12. Questions fréquentes</h2>
+<p><strong>Q : Faut-il un micro:bit pour utiliser l'appli ?</strong>
+R : Non ! L'appli marche entièrement sans carte. Le simulateur offre un micro:bit virtuel. La connexion BLE est facultative.</p>
+<p><strong>Q : Est-ce que ça marche hors ligne ?</strong>
+R : Oui, après le premier chargement (qui récupère les polices Google). Toute la logique est locale.</p>
+<p><strong>Q : Deux micro:bit peuvent-ils communiquer entre eux ?</strong>
+R : Le programme actuel gère la communication appli ↔ micro:bit. Pour micro:bit ↔ micro:bit, il faudrait le module radio (fonction prévue plus tard).</p>
+<p><strong>Q : Mes données sont-elles en sécurité ?</strong>
+R : Oui, totalement. Aucune donnée ne quitte ton appareil. Pas de serveur, pas de statistiques, pas de cookies.</p>
+<p><strong>Q : Puis-je modifier l'appli ?</strong>
+R : Oui ! C'est du HTML/CSS/JS pur : n'importe quel éditeur de texte suffit.</p>
+<p><strong>Q : Pour quel âge ?</strong>
+R : De 8 à 15 ans, mais les 3 niveaux la rendent accessible aux plus jeunes et intéressante pour les plus grands.</p>
+<p><strong>Q : Pourquoi le BLE demande-t-il Chrome ?</strong>
+R : La Web Bluetooth API n'est aujourd'hui gérée que par les navigateurs basés sur Chromium (Chrome, Edge, Opera).</p>
+<hr />
+<p><em>Labo Morse Enfants v1.2 — Workshop DIY · Fait avec ❤️ pour les jeunes apprenants</em></p>
+  <div class="footer">
+    Morse Kids Lab v1.2 — Workshop DIY<br>
+    <a href="index.html?lang=fr">Appli</a> · <a href="README-fr.html">Présentation</a> · <a href="HOWTO-fr.html">Guide pratique</a> · <a href="CHANGES-fr.html">Nouveautés</a>
+  </div>
+</div>
+</body>
+</html>

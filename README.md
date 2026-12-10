@@ -42,12 +42,12 @@ morse-kids-lab-v1.2/
 ├── script.js           ← All logic: BLE, audio, encoder, challenges
 ├── favicon.ico         ← App icon
 ├── apple-touch-icon.png← iOS icon
-├── README.md           ← This file
-├── README.html         ← HTML version of README
-├── HOWTO.md            ← Detailed installation & usage guide
-├── HOWTO.html          ← HTML version of HOWTO
-├── CHANGES.md        ← Version history
-└── CHANGES.html      ← HTML version of CHANGES
+├── docs.css            ← Style of the documentation pages
+├── make_docs.py        ← Builds the HTML pages from the .md files
+├── README.md           ← This file (EN); README-fr.md, README-ar.md
+├── HOWTO.md            ← Detailed guide (EN); HOWTO-fr.md, HOWTO-ar.md
+├── CHANGES.md          ← Version history (EN); CHANGES-fr.md, CHANGES-ar.md
+└── *.html              ← HTML version of each document
 ```
 
 ---
@@ -150,6 +150,9 @@ Then visit: **http://localhost:8000**
 | [README.html](README.html) | This file in HTML format |
 | [HOWTO.html](HOWTO.html) | Step-by-step installation, usage, and micro:bit guide |
 | [CHANGES.html](CHANGES.html) | Full version history |
+
+Also in French: [README-fr.html](README-fr.html) · [HOWTO-fr.html](HOWTO-fr.html) · [CHANGES-fr.html](CHANGES-fr.html)
+and Arabic: [README-ar.html](README-ar.html) · [HOWTO-ar.html](HOWTO-ar.html) · [CHANGES-ar.html](CHANGES-ar.html)
 
 ---
 

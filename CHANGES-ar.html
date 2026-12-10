@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الجديد — Morse Kids Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Righteous&family=Tajawal:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="doc">
+  <div class="bismillah">✦ بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ✦</div>
+  <nav class="lang-bar" aria-label="Language"><a href="CHANGES.html" hreflang="en">EN</a><a href="CHANGES-fr.html" hreflang="fr">FR</a><span>عربي</span></nav>
+  <a href="index.html?lang=ar" class="back-link">→ العودة إلى التطبيق</a>
+  <h1 id="_1">📋 الجديد — مختبر مورس للأطفال</h1>
+<p>كل التغييرات المهمة في المشروع مسجّلة هنا.
+يتبع التنسيق طريقة <a href="https://keepachangelog.com/ar/">Keep a Changelog</a>.</p>
+<hr />
+<h2 id="unreleased">[لم يُنشر بعد] — 2026-12-10</h2>
+<h3 id="unreleased-added">إضافات</h3>
+<ul>
+<li><strong>ترجمة كاملة إلى الفرنسية والعربية</strong> للتطبيق: كل التبويبات، نافذة المساعدة، المعجم، تعليمات التحديات، الرسائل، سجل النشاط، والنصوص التوضيحية في خانات الإدخال</li>
+<li><strong>أعلام اللغة</strong> (بريطانيا / فرنسا / الجزائر) بدل قائمة اللغات؛ ويُحفظ الاختيار</li>
+<li><strong>روابط حسب اللغة</strong> — <code>index.html?lang=fr</code> أو <code>?lang=ar</code> يفتح التطبيق مباشرة بتلك اللغة</li>
+<li><strong>توثيق بثلاث لغات</strong> — README و HOWTO و CHANGES بالإنجليزية والفرنسية (<code>-fr</code>) والعربية (<code>-ar</code>)، تُولَّد بـ <code>make_docs.py</code></li>
+</ul>
+<hr />
+<h2 id="v12">[v1.2] — 2025-02-22</h2>
+<h3 id="v12-fixed">إصلاحات</h3>
+<ul>
+<li><strong>ترجمة نافذة المساعدة</strong> — كل نصوص نافذة المساعدة (خطوات البدء السريع، الأزرار، أساسيات مورس، اختصارات لوحة المفاتيح، حول التطبيق) أصبحت مترجمة إلى اللغات الثلاث (EN/FR/AR)</li>
+<li><strong>نصوص تحتوي على وسوم HTML</strong> — أصبحت <code>setLanguage()</code> تستعمل <code>innerHTML</code> للنصوص التي فيها وسوم <code>&lt;strong&gt;</code> (qs1–qs6)</li>
+<li><strong>أسماء الملفات</strong> — تغيير اسم <code>CHANGELOG</code> إلى <code>CHANGES</code> (حسب اتفاقية المشروع)</li>
+<li><strong>روابط التوثيق</strong> — روابط أسفل نافذة المساعدة تشير الآن إلى الملف الصحيح <code>CHANGES.html</code></li>
+</ul>
+<h3 id="v12-added">إضافات</h3>
+<ul>
+<li><strong>أكثر من 30 نصاً مترجماً</strong> أُضيفت إلى قواميس اللغات الثلاث لنافذة المساعدة:</li>
+<li>خطوات البدء السريع (qs1–qs6) بالعربية والإنجليزية والفرنسية</li>
+<li>أسماء الأزرار (hLang، hTheme، hLevel، hBle) مع وصفها</li>
+<li>أساسيات مورس (ditDesc، dahDesc، sosDesc، oDesc، sosFullDesc)</li>
+<li>اختصارات لوحة المفاتيح (kTabs، kConnect، kClose)</li>
+<li>عناوين الأقسام (quickStart، controls، morseBasics، keyboard، about)</li>
+<li>نص «حول التطبيق» (aboutText) باللغات الثلاث</li>
+</ul>
+<h3 id="v12-changed">تغييرات</h3>
+<ul>
+<li>رفع الإصدار من v1.1 ← v1.2</li>
+<li>تغيير اسم <code>CHANGELOG.md/.html</code> إلى <code>CHANGES.md/.html</code></li>
+<li>تحديث نص «حول التطبيق» إلى v1.2 في كل اللغات</li>
+</ul>
+<hr />
+<h2 id="v11">[v1.1] — 2025-02-22</h2>
+<h3 id="v11-added">إضافات</h3>
+<ul>
+<li><strong>زر مساعدة عائم</strong> — زر <code>?</code> ثابت في الزاوية السفلية اليسرى مع حركة نبض</li>
+<li><strong>نافذة المساعدة</strong> — نافذة فوق التطبيق فيها البدء السريع، ودليل الأزرار، وأساسيات مورس، واختصارات لوحة المفاتيح، وقسم «حول التطبيق»</li>
+<li><strong>اختصارات لوحة المفاتيح</strong> — <code>1</code>–<code>8</code> للتبديل بين التبويبات، <code>Space</code> لتشغيل البلوتوث أو إيقافه، <code>H</code> أو <code>?</code> لفتح المساعدة، <code>Esc</code> لإغلاق النوافذ</li>
+<li><strong>حزمة التوثيق:</strong></li>
+<li><code>README.md</code> + <code>README.html</code> — تعريف بالمشروع، المميزات، البدء السريع، التوافق</li>
+<li><code>HOWTO.md</code> + <code>HOWTO.html</code> — التثبيت المفصل، الاستعمال، تجهيز المايكروبت، حل المشاكل</li>
+<li><code>CHANGELOG.md</code> + <code>CHANGELOG.html</code> — سجل الإصدارات (هذا الملف)</li>
+<li><strong>روابط إلى التوثيق</strong> من داخل نافذة المساعدة</li>
+<li><strong>رقم الإصدار</strong> أصبح v1.1 أسفل السجل وفي «حول التطبيق»</li>
+</ul>
+<h3 id="v11-changed">تغييرات</h3>
+<ul>
+<li>رفع الإصدار من v1.0 ← v1.1</li>
+<li>تحسين عرض نافذة المساعدة على الهاتف</li>
+<li>تسمية أرشيف ZIP: <code>morse-kids-lab-v{VERSION}.zip</code></li>
+</ul>
+<h3 id="v11-fixed">إصلاحات</h3>
+<ul>
+<li>محتوى تبويب المساعدة متاح أيضاً من الزر العائم (طريقان للوصول لراحة أكبر)</li>
+</ul>
+<hr />
+<h2 id="v10">[v1.0] — 2025-02-22</h2>
+<h3 id="v10-added">إضافات — الإصدار الأول</h3>
+<h4 id="v10-modules">الوحدات الأساسية</h4>
+<ul>
+<li><strong>📚 تبويب تعلّم</strong> — جدول تفاعلي لشفرة مورس (A–Z، 0–9) مع الاستماع بالنقر</li>
+<li><strong>✏️ تبويب ترميز</strong> — تحويل النص إلى مورس في الوقت الحقيقي، مصباح وامض، صوت، ضبط السرعة (كلمة في الدقيقة)، نسخ وإرسال عبر البلوتوث</li>
+<li><strong>🔍 تبويب فك الترميز</strong> — تحويل مورس إلى نص مباشرة، صوت، تلميح لطريقة الكتابة</li>
+<li><strong>👆 مختبر النقر</strong> — زر نقر تفاعلي (قصير = نقطة، طويل = شرطة)، اكتشاف تلقائي للحروف والكلمات، رسم شكل الإشارة، عرض النص المفكوك</li>
+<li><strong>🔊 محطة الاستماع</strong> — تشغيل صوتي مع ضبط التردد (400–1000 هرتز) والسرعة (5–30 كلمة في الدقيقة)، شريط زمني مرئي للنقاط والشرطات</li>
+<li><strong>🤖 مختبر المايكروبت</strong> — اتصال بلوتوث حقيقي عبر Web Bluetooth API، محاكي SVG للمايكروبت بمصفوفة أضواء 5×5، إرسال واستقبال مورس عبر خدمة Nordic UART، برنامج MicroPython مع زر نسخ</li>
+<li><strong>🏆 منطقة التحدي</strong> — 4 أنماط لعب (اختبار الحروف، فك كلمة، جولة السرعة، تحدي SOS)، نظام نقاط مع عدّاد السلسلة، حفظ أفضل نتيجة على الجهاز</li>
+<li><strong>❓ تبويب المساعدة</strong> — معجم مورس، مسار تعلم (6 خطوات)، قسم الأمان والأخلاق، دليل حل المشاكل</li>
+</ul>
+<h4 id="v10-platform">مميزات المنصة</h4>
+<ul>
+<li><strong>واجهة بثلاث لغات</strong> — English، Français، العربية مع عرض كامل من اليمين إلى اليسار</li>
+<li><strong>6 مظاهر</strong> — Mosque Gold، Zellige Blue، Andalus Green، Space Explorer، Jungle Quest، Robot Lab</li>
+<li><strong>3 مستويات</strong> — 🟢 مبتدئ (تشبيهات بسيطة)، 🔵 مستكشف (تقني)، 🟣 مطوّر (بنية البرنامج)</li>
+<li><strong>البسملة في الأعلى</strong> — هادئة، متمركزة، مستوحاة من الخط العربي مع زخارف</li>
+<li><strong>سجل النشاط</strong> — أحداث مؤرخة بالوقت مع زرّي مسح ونسخ</li>
+<li><strong>إشعارات</strong> — رسائل نجاح وخطأ ومعلومات</li>
+<li><strong>شارة الحالة</strong> — تبيّن حالة اتصال البلوتوث في أعلى الصفحة</li>
+<li><strong>Web Audio API</strong> — صفارات مورس تُولَّد بـ OscillatorNode</li>
+<li><strong>بنية البلوتوث</strong> — خدمة Nordic UART (NUS)، إرسال مقسّم إلى حزم (MTU من 20 بايت)، استقبال بالإشعارات، إعادة اتصال تلقائية (3 محاولات)</li>
+<li><strong>نظام مظاهر CSS</strong> — 6 مظاهر بمتغيرات CSS على <code>[data-theme]</code></li>
+<li><strong>احترام الخصوصية</strong> — لا خادم، لا تتبع، لا كوكيز، كل شيء محلي</li>
+<li><strong>تصميم متجاوب</strong> — يناسب شاشة الهاتف</li>
+</ul>
+<h4 id="v10-microbit">الربط مع المايكروبت</h4>
+<ul>
+<li>اقتران Web Bluetooth مع تصفية بالاسم <code>BBC micro:bit</code></li>
+<li>معرّف خدمة UART: <code>6e400001-b5a3-f393-e0a9-e50e24dcca9e</code></li>
+<li>خاصية TX (notify): <code>6e400003-...</code></li>
+<li>خاصية RX (write): <code>6e400002-...</code></li>
+<li>اتصال في الاتجاهين: التطبيق يرسل مورس نصاً، والمايكروبت يعيد ضغطات أزراره</li>
+<li>محاكي SVG بزرّي A/B قابلين للنقر ومصفوفة أضواء</li>
+<li>برنامج MicroPython داخل التطبيق مع زر نسخ</li>
+</ul>
+<hr />
+<h2 id="versioning">ترقيم الإصدارات</h2>
+<p><strong>صيغة الأرشيف:</strong> <code>morse-kids-lab-v{MAJOR}.{MINOR}.zip</code></p>
+<ul>
+<li><strong>MAJOR</strong> — تغييرات غير متوافقة أو إعادة كتابة كاملة</li>
+<li><strong>MINOR</strong> — ميزات جديدة أو تحسينات أو إصلاحات</li>
+</ul>
+  <div class="footer">
+    Morse Kids Lab v1.2 — Workshop DIY<br>
+    <a href="index.html?lang=ar">التطبيق</a> · <a href="README-ar.html">تعريف</a> · <a href="HOWTO-ar.html">دليل الاستعمال</a> · <a href="CHANGES-ar.html">الجديد</a>
+  </div>
+</div>
+</body>
+</html>

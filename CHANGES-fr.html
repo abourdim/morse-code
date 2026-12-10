@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouveautés — Morse Kids Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Righteous&family=Tajawal:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="doc">
+  <div class="bismillah">✦ بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ✦</div>
+  <nav class="lang-bar" aria-label="Language"><a href="CHANGES.html" hreflang="en">EN</a><span>FR</span><a href="CHANGES-ar.html" hreflang="ar">عربي</a></nav>
+  <a href="index.html?lang=fr" class="back-link">← Retour à l’appli</a>
+  <h1 id="nouveautes-labo-morse-enfants">📋 Nouveautés — Labo Morse Enfants</h1>
+<p>Tous les changements importants du projet sont notés ici.
+Le format suit <a href="https://keepachangelog.com/fr/">Keep a Changelog</a>.</p>
+<hr />
+<h2 id="unreleased">[Non publié] — 2026-12-10</h2>
+<h3 id="unreleased-added">Ajouté</h3>
+<ul>
+<li><strong>Traduction complète en français et en arabe</strong> de l'appli : tous les onglets, la fenêtre d'aide, le glossaire, les consignes des défis, les messages, le journal et les textes d'aide des zones de saisie</li>
+<li><strong>Drapeaux de langue</strong> (Royaume-Uni / France / Algérie) à la place du menu des langues ; le choix est retenu</li>
+<li><strong>Liens par langue</strong> — <code>index.html?lang=fr</code> ou <code>?lang=ar</code> ouvre directement l'appli dans cette langue</li>
+<li><strong>Documentation en 3 langues</strong> — README, HOWTO et CHANGES en anglais, français (<code>-fr</code>) et arabe (<code>-ar</code>), générés avec <code>make_docs.py</code></li>
+</ul>
+<hr />
+<h2 id="v12">[v1.2] — 2025-02-22</h2>
+<h3 id="v12-corrige">Corrigé</h3>
+<ul>
+<li><strong>Traduction de la fenêtre d'aide</strong> — tout le texte de la fenêtre d'aide (démarrage rapide, commandes, bases du Morse, raccourcis clavier, à propos) est maintenant traduit dans les 3 langues (EN/FR/AR)</li>
+<li><strong>Textes avec balises HTML</strong> — <code>setLanguage()</code> utilise maintenant <code>innerHTML</code> pour les textes qui contiennent des balises <code>&lt;strong&gt;</code> (qs1–qs6)</li>
+<li><strong>Nom des fichiers</strong> — <code>CHANGELOG</code> renommé en <code>CHANGES</code> (convention du projet)</li>
+<li><strong>Liens vers la documentation</strong> — les liens en bas de la fenêtre d'aide pointent vers le bon fichier <code>CHANGES.html</code></li>
+</ul>
+<h3 id="v12-ajoute">Ajouté</h3>
+<ul>
+<li><strong>Plus de 30 textes traduits</strong> ajoutés aux 3 dictionnaires de langue pour la fenêtre d'aide :</li>
+<li>Étapes du démarrage rapide (qs1–qs6) en AR/EN/FR</li>
+<li>Noms des commandes (hLang, hTheme, hLevel, hBle) avec leur description</li>
+<li>Bases du Morse (ditDesc, dahDesc, sosDesc, oDesc, sosFullDesc)</li>
+<li>Raccourcis clavier (kTabs, kConnect, kClose)</li>
+<li>Titres de sections (quickStart, controls, morseBasics, keyboard, about)</li>
+<li>Texte « À propos » (aboutText) dans les 3 langues</li>
+</ul>
+<h3 id="v12-modifie">Modifié</h3>
+<ul>
+<li>Version passée de v1.1 → v1.2</li>
+<li><code>CHANGELOG.md/.html</code> renommés en <code>CHANGES.md/.html</code></li>
+<li>Texte « À propos » mis à jour en v1.2 dans toutes les langues</li>
+</ul>
+<hr />
+<h2 id="v11">[v1.1] — 2025-02-22</h2>
+<h3 id="v11-ajoute">Ajouté</h3>
+<ul>
+<li><strong>Bouton d'aide flottant</strong> — bouton <code>?</code> toujours visible en bas à gauche, avec une animation de pulsation</li>
+<li><strong>Fenêtre d'aide</strong> — fenêtre par-dessus l'appli avec démarrage rapide, liste des commandes, bases du Morse, raccourcis clavier et section « À propos »</li>
+<li><strong>Raccourcis clavier</strong> — <code>1</code>–<code>8</code> changer d'onglet, <code>Espace</code> connecter/déconnecter le BLE, <code>H</code> ou <code>?</code> ouvrir l'aide, <code>Échap</code> fermer les fenêtres</li>
+<li><strong>Documentation :</strong></li>
+<li><code>README.md</code> + <code>README.html</code> — présentation du projet, fonctionnalités, démarrage rapide, compatibilité</li>
+<li><code>HOWTO.md</code> + <code>HOWTO.html</code> — installation détaillée, utilisation, micro:bit, dépannage</li>
+<li><code>CHANGELOG.md</code> + <code>CHANGELOG.html</code> — historique des versions (ce fichier)</li>
+<li><strong>Liens vers la documentation</strong> depuis la fenêtre d'aide</li>
+<li><strong>Numéro de version</strong> passé à v1.1 en bas du journal et dans « À propos »</li>
+</ul>
+<h3 id="v11-modifie">Modifié</h3>
+<ul>
+<li>Version passée de v1.0 → v1.1</li>
+<li>Mise en page de la fenêtre d'aide adaptée au téléphone</li>
+<li>Nom des archives ZIP : <code>morse-kids-lab-v{VERSION}.zip</code></li>
+</ul>
+<h3 id="v11-corrige">Corrigé</h3>
+<ul>
+<li>Le contenu de l'onglet Aide est aussi accessible par le bouton flottant (deux chemins pour plus de confort)</li>
+</ul>
+<hr />
+<h2 id="v10">[v1.0] — 2025-02-22</h2>
+<h3 id="v10-ajoute">Ajouté — première version</h3>
+<h4 id="v10-modules">Modules principaux</h4>
+<ul>
+<li><strong>📚 Onglet Apprendre</strong> — tableau interactif du code Morse (A–Z, 0–9), clic pour écouter</li>
+<li><strong>✏️ Onglet Encoder</strong> — texte → Morse en temps réel, lampe clignotante, son, réglage de la vitesse (mots/min), copie et envoi BLE</li>
+<li><strong>🔍 Onglet Décoder</strong> — Morse → texte en direct, son, aide sur le format à saisir</li>
+<li><strong>👆 Labo Tap</strong> — bouton à taper (court = point, long = tiret), détection automatique des lettres et des mots, forme du signal, texte décodé</li>
+<li><strong>🔊 Station d'écoute</strong> — lecture audio avec fréquence (400–1000 Hz) et vitesse (5–30 mots/min) réglables, frise visuelle des points et tirets</li>
+<li><strong>🤖 Labo micro:bit</strong> — vraie connexion BLE par la Web Bluetooth API, simulateur SVG du micro:bit avec matrice de 5×5 LED, envoi et réception de Morse par le service Nordic UART, programme MicroPython avec bouton de copie</li>
+<li><strong>🏆 Zone Défi</strong> — 4 modes de jeu (quiz des lettres, décoder un mot, course de vitesse, défi SOS), points avec compteur de série, meilleur score gardé sur l'appareil</li>
+<li><strong>❓ Onglet Aide</strong> — glossaire Morse, parcours d'apprentissage (6 étapes), sécurité et éthique, dépannage</li>
+</ul>
+<h4 id="v10-plateforme">Fonctionnalités de la plateforme</h4>
+<ul>
+<li><strong>Interface en trois langues</strong> — English, Français, العربية avec affichage de droite à gauche</li>
+<li><strong>6 thèmes</strong> — Mosque Gold, Zellige Blue, Andalus Green, Space Explorer, Jungle Quest, Robot Lab</li>
+<li><strong>3 niveaux</strong> — 🟢 Débutant (comparaisons simples), 🔵 Explorateur (technique), 🟣 Développeur (architecture)</li>
+<li><strong>Bismillah en en-tête</strong> — discret, centré, inspiré de la calligraphie, avec ornements</li>
+<li><strong>Journal d'activité</strong> — événements horodatés, avec boutons Effacer et Copier</li>
+<li><strong>Notifications</strong> — messages de succès, d'erreur et d'information</li>
+<li><strong>Pastille d'état</strong> — indique la connexion BLE dans l'en-tête</li>
+<li><strong>Web Audio API</strong> — bips Morse générés par un OscillatorNode</li>
+<li><strong>Architecture BLE</strong> — service Nordic UART (NUS), envoi découpé en paquets (MTU de 20 octets), réception par notifications, reconnexion automatique (3 essais)</li>
+<li><strong>Système de thèmes CSS</strong> — 6 thèmes avec des variables CSS sur <code>[data-theme]</code></li>
+<li><strong>Respect de la vie privée</strong> — pas de serveur, pas de pistage, pas de cookies, tout en local</li>
+<li><strong>Design adaptatif</strong> — mise en page adaptée au téléphone</li>
+</ul>
+<h4 id="v10-microbit">Intégration micro:bit</h4>
+<ul>
+<li>Appairage Web Bluetooth filtré sur le nom <code>BBC micro:bit</code></li>
+<li>UUID du service UART : <code>6e400001-b5a3-f393-e0a9-e50e24dcca9e</code></li>
+<li>Caractéristique TX (notify) : <code>6e400003-...</code></li>
+<li>Caractéristique RX (write) : <code>6e400002-...</code></li>
+<li>Communication dans les deux sens : l'appli envoie le Morse en texte, le micro:bit renvoie les appuis sur ses boutons</li>
+<li>Simulateur SVG avec boutons A/B cliquables et matrice de LED</li>
+<li>Programme MicroPython fourni dans l'appli avec bouton de copie</li>
+</ul>
+<hr />
+<h2 id="numerotation">Numérotation des versions</h2>
+<p><strong>Format des archives :</strong> <code>morse-kids-lab-v{MAJOR}.{MINOR}.zip</code></p>
+<ul>
+<li><strong>MAJOR</strong> — changements incompatibles ou réécriture complète</li>
+<li><strong>MINOR</strong> — nouvelles fonctions, améliorations ou corrections</li>
+</ul>
+  <div class="footer">
+    Morse Kids Lab v1.2 — Workshop DIY<br>
+    <a href="index.html?lang=fr">Appli</a> · <a href="README-fr.html">Présentation</a> · <a href="HOWTO-fr.html">Guide pratique</a> · <a href="CHANGES-fr.html">Nouveautés</a>
+  </div>
+</div>
+</body>
+</html>

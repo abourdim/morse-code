@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعريف — Morse Kids Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Righteous&family=Tajawal:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="doc">
+  <div class="bismillah">✦ بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ✦</div>
+  <nav class="lang-bar" aria-label="Language"><a href="README.html" hreflang="en">EN</a><a href="README-fr.html" hreflang="fr">FR</a><span>عربي</span></nav>
+  <a href="index.html?lang=ar" class="back-link">→ العودة إلى التطبيق</a>
+  <h1 id="v12">📡 مختبر مورس للأطفال — v1.2</h1>
+<blockquote>
+<p><strong>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</strong></p>
+</blockquote>
+<p>تطبيق ويب تعليمي ممتع يعلّم الأطفال (من 8 إلى 15 سنة) <strong>شفرة مورس</strong>، مع اتصال حقيقي بـ <strong>المايكروبت عبر البلوتوث (BLE)</strong>، وأصوات تُولَّد مباشرة، وتحديات تفاعلية، وثلاث لغات.</p>
+<p><strong>Workshop DIY</strong> · احترام الخصوصية · كل شيء محلي · متوافق مع القيم الإسلامية</p>
+<hr />
+<h2 id="features">✨ المميزات</h2>
+<table>
+<thead>
+<tr>
+<th>الوحدة</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📚 <strong>تعلّم</strong></td>
+<td>جدول تفاعلي لأبجدية مورس: انقر على أي حرف لتسمعه</td>
+</tr>
+<tr>
+<td>✏️ <strong>ترميز</strong></td>
+<td>تحويل النص إلى مورس مع مصباح وامض وصوت</td>
+</tr>
+<tr>
+<td>🔍 <strong>فك الترميز</strong></td>
+<td>تحويل مورس إلى نص مباشرة</td>
+</tr>
+<tr>
+<td>👆 <strong>مختبر النقر</strong></td>
+<td>اضغط على الزر لإرسال مورس (قصير = نقطة، طويل = شرطة) مع رسم شكل الإشارة</td>
+</tr>
+<tr>
+<td>🔊 <strong>الاستماع</strong></td>
+<td>تشغيل صوتي مع ضبط التردد والسرعة وشريط زمني مرئي</td>
+</tr>
+<tr>
+<td>🤖 <strong>مختبر المايكروبت</strong></td>
+<td>اتصال BLE حقيقي + محاكي SVG بمصفوفة أضواء 5×5</td>
+</tr>
+<tr>
+<td>🏆 <strong>التحدي</strong></td>
+<td>4 أنماط لعب: اختبار الحروف، فك كلمة، جولة السرعة، تحدي SOS</td>
+</tr>
+<tr>
+<td>❓ <strong>المساعدة</strong></td>
+<td>معجم، مسار تعلم، الأمان والأخلاق، حل المشاكل، زر مساعدة عائم</td>
+</tr>
+</tbody>
+</table>
+<h3 id="platform">مميزات المنصة</h3>
+<ul>
+<li>🌍 <strong>ثلاث لغات</strong> — English، Français، العربية (مع عرض كامل من اليمين إلى اليسار)</li>
+<li>🎨 <strong>6 مظاهر</strong> — Mosque Gold، Zellige Blue، Andalus Green، Space، Jungle، Robot</li>
+<li>🎓 <strong>3 مستويات</strong> — 🟢 مبتدئ · 🔵 مستكشف · 🟣 مطوّر</li>
+<li>📡 <strong>بلوتوث حقيقي</strong> — اتصال Web Bluetooth بلوحة BBC micro:bit (خدمة Nordic UART)</li>
+<li>🔊 <strong>Web Audio API</strong> — صفارات مورس تُولَّد في الوقت الحقيقي مع ضبط الحدة والسرعة</li>
+<li>🔒 <strong>احترام الخصوصية</strong> — لا خادم، لا تتبع، لا ملفات تعريف (كوكيز)، كل شيء محلي 100%</li>
+<li>⌨️ <strong>اختصارات لوحة المفاتيح</strong> — <code>1</code>–<code>8</code> للتبويبات، <code>Space</code> للبلوتوث، <code>H</code> للمساعدة، <code>Esc</code> للإغلاق</li>
+</ul>
+<hr />
+<h2 id="structure">📂 بنية المشروع</h2>
+<pre><code>morse-kids-lab-v1.2/
+├── index.html
+├── style.css
+├── script.js
+├── favicon.ico
+├── apple-touch-icon.png
+├── docs.css
+├── make_docs.py
+├── README.md   README-fr.md   README-ar.md
+├── HOWTO.md    HOWTO-fr.md    HOWTO-ar.md
+├── CHANGES.md  CHANGES-fr.md  CHANGES-ar.md
+└── *.html
+</code></pre>
+<ul>
+<li><code>index.html</code> — نقطة دخول التطبيق</li>
+<li><code>style.css</code> — المظاهر والتخطيط والحركات</li>
+<li><code>script.js</code> — كل المنطق: البلوتوث، الصوت، الترميز، التحديات</li>
+<li><code>favicon.ico</code> و <code>apple-touch-icon.png</code> — أيقونات التطبيق</li>
+<li><code>docs.css</code> — تنسيق صفحات التوثيق</li>
+<li><code>make_docs.py</code> — يولّد صفحات HTML من ملفات <code>.md</code></li>
+<li><code>README</code> و <code>HOWTO</code> و <code>CHANGES</code> — التوثيق بثلاث لغات (<code>-fr</code> للفرنسية، <code>-ar</code> للعربية)</li>
+<li><code>*.html</code> — نسخة HTML من كل وثيقة</li>
+</ul>
+<hr />
+<h2 id="quick-start">🚀 البدء السريع</h2>
+<h3 id="no-install">1. بدون تثبيت (الأبسط)</h3>
+<p>افتح ملف <code>index.html</code> في أي متصفح حديث. هذا كل شيء!</p>
+<pre><code class="language-bash"># انقر مرتين على index.html
+# أو افتحه من الطرفية:
+open index.html        # macOS
+xdg-open index.html    # Linux
+start index.html       # Windows
+</code></pre>
+<h3 id="local-server">2. خادم محلي (مستحسن للبلوتوث)</h3>
+<p>يحتاج Web Bluetooth إلى HTTPS أو localhost:</p>
+<pre><code class="language-bash"># Python
+python3 -m http.server 8000
+
+# Node.js
+npx serve .
+
+# PHP
+php -S localhost:8000
+</code></pre>
+<p>ثم افتح: <strong>http://localhost:8000</strong></p>
+<h3 id="microbit-setup">3. تجهيز المايكروبت (اختياري)</h3>
+<ol>
+<li>وصّل لوحة BBC micro:bit V2 عبر USB</li>
+<li>انسخ برنامج MicroPython من تبويب المايكروبت في التطبيق</li>
+<li>حمّله على اللوحة عبر <a href="https://python.microbit.org">python.microbit.org</a></li>
+<li>افتح التطبيق في Chrome أو Edge ← تبويب المايكروبت ← انقر <strong>اتصال</strong></li>
+</ol>
+<hr />
+<h2 id="browsers">🌐 توافق المتصفحات</h2>
+<table>
+<thead>
+<tr>
+<th>المتصفح</th>
+<th>Web Audio</th>
+<th>البلوتوث</th>
+<th>دعم كامل</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome (حاسوب)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Chrome (أندرويد)</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Firefox</td>
+<td>✅</td>
+<td>❌</td>
+<td>جزئي</td>
+</tr>
+<tr>
+<td>Safari</td>
+<td>✅</td>
+<td>❌</td>
+<td>جزئي</td>
+</tr>
+<tr>
+<td>Safari (iOS)</td>
+<td>✅</td>
+<td>❌</td>
+<td>جزئي</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>البلوتوث يتطلب Chrome أو Edge.</strong> كل الميزات الأخرى تعمل في أي متصفح حديث.</p>
+</blockquote>
+<hr />
+<h2 id="topics">🎓 المواضيع التعليمية</h2>
+<ul>
+<li>ترميز مورس وفكّه</li>
+<li>أنظمة الإشارات الشبيهة بالثنائي</li>
+<li>الفرق بين الترميز والتشفير (مفهوم في الأمن السيبراني!)</li>
+<li>الاتصال عبر البلوتوث منخفض الطاقة (BLE)</li>
+<li>بروتوكول خدمة Nordic UART</li>
+<li>التواصل بين الأجهزة الذكية (IoT)</li>
+<li>توليد الصوت بـ Web Audio API</li>
+<li>توقيت الإشارات (كلمات في الدقيقة، Farnsworth)</li>
+<li>تاريخ إشارة SOS في البحر</li>
+<li>عقلية الحماية في الأجهزة الذكية</li>
+</ul>
+<hr />
+<h2 id="security">🔒 الأمان والأخلاق</h2>
+<ul>
+<li><strong>مورس ترميز وليس تشفيراً</strong> — يعلّم التطبيق هذا الفرق المهم في الأمن السيبراني</li>
+<li><strong>البلوتوث قصير المدى (~10 م)</strong> — مدخل إلى مفهوم الأمان المادي</li>
+<li><strong>إذن المتصفح</strong> — يطلب Web Bluetooth الإذن دائماً قبل الاتصال</li>
+<li><strong>لا تُرسَل أي بيانات</strong> — كل شيء يبقى على جهازك</li>
+<li><strong>التواصل باحترام</strong> — حتى بالشفرة!</li>
+</ul>
+<hr />
+<h2 id="values">🕌 القيم الثقافية</h2>
+<ul>
+<li>البسملة في أعلى الصفحة (بشكل هادئ ومتمركز)</li>
+<li>زخارف هندسية إسلامية وواجهة مستوحاة من الخط العربي</li>
+<li>أسلوب نظيف ومحترم بلا فكاهة مبتذلة</li>
+<li>لا عنف ولا مواضيع غيبية مخالفة</li>
+<li>مناسب للأولاد ومفتوح للجميع</li>
+<li>احترام الخصوصية منذ التصميم</li>
+</ul>
+<hr />
+<h2 id="documentation">📖 التوثيق</h2>
+<table>
+<thead>
+<tr>
+<th>الوثيقة</th>
+<th>الوصف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="README-ar.html">README-ar.html</a></td>
+<td>هذه الوثيقة بصيغة HTML</td>
+</tr>
+<tr>
+<td><a href="HOWTO-ar.html">HOWTO-ar.html</a></td>
+<td>التثبيت والاستعمال والمايكروبت خطوة بخطوة</td>
+</tr>
+<tr>
+<td><a href="CHANGES-ar.html">CHANGES-ar.html</a></td>
+<td>سجل الإصدارات كاملاً</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="tech">🛠️ التقنيات المستعملة</h2>
+<ul>
+<li><strong>HTML5 + CSS3 + JavaScript خالص</strong> — بلا أي مكتبات</li>
+<li><strong>Web Audio API</strong> — صفارات تُولَّد في الوقت الحقيقي بمذبذب</li>
+<li><strong>Web Bluetooth API</strong> — اتصال BLE GATT مباشر</li>
+<li><strong>متغيرات CSS</strong> — 6 مظاهر مع تبديل فوري</li>
+<li><strong>SVG</strong> — محاكي لوحة المايكروبت بمصفوفة أضواء تفاعلية</li>
+<li><strong>LocalStorage</strong> — لحفظ نتائج التحديات فقط</li>
+</ul>
+<hr />
+<h2 id="license">📜 الترخيص</h2>
+<p>للاستعمال التعليمي. جزء من مشروع <strong>Workshop DIY</strong>.</p>
+<hr />
+<h2 id="credits">🤲 شكر</h2>
+<p>صُنع بـ ❤️ للمتعلمين الصغار في كل مكان.</p>
+<blockquote>
+<p><em>«طلبُ العلمِ فريضةٌ على كلِّ مسلم»</em> — النبي محمد ﷺ</p>
+</blockquote>
+  <div class="footer">
+    Morse Kids Lab v1.2 — Workshop DIY<br>
+    <a href="index.html?lang=ar">التطبيق</a> · <a href="README-ar.html">تعريف</a> · <a href="HOWTO-ar.html">دليل الاستعمال</a> · <a href="CHANGES-ar.html">الجديد</a>
+  </div>
+</div>
+</body>
+</html>

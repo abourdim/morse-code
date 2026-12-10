@@ -5,6 +5,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ---
 
+## [Unreleased] — 2026-12-10 {#unreleased}
+
+### Added {#unreleased-added}
+- **Full French and Arabic translation** of the app: every tab, help window, glossary, challenge hints, messages, activity log and input hints
+- **Language flags** (UK / France / Algeria) replace the language dropdown; the choice is remembered
+- **Language links** — `index.html?lang=fr` or `?lang=ar` opens the app directly in that language
+- **Documentation in 3 languages** — README, HOWTO and CHANGES in English, French (`-fr`) and Arabic (`-ar`), built with `make_docs.py`
+
+---
+
 ## [v1.2] — 2025-02-22
 
 ### Fixed
